@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Gateway｜AWS 白話自學指南</title>
+<meta name="description" content="API Gateway 是一個代管的 API 大門，外面的人用網址呼叫它，它再把請求轉給後面的 Lambda、EC2 或其他服務處理。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="api-gateway">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="active">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第五站：容器與無伺服器</div>
+  <h1 class="page-title"><span class="ico">🚪</span>API Gateway：幫你的程式開一個安全的「對外窗口」</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> API Gateway 是一個代管的 API 大門，外面的人用網址呼叫它，它再把請求轉給後面的 Lambda、EC2 或其他服務處理。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>API（Application Programming Interface，應用程式介面）是程式和程式之間溝通的「約定」。例如手機 App 要查天氣，就會去呼叫某個網址（API），拿回天氣資料。</p>
+<p>API Gateway 就是 AWS 幫你代管的「API 前門」。它負責：</p>
+<ul>
+<li>給你一個 HTTPS 網址，接收外部的請求</li>
+<li>檢查請求者是不是有權限（身分驗證）</li>
+<li>限流，避免被大量請求灌爆</li>
+<li>把請求轉給後面真正做事的服務（Lambda、Elastic Beanstalk、EC2 或任何 HTTP 服務）</li>
+<li>記錄日誌到 CloudWatch</li>
+</ul>
+<p>搭配 Lambda 使用時，你完全不用管任何伺服器，就能做出一個網站後端，這就是常說的「無伺服器（Serverless）」架構。</p>
+<p><strong>生活比喻：</strong> API Gateway 像大樓一樓的「櫃台」。訪客（請求）不能直接衝上樓，要先到櫃台登記、確認身分，櫃台再打電話請對應樓層的人（Lambda 或伺服器）處理，最後把結果交還給訪客。櫃台也會記下每位訪客的來訪紀錄。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>搭配 Lambda 做無伺服器的網站或 App 後端</li>
+<li>想要現成的身分驗證、限流、日誌，而不想自己架 nginx 之類的閘道</li>
+<li>要把內部服務安全地開放給外部（合作夥伴、手機 App）</li>
+<li>需要 WebSocket 即時通訊的應用（後來才支援，見「這幾年的變化」）</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>只需要一個非常簡單的 Lambda 網址：可考慮 Lambda Function URLs（2022 年推出）</li>
+<li>單純的網站流量分流到一群伺服器：Application Load Balancer（ALB）通常更便宜直接</li>
+<li>需要很長的請求處理時間（API Gateway 有逾時上限）</li>
+<li>想自己完全掌控、跨雲端的閘道：可考慮開源的 Kong 或 Tyk</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API</td>
+<td>應用程式介面</td>
+<td>程式之間溝通的約定，通常是一組網址加上規則</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>資源</td>
+<td>API 裡的一個路徑，例如 <code>/users</code></td>
+</tr>
+<tr>
+<td>Method</td>
+<td>方法</td>
+<td>對資源做什麼動作，例如 GET（讀取）、POST（新增）</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>整合</td>
+<td>API Gateway 背後要把請求轉給誰，例如 Lambda 或某個 HTTP 網址</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td>階段</td>
+<td>API 的一個部署環境，例如 <code>dev</code>、<code>prod</code></td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>部署</td>
+<td>把你改好的 API 設定「正式發布」到某個階段</td>
+</tr>
+<tr>
+<td>Authorizer</td>
+<td>授權器</td>
+<td>檢查請求者有沒有權限的機制，例如 Cognito 或自訂 Lambda</td>
+</tr>
+<tr>
+<td>Cognito</td>
+<td>Cognito（使用者身分服務）</td>
+<td>AWS 的會員登入服務，可直接接到 API Gateway 做驗證</td>
+</tr>
+<tr>
+<td>OpenAPI / Swagger</td>
+<td>OpenAPI 規格</td>
+<td>一種描述 API 的標準格式，可用工具自動產生程式碼或文件</td>
+</tr>
+<tr>
+<td>REST / RPC</td>
+<td>REST 風格 / RPC 風格</td>
+<td>兩種設計 API 的方式：REST 以「資源」為中心，RPC 以「動作」為中心</td>
+</tr>
+<tr>
+<td>Edge location</td>
+<td>邊緣節點</td>
+<td>AWS 分布在世界各地的據點，讓使用者就近連線</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>已支援二進位資料：</strong> 2016 年 11 月以前只能傳純文字，大家只好把圖片等二進位資料用 base64 編碼；現在已經<a href="https://aws.amazon.com/about-aws/whats-new/2016/11/binary-data-now-supported-by-api-gateway/">直接支援二進位資料</a>。</li>
+<li><strong>支援 OpenAPI（Swagger）：</strong> 你可以用 <a href="https://swagger.io/">Swagger / OpenAPI</a> 這種與程式語言無關的格式描述 API，再用各種工具自動產生程式碼。</li>
+<li><strong>自動產生用戶端 SDK：</strong> 從 AWS 主控台或 <code>get-sdk</code> API 就能很容易地產生呼叫你 API 的用戶端程式碼。</li>
+<li><strong>內建 CloudWatch 日誌：</strong> 請求與回應可以直接記錄到 CloudWatch。<ul>
+<li>注意：請求或回應太大時，CloudWatch 會截斷日誌。想完整記錄，要在後端（例如 Lambda）自己記。</li>
+<li>好習慣：在用戶端記下每次請求的「請求 ID（request ID）」，出問題時可以拿這個 ID 去 CloudWatch 找對應紀錄，追查更快。</li>
+</ul>
+</li>
+<li><strong>多種保護 API 的方式：</strong> 內建支援 <a href="http://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html">AWS Cognito</a>，對大多數情境來說，用 Cognito 驗證使用者是最簡單的方法。<ul>
+<li>也可以自己寫 <a href="http://docs.aws.amazon.com/apigateway/latest/developerguide/use-custom-authorizer.html">自訂授權器（custom authorizer）</a>：本質上就是一個 Lambda，由你決定請求要不要放行。（現在官方稱為 Lambda authorizer。）</li>
+</ul>
+</li>
+<li><strong>不一定要 REST 風格：</strong> API Gateway 很適合 REST 風格，但用 RPC 風格（以「動作」命名，例如 <code>/sendEmail</code>）也完全可以，有時 API 結構反而更簡單、用戶端更好用。<ul>
+<li>RPC 風格特別適合「不直接面對使用者、位在系統較深層」的內部服務。</li>
+</ul>
+</li>
+</ul>
+<h3 id="替代方案與綁定程度"><a class="anchor" href="#替代方案與綁定程度" aria-hidden="true">#</a>替代方案與綁定程度</h3>
+<ul>
+<li><a href="https://getkong.org">Kong</a>：開源、可自行架設的 API 與微服務閘道，以 nginx + Lua 打造，可用外掛擴充。</li>
+<li><a href="https://tyk.io">Tyk</a>：用 Go 寫的開源 API 閘道，可放在雲端、自家機房或混合使用。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>換版部署不容易：</strong> 原文提到沒有內建機制讓同一個網域名稱從舊的 API Gateway 平順切換到新的，可能需要在前面再加一層（甚至再一個 API Gateway）來做轉換。（現在可用「自訂網域 + 基底路徑對應」與 Canary 部署處理，見下節。）</li>
+<li>🔸 <strong>只支援 HTTPS：</strong> 不支援未加密的 HTTP。這其實是好事。</li>
+<li>🔸 <strong>不支援多區域高可用（原文時期）：</strong> 原文說 API Gateway 只部署在單一區域，雖然有透過邊緣節點服務的全球端點，但無法在不同區域建立同一個主機名稱再用 Route 53 分流。參考：<a href="https://forums.aws.amazon.com/thread.jspa?messageID=735342&#735342">論壇討論</a>。（後來推出的「區域型端點」已能做到，見下節。）</li>
+<li>⚠️ <strong>整合逾時不能調（原文時期）：</strong> 各種整合類型（Lambda、HTTP 等）都有逾時上限，原文說這個上限不能調高。參考：<a href="http://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html#api-gateway-limits">API Gateway 限制</a></li>
+<li>🔸 <strong>504 錯誤難查：</strong> 只要是網路或底層傳輸問題，API Gateway 都回傳 504，CloudWatch 日誌可能只寫 <code>Execution failed due to an internal error</code>。可能原因之一是後端雖然正常運作，但回應不完全符合 HTTP 規範（例如分塊傳輸格式不正確）。可以直接用下列指令測試後端，看看有沒有報錯：</li>
+</ul>
+<pre><code>curl --raw -S -i &lt;backend-endpoint-url&gt;
+</code></pre>
+<ul>
+<li>🔸 <strong>X-Ray 追蹤不好用（原文時期）：</strong> 其他服務呼叫 API Gateway 時，追蹤會在這裡「斷掉」，API Gateway 也不會出現在服務地圖上。參考：<a href="http://docs.aws.amazon.com/xray/latest/devguide/xray-services-apigateway.html">X-Ray 與 API Gateway</a></li>
+<li>🔸 <strong>匯出功能要小心：</strong> 匯出的 Swagger 範本常常不完整，和 CORS 等 Swagger 擴充設定也搭配得不好。</li>
+<li>⚠️ <strong>改了要「部署」才生效：</strong> 很多修改需要透過主控台或 API 做一次「部署（deploy）」才會生效，而 API Gateway 不太會提醒你「有變更還沒部署」。如果改了設定卻沒反應，很可能只是忘了部署。<ul>
+<li>用 CloudFormation 部署時，除非「部署資源（Deployment resource）」本身有變更，否則不會自動重新部署。解法：每次更新都改動部署資源，或用自訂資源確保部署。</li>
+<li>改用 <a href="https://github.com/awslabs/serverless-application-model">SAM</a> 定義 API Gateway，每次更新堆疊都會自動產生新的部署。</li>
+</ul>
+</li>
+<li>🔸 <strong>不支援巢狀查詢參數：</strong> 方法請求不支援巢狀的 query string 參數。</li>
+<li>🔸 <strong>資源數量上限：</strong> 原文說每個 API 的資源數上限是 300。如果整個團隊或公司都部署到同一個 API Gateway，要注意這個限制。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>API 種類變多：</strong> 原文時期只有現在所謂的 <strong>REST API</strong>。2018 年推出 <strong>WebSocket API</strong>（即時雙向通訊），2019 年推出 <strong>HTTP API</strong>（功能較精簡，但更便宜、延遲更低，且內建 JWT 授權器）。新專案若功能需求簡單，常會優先考慮 HTTP API。</li>
+<li><strong>多區域部署：</strong> 原文說無法多區域；2017 年底推出**區域型端點（Regional endpoint）**後，可以在多個區域各部署一份 API，配合自訂網域與 Route 53 的延遲路由或容錯移轉做多區域架構。</li>
+<li><strong>平順切換版本：</strong> 原文說切換部署很麻煩；現在可以用<strong>自訂網域名稱（Custom domain）+ 基底路徑對應（base path mapping）</strong>，以及 stage 的 <strong>Canary 發布</strong>（把一小部分流量導向新版本）來處理。</li>
+<li><strong>逾時上限：</strong> 原文說整合逾時不能調；預設上限仍是 29 秒，但 2024 年起 REST API 的區域型與私有端點可以申請提高（需配合調降其他配額），細節請以 AWS 官方文件為準。</li>
+<li><strong>X-Ray：</strong> 原文說支援很麻煩；2018 年起 REST API 已支援直接開啟 X-Ray 主動追蹤，會出現在服務地圖上。</li>
+<li><strong>授權器改名：</strong> 原文的「custom authorizer」現在官方稱為 <strong>Lambda authorizer</strong>。</li>
+<li><strong>私有 API：</strong> 現在可以建立只能從 VPC 內部（透過介面端點）存取的 <strong>Private API</strong>。</li>
+<li><strong>Lambda 可直接有網址：</strong> 2022 年推出 Lambda Function URLs，簡單情境下可以不必經過 API Gateway。</li>
+<li>資源數量等配額多數已可申請調整，請以 AWS 官方文件為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 你在 API Gateway 主控台改了某個方法的設定，但呼叫 API 時完全沒變，最可能的原因是什麼？</summary>
+
+<p>忘了「部署（Deploy）」。API Gateway 的很多修改要部署到某個 stage 之後才會生效，而主控台不太會主動提醒你。用 CloudFormation 時也要注意部署資源有沒有更新，用 SAM 則會自動處理。</p>
+</details>
+
+<details>
+<summary>Q2. 對大多數情境來說，原文推薦用什麼方式驗證呼叫 API 的使用者？如果需求特殊呢？</summary>
+
+<p>原文認為用 AWS Cognito 最簡單。如果需求特殊，可以寫一個自訂授權器（現在稱為 Lambda authorizer），用你自己的邏輯決定每個請求要不要放行。</p>
+</details>
+
+<details>
+<summary>Q3. API Gateway 回傳 504，CloudWatch 只寫「internal error」，但後端伺服器明明有在跑，可能是什麼問題？怎麼測？</summary>
+
+<p>可能是後端的回應不完全符合 HTTP 規範（例如分塊傳輸格式不正確），API Gateway 無法正確處理就回 504。可以用 <code>curl --raw -S -i &lt;後端網址&gt;</code> 直接打後端，看看回應有沒有異常。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#api-gateway">原文英文段落：API Gateway</a></li>
+<li><a href="http://docs.aws.amazon.com/apigateway/latest/developerguide/">API Gateway 開發者指南</a></li>
+<li><a href="http://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html#api-gateway-limits">API Gateway 限制與配額</a></li>
+<li><a href="https://aws.amazon.com/api-gateway/pricing/">API Gateway 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="lambda.html"><small>上一章</small>λ Lambda 無伺服器函式</a>
+    <a class="pg next" href="step-functions.html"><small>下一章</small>🔀 Step Functions 流程</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

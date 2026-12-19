@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Scaling 自動擴展｜AWS 白話自學指南</title>
+<meta name="description" content="Auto Scaling 會依照流量或排程，自動幫你增加或減少 EC2 機器的數量，壞掉的機器也會自動換新。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="auto-scaling">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="active">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第三站：網路與流量</div>
+  <h1 class="page-title"><span class="ico">📶</span>Auto Scaling：自動調整機器數量</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Auto Scaling 會依照流量或排程，自動幫你增加或減少 EC2 機器的數量，壞掉的機器也會自動換新。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p><strong>自動擴展群組（Auto Scaling Group, ASG）</strong> 用來控制一個服務裡有幾台 EC2 執行個體，減少手動開機、關機的工作。</p>
+<p><strong>生活比喻：</strong> ASG 像一間餐廳的「排班經理」。</p>
+<ul>
+<li>你告訴經理：「最少要有 2 個服務生，最多 10 個，平常保持 3 個。」</li>
+<li>客人變多（CPU 使用率升高），經理就臨時叫人來上班（加機器）。</li>
+<li>客人變少，經理就讓多的人下班（減機器），省薪水。</li>
+<li>有服務生突然生病倒下（機器故障），經理會馬上找人頂替，讓人數維持在目標值。</li>
+<li>也可以照固定時間表排班：週末中午多排幾個人（排程擴展）。</li>
+</ul>
+<h3 id="三種常見用法"><a class="anchor" href="#三種常見用法" aria-hidden="true">#</a>三種常見用法</h3>
+<ol>
+<li><strong>動態（Dynamic）</strong>：依指標（例如 CPU 使用率）自動調整數量。</li>
+<li><strong>靜態（Static）</strong>：永遠維持固定數量，壞了就換。</li>
+<li><strong>排程（Scheduled）</strong>：在一天中的不同時段、或一週中的不同日子維持不同數量。</li>
+</ol>
+<p>調整的規則叫做<a href="http://docs.aws.amazon.com/autoscaling/latest/userguide/policy_creating.html">擴展政策（Scaling Policies）</a>。</p>
+<h3 id="費用"><a class="anchor" href="#費用" aria-hidden="true">#</a>💸 費用</h3>
+<p>ASG <a href="https://aws.amazon.com/autoscaling/pricing/">本身不收費</a>，你只要付它開出來的 EC2 和 CloudWatch 費用。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：流量有高低起伏的網站或 API，例如白天忙、半夜閒。</li>
+<li>適合：<strong>無狀態（stateless）、可以水平擴展</strong>的服務，也就是任何一台機器都能處理任何請求、資料不存在機器本身。</li>
+<li>適合：<strong>就算不需要自動加減，也建議把機器放進 ASG</strong>，讓它自動替換壞掉的機器，維持穩定。</li>
+<li>不適合：有狀態的服務（例如資料存在本機硬碟的單台資料庫），隨意加減或替換機器會出問題。</li>
+<li>不適合 / 有更好的選擇：如果是容器或 Lambda，它們有各自的擴展機制（ECS Service Auto Scaling、Lambda 自動擴展），不一定要直接用 EC2 ASG。</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Auto Scaling Group (ASG)</td>
+<td>自動擴展群組</td>
+<td>一組由 Auto Scaling 管理的 EC2 機器</td>
+</tr>
+<tr>
+<td>Desired Capacity</td>
+<td>期望容量</td>
+<td>目前想要維持的機器數量</td>
+</tr>
+<tr>
+<td>Min / Max Size</td>
+<td>最小／最大數量</td>
+<td>機器數量的下限和上限</td>
+</tr>
+<tr>
+<td>Scaling Policy</td>
+<td>擴展政策</td>
+<td>什麼情況下要加或減機器的規則</td>
+</tr>
+<tr>
+<td>Scale Out / Scale In</td>
+<td>擴展／縮減</td>
+<td>增加機器／減少機器</td>
+</tr>
+<tr>
+<td>Health Check</td>
+<td>健康檢查</td>
+<td>判斷機器是否正常運作</td>
+</tr>
+<tr>
+<td>Launch Template</td>
+<td>啟動範本</td>
+<td>告訴 ASG 新機器要用哪個 AMI、機型、設定</td>
+</tr>
+<tr>
+<td>Launch Configuration</td>
+<td>啟動組態</td>
+<td>舊版的啟動設定，已不建議使用</td>
+</tr>
+<tr>
+<td>Load Balancer</td>
+<td>負載平衡器</td>
+<td>把流量分配給多台機器（CLB/ALB/NLB）</td>
+</tr>
+<tr>
+<td>Stateless</td>
+<td>無狀態</td>
+<td>機器本身不保存重要資料，可隨時替換</td>
+</tr>
+<tr>
+<td>ReplaceUnhealthy</td>
+<td>替換不健康機器</td>
+<td>ASG 自動替換故障機器的功能</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>💸 省錢</strong>：讓機器數量貼近實際需求，很多工作負載可以因此省下大筆費用。</li>
+<li><strong>搭配負載平衡器</strong>：ASG + 負載平衡器（原文說 CLB）是應付流量變化的常見組合。新機器開好後自動加入負載平衡器，關掉的自動移除。</li>
+<li><strong>動態擴展最適合無狀態服務</strong>：可以水平擴展（多開幾台一樣的）的服務最好用。</li>
+<li><strong>所有機器都放進 ASG</strong>：即使你不打算自動加減機器，也強烈建議把機器放在 ASG 裡。只要設定目標數量，ASG 就會確保運作中的機器數量等於目標，<strong>有機器掛掉或被判定不健康時會自動替換</strong>，服務更穩定。</li>
+<li><strong>用負載平衡器的健康檢查</strong>：可以<a href="http://docs.aws.amazon.com/autoscaling/latest/userguide/healthcheck.html">設定 ASG 根據 CLB 或 ALB 的健康檢查結果</a>終止不健康的機器。這比只看 EC2 狀態更準，因為能發現「機器開著但網站沒回應」的情況。</li>
+<li><strong>（補充）新機器開機要快</strong>：自動擴展時，新機器越快能接流量越好。可以把軟體預先「烘焙」進 AMI（見 AMI 章節）。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>ReplaceUnhealthy 可能誤殺很忙的機器</strong>：ASG 預設會砍掉被 EC2 判定為「沒有回應」的機器。但如果某台機器 CPU 連續幾分鐘滿載，可能看起來像沒回應，結果被 <a href="http://docs.aws.amazon.com/autoscaling/latest/userguide/as-suspend-resume-processes.html#process-types">ReplaceUnhealthy</a> 換掉，反而更糟。<ul>
+<li>如果你的機器本來就會長時間高 CPU，可以考慮暫停這個功能。</li>
+<li>但暫停後，偵測並處理故障機器就變成<strong>你自己的責任</strong>。</li>
+</ul>
+</li>
+<li>🔸 <strong>（補充）擴展需要時間</strong>：從觸發警報、開新機器到可以接流量，通常要幾分鐘。瞬間暴增的流量，ASG 可能跟不上，要預留一些餘裕或搭配排程擴展。</li>
+<li>🔸 <strong>（補充）縮減時機器會被直接終止</strong>：機器本機硬碟上的資料會消失。重要資料要存在 S3、EBS 快照或資料庫，不要只存在機器上。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>啟動組態淘汰，改用啟動範本：</strong> 原文時代常用「啟動組態（Launch Configuration）」。現在 AWS 已停止替它加新功能，並逐步限制新帳號建立。<strong>請改用啟動範本（Launch Template）</strong>，它支援新機型、混合機型、Spot 等功能。實際限制時程請以官方公告為準。</li>
+<li><strong>目標追蹤擴展：</strong> 現在最常用的是 <strong>目標追蹤（Target Tracking）</strong> 政策，例如「讓平均 CPU 維持在 50%」，ASG 會自動算要加減幾台，比原文時代自己設「超過多少加幾台」簡單很多。</li>
+<li><strong>預測擴展：</strong> <strong>預測擴展（Predictive Scaling）</strong> 會根據過去的流量規律，提前把機器開好，解決「擴展跟不上」的問題。</li>
+<li><strong>混合機型與 Spot：</strong> 一個 ASG 可以同時用多種機型，並混合隨需和 Spot 執行個體，大幅省錢；<strong>容量再平衡（Capacity Rebalancing）</strong> 會在 Spot 可能被收回前先補上新機器。</li>
+<li><strong>暖池（Warm Pools）：</strong> 預先準備好「已開機、待命」的機器，需要時很快就能上線，適合開機很慢的應用程式。</li>
+<li><strong>執行個體重新整理（Instance Refresh）：</strong> 換新 AMI 時，可以讓 ASG 自動分批替換所有機器，不用自己寫腳本。</li>
+<li><strong>負載平衡器：</strong> 原文說的 CLB（Classic Load Balancer）已是舊世代，新架構請用 <strong>ALB</strong>（網頁/HTTP）或 <strong>NLB</strong>（TCP/UDP）。</li>
+<li><strong>ReplaceUnhealthy：</strong> 這個功能和暫停機制仍然存在。現在還可以設定健康檢查寬限期（grace period），讓新開機的機器有時間啟動完成，不會一開機就被判定不健康。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 你只有 2 台固定的網站伺服器，流量很穩定，不需要自動加減機器。還有必要用 ASG 嗎？</summary>
+
+<p>有。把機器放進 ASG 並設定期望數量為 2，萬一有一台壞掉，ASG 會自動開一台新的替補，服務更穩定。而且 ASG 本身不收費。</p>
+</details>
+
+<details>
+<summary>Q2. 為什麼「無狀態」的服務最適合用自動擴展？</summary>
+
+<p>因為自動擴展會隨時新增或終止機器。無狀態服務的任何一台機器都能處理任何請求，重要資料不存在機器本身，所以機器被終止也不會遺失資料，新機器開起來馬上就能工作。</p>
+</details>
+
+<details>
+<summary>Q3. 你的影片轉檔機器常常 CPU 滿載，結果一直被 ASG 換掉，可能的原因和處理方式是？</summary>
+
+<p>CPU 長時間滿載時，機器可能看起來沒回應，被 ASG 的 ReplaceUnhealthy 判定為不健康而替換。可以考慮暫停 ReplaceUnhealthy，或調整健康檢查方式與寬限期；但暫停後，偵測和處理真正故障的機器就要自己負責。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#auto-scaling">原文英文段落：Auto Scaling</a></li>
+<li><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html">Amazon EC2 Auto Scaling 使用者指南</a></li>
+<li><a href="http://docs.aws.amazon.com/autoscaling/latest/userguide/healthcheck.html">Auto Scaling 健康檢查</a></li>
+<li><a href="https://aws.amazon.com/ec2/autoscaling/faqs/">Auto Scaling 常見問題</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="load-balancers.html"><small>上一章</small>⚖️ 負載平衡器</a>
+    <a class="pg next" href="elastic-ip.html"><small>下一章</small>📍 Elastic IP</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

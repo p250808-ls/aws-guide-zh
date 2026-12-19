@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glacier 封存｜AWS 白話自學指南</title>
+<meta name="description" content="Glacier 是專門存「幾乎不會再拿出來看」資料的低價封存服務，價格比一般 S3 便宜很多，但取回資料可能要等好幾個小時。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="glacier">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="active">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第四站：資料庫與儲存</div>
+  <h1 class="page-title"><span class="ico">🧊</span>Glacier：超便宜但取件很慢的冷凍倉庫（現為 S3 Glacier 儲存類別）</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Glacier 是專門存「幾乎不會再拿出來看」資料的低價封存服務，價格比一般 S3 便宜很多，但取回資料可能要等好幾個小時。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>Glacier 是比 S3 更便宜的儲存選擇，適合很少存取的資料，例如封存檔、法規要求保存的紀錄、舊的備份。代價是：要把資料拿回來時，通常要等好幾個小時（原文說一般是 <a href="https://aws.amazon.com/glacier/faqs/#dataretrievals">3–5 小時</a>）。</p>
+<p><strong>生活比喻：</strong> S3 像家裡的書櫃，想拿書隨手就有；Glacier 像是郊外的「冷凍倉儲」，租金超便宜，但要拿東西得先打電話預約，倉儲人員幾個小時後才把箱子送出來。而且每存、每取一箱都要收手續費，所以最好把小東西先裝箱再送去。</p>
+<p>幾個重點：</p>
+<ul>
+<li>AWS <a href="https://en.wikipedia.org/wiki/Amazon_Glacier#Storage">從未公開</a> Glacier 用的是什麼儲存媒體，可能是低轉速硬碟，甚至是磁帶。</li>
+<li>更便宜的一層叫 <strong>Glacier Deep Archive（深度封存）</strong>，<a href="https://aws.amazon.com/blogs/aws/new-amazon-s3-storage-class-glacier-deep-archive/">原文說</a>取回約要 12 小時，但價格大約每 PB 每月一千美元左右。</li>
+<li><strong>名稱提醒：</strong> 原文寫的是獨立服務「Amazon Glacier」（用「保管庫 vault」存資料）。現在一般人使用的是 <strong>S3 的 Glacier 儲存類別</strong>：資料還是放在 S3 儲存貯體（bucket）裡，只是把物件的「儲存類別」設成 Glacier，或用生命週期規則自動轉過去。詳見「這幾年的變化」。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>法規或公司規定要保存好幾年、但幾乎不會查閱的資料（例如帳務紀錄、醫療影像封存）。</li>
+<li>長期備份的「最後一道防線」。</li>
+<li>已結案的專案素材、舊的記錄檔。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>經常需要讀取的資料 → 用 S3 Standard。</li>
+<li>偶爾才讀、但讀的時候要馬上拿到 → 用 S3 Standard-IA，或 S3 Glacier Instant Retrieval（毫秒取回）。</li>
+<li>不知道存取頻率 → 用 S3 Intelligent-Tiering，讓 AWS 自動幫你搬。</li>
+<li>大量很小的檔案 → 每個檔案都有固定成本和額外空間，先打包壓縮再放進來，否則可能反而更貴。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Archive</td>
+<td>封存 / 封存檔</td>
+<td>長期保存、很少取用的資料</td>
+</tr>
+<tr>
+<td>Storage class</td>
+<td>儲存類別</td>
+<td>S3 物件的「存放等級」，決定價格與取用速度</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>取回</td>
+<td>把封存的資料「解凍」出來，才能下載</td>
+</tr>
+<tr>
+<td>Retrieval tier</td>
+<td>取回速度等級</td>
+<td>Expedited（加急）、Standard（標準）、Bulk（大量）三種，越快越貴</td>
+</tr>
+<tr>
+<td>Vault</td>
+<td>保管庫</td>
+<td>舊版獨立 Glacier 服務存放封存檔的地方</td>
+</tr>
+<tr>
+<td>Lifecycle rule</td>
+<td>生命週期規則</td>
+<td>設定「放幾天後自動轉成較便宜的儲存類別」</td>
+</tr>
+<tr>
+<td>Deep Archive</td>
+<td>深度封存</td>
+<td>最便宜、取回最慢的一層</td>
+</tr>
+<tr>
+<td>Break-even point</td>
+<td>損益平衡點</td>
+<td>搬過去的手續費被省下的儲存費賺回來的時間點</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>資料量超大時可以「寄硬碟」：</strong> 原文提到可以把資料存在 USB 或 eSATA 硬碟，實體<a href="https://aws.amazon.com/blogs/aws/send-us-that-data/">寄給 Amazon</a>，由他們匯入 Glacier。現在這類實體搬運服務改由 AWS Snow 系列處理，但產品線近年有調整，請以官方文件為準。</li>
+<li><strong>先打包再上傳：</strong> （由原文陷阱整理）大量小檔案請先用 zip、tar 等打包成大檔再封存，可以大幅降低請求費和額外空間成本。</li>
+<li><strong>用生命週期規則自動轉存：</strong> （補充）在 S3 設定「物件建立 N 天後轉到 Glacier 類別」，就不用手動搬。</li>
+<li><strong>取回時選對速度：</strong> （補充）不急的大量資料選便宜的 Bulk，急用才選 Expedited。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>取回非常慢：</strong> 名字就叫 Glacier（冰河），取回資料慢得像冰河在移動，一般要 3–5 小時或更久。要先發出取回請求、等它準備好，才能下載。</li>
+<li>🔸 <strong>每個檔案都有固定成本：</strong> 每次上傳（PUT）或下載（GET）都要付請求費，而且原文說每個檔案還有 32 KB 的額外儲存開銷。大量小檔案進出 Glacier 可能非常貴，<strong>建議先打包成大檔再上傳</strong>。</li>
+<li>💸 <strong>從 S3 轉存到 Glacier 也要錢：</strong> 原文提到每 1,000 個轉存請求要 <a href="https://aws.amazon.com/s3/pricing/">0.05 美元</a>（原文時代的價格）。如果你有大量的小物件，可能要<a href="https://alestic.com/2012/12/s3-glacier-costs/">很久才能回本</a>（一次性的轉存費 vs. 每月省下的儲存費）。先算清楚再搬。</li>
+<li>⚠️ <strong>最短儲存期限：</strong> （補充）Glacier 類別有最短計費天數（例如 Flexible Retrieval 90 天、Deep Archive 180 天），提早刪除還是要付滿這段時間的費用。確切天數請以 AWS 官方價格頁為準。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>現在叫「S3 Glacier 儲存類別」，而且有三種：</strong> 原文時代 Glacier 主要是獨立服務。現在 AWS 把它整合成 S3 的儲存類別，分成：<ul>
+<li><strong>S3 Glacier Instant Retrieval（即時取回，2021 推出）：</strong> 存取時毫秒取回，適合一季才看一次、但要馬上拿到的資料。</li>
+<li><strong>S3 Glacier Flexible Retrieval（彈性取回）：</strong> 就是原本的「S3 Glacier」改名而來，取回從幾分鐘（加急）到數小時（標準約 3–5 小時，大量約 5–12 小時）。</li>
+<li><strong>S3 Glacier Deep Archive（深度封存，2019 推出）：</strong> 最便宜，取回通常在 12 小時內（大量取回可能到 48 小時）。</li>
+</ul>
+</li>
+<li><strong>原本的獨立 Glacier（vault）服務不建議新用戶使用：</strong> AWS 已宣布舊的獨立 Glacier 服務（現稱 Amazon Glacier，用 vault 那一套 API）不再開放給新客戶（約 2025 年底起），既有用戶仍可繼續使用。新專案請直接用 S3 的 Glacier 儲存類別。確切時程與條件請以 AWS 官方公告為準。</li>
+<li><strong>小物件不再預設轉存：</strong> 原文提醒小物件轉存不划算。AWS 後來也調整了 S3 生命週期的預設行為：小於 128 KB 的物件預設不會被轉到其他儲存類別，以避免這種「越轉越貴」的情況。</li>
+<li><strong>價格持續調整：</strong> 原文的 0.05 美元 / 1,000 請求、Deep Archive 約每 PB 每月一千美元等數字，都可能已經改變，請以 <a href="https://aws.amazon.com/s3/pricing/">S3 價格頁</a> 為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 我有一百萬個 5 KB 的小記錄檔要長期封存，直接一個一個丟到 Glacier 好嗎？</summary>
+
+<p>不好。每個檔案都有固定的請求費和額外的儲存開銷，一百萬個小檔案會讓成本暴增，甚至比不封存還貴。應該先把它們打包壓縮成少數幾個大檔，再放進 Glacier 類別。</p>
+</details>
+
+<details>
+<summary>Q2. 我的資料一年只看一兩次，但每次查都希望馬上拿到，應該選哪個儲存類別？</summary>
+
+<p>可以選 S3 Glacier Instant Retrieval。它的儲存價格接近封存等級，但取回是毫秒等級，不用等好幾個小時。如果可以接受等待，Flexible Retrieval 或 Deep Archive 更便宜。</p>
+</details>
+
+<details>
+<summary>Q3. 原文說的「Glacier」和現在說的「S3 Glacier Flexible Retrieval」有什麼關係？</summary>
+
+<p>S3 Glacier Flexible Retrieval 就是原本「S3 Glacier」儲存類別改名而來。現在 Glacier 主要以 S3 儲存類別的形式使用，資料放在 S3 儲存貯體裡；原本那套獨立的 vault 服務已不再開放給新客戶。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#glacier">原文英文段落：Glacier</a></li>
+<li><a href="https://aws.amazon.com/s3/storage-classes/glacier/">S3 Glacier 儲存類別介紹</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html">S3 儲存類別說明（官方使用者指南）</a></li>
+<li><a href="https://aws.amazon.com/s3/pricing/">S3 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="efs.html"><small>上一章</small>📁 EFS 共享檔案系統</a>
+    <a class="pg next" href="lambda.html"><small>下一章</small>λ Lambda 無伺服器函式</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

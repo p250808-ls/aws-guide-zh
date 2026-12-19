@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNS 通知推播｜AWS 白話自學指南</title>
+<meta name="description" content="Amazon SNS（Simple Notification Service，簡單通知服務）讓你發一則訊息到「主題」，AWS 會同時推送給所有訂閱這個主題的人或程式。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="sns">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="active">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第六站：訊息、分析與其他服務</div>
+  <h1 class="page-title"><span class="ico">📣</span>SNS：一次通知很多人的廣播系統</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Amazon SNS（Simple Notification Service，簡單通知服務）讓你發一則訊息到「主題」，AWS 會同時推送給所有訂閱這個主題的人或程式。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>SNS 是一種「發布 / 訂閱（Pub/Sub, Publish/Subscribe）」服務：</p>
+<ul>
+<li><strong>發布者（Publisher）</strong> 把訊息送到一個 <strong>主題（Topic）</strong>。</li>
+<li>主題可以有很多 <strong>訂閱者（Subscriber）</strong>。</li>
+<li>每個訂閱者都會收到一份訊息的<strong>複本</strong>，透過它自己選的方式收到：Email、簡訊（SMS）、SQS 佇列、HTTP/HTTPS 網址，或直接觸發 Lambda 函式。</li>
+</ul>
+<p>SNS 也可以用來發送手機推播通知。它由 AWS 全代管，可以處理非常大量的訊息。</p>
+<p><strong>生活比喻：</strong> SNS 像 LINE 群組的「公告」。你在群組裡發一則公告，所有成員同時收到；有人用手機收、有人用電腦收，各用各的方式，但內容一樣。你不用一個一個私訊。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>一件事發生後，要<strong>同時通知好幾個系統或好幾個人</strong>。</li>
+<li>收 AWS 本身的通知：CloudWatch 警示、Auto Scaling 事件、帳單預算警示等，都常用 SNS 寄 Email 給你。</li>
+<li>當作不同系統之間的「膠水」，例如 GitHub 事件觸發 AWS 上的動作。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>工作需要排隊、只讓一個工人處理一次：用 <strong>SQS</strong>。</li>
+<li>需要依事件內容做複雜的轉送規則、或要接很多 SaaS 服務的事件：可以考慮 <strong>EventBridge</strong>。</li>
+<li>原文提到的替代品：Kafka、Azure Notification Hubs、Google Cloud Pub/Sub。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Topic</td>
+<td>主題</td>
+<td>訊息的發送頻道，像一個群組</td>
+</tr>
+<tr>
+<td>Publisher</td>
+<td>發布者</td>
+<td>把訊息送到主題的程式或服務</td>
+</tr>
+<tr>
+<td>Subscriber</td>
+<td>訂閱者</td>
+<td>接收主題訊息的對象</td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td>訂閱</td>
+<td>「誰」用「什麼方式」收某個主題的設定</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>協定</td>
+<td>訂閱者接收的方式：Email、SMS、SQS、HTTP/S、Lambda 等</td>
+</tr>
+<tr>
+<td>Push Model</td>
+<td>推送模式</td>
+<td>SNS 主動把訊息送給訂閱者</td>
+</tr>
+<tr>
+<td>Fan-out</td>
+<td>扇出</td>
+<td>一則訊息同時複製給很多接收者</td>
+</tr>
+<tr>
+<td>Delivery Policy</td>
+<td>傳送政策</td>
+<td>送 HTTP/S 失敗時要怎麼重試（例如逐步拉長間隔）</td>
+</tr>
+</tbody></table>
+</div><h2 id="sns-和-sqs-怎麼分"><a class="anchor" href="#sns-和-sqs-怎麼分" aria-hidden="true">#</a>SNS 和 SQS 怎麼分？</h2>
+<p>原文特別整理了兩者的差別，這是新手很容易搞混的地方：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比較</th>
+<th>SNS（通知）</th>
+<th>SQS（佇列）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>運作方式</td>
+<td><strong>推送（push）</strong>：SNS 主動送出</td>
+<td><strong>拉取（pull）</strong>：消費者自己來拿</td>
+</tr>
+<tr>
+<td>一則訊息給誰</td>
+<td><strong>所有</strong>訂閱者各一份</td>
+<td>通常只給<strong>一個</strong>消費者處理</td>
+</tr>
+<tr>
+<td>訊息會不會留著</td>
+<td>推送出去就結束，不能在主題上刪訊息</td>
+<td>留在佇列中，直到消費者處理完刪除</td>
+</tr>
+<tr>
+<td>接收方式</td>
+<td>Email、SMS、SQS、HTTP/S、Lambda 等多種</td>
+<td>消費者透過 HTTPS 呼叫 API 拉取</td>
+</tr>
+<tr>
+<td>共同點</td>
+<td>都是 AWS 全代管、可大規模擴展的訊息服務</td>
+<td>同左</td>
+</tr>
+</tbody></table>
+</div><p>簡單記法：<strong>SNS 是「廣播」，SQS 是「排隊」。</strong></p>
+<h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<p><strong>扇出架構：一次分給多個獨立系統。</strong> 讓多個訂閱者訂閱同一個主題，事件就會同時送到各個系統。最常見的組合是「SNS 主題 + 多個 SQS 佇列」，每個佇列背後是不同的處理程式，彼此互不影響。參考 <a href="http://docs.aws.amazon.com/sns/latest/dg/SNS_Scenarios.html">SNS 情境說明</a>。</p>
+<p><strong>用 SNS 做 Webhook，並有重試機制。</strong> SNS 可以把訊息推送到 HTTP/HTTPS 網址（Webhook），送失敗時會依<a href="http://docs.aws.amazon.com/sns/latest/dg/DeliveryPolicies.html">傳送政策</a>自動重試，並逐步拉長重試間隔（退避，Backoff）。</p>
+<p><strong>SQS 佇列可以訂閱 SNS 主題。</strong> 這讓「推送」的訊息可以先存進佇列，消費者再依自己的速度處理。</p>
+<p><strong>AWS 服務的通知大多透過 SNS。</strong> 例如 <a href="http://docs.aws.amazon.com/autoscaling/latest/userguide/ASGettingNotifications.html">Auto Scaling 群組通知</a>、<a href="http://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/US_SetupSNS.html">CloudWatch 警示</a>。自學時最常用的就是：建立一個 SNS 主題、用 Email 訂閱，然後讓帳單警示寄信給你。</p>
+<p><strong>當系統之間的膠水。</strong> 原文提到 SNS 常被用來串接不同系統，例如 GitHub 和 AWS 服務。</p>
+<p><strong>記得確認 Email 訂閱。</strong>（補充）用 Email 訂閱主題後，AWS 會先寄一封確認信，你要點連結確認，之後才會收到通知。很多人設好警示卻收不到信，就是忘了這一步。</p>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<p>🔸 <strong>HTTP/S 訂閱者必須是公開網址。</strong> SNS 不能直接呼叫私有網路（例如 VPC 私有子網路）裡的網址。需要通知私有系統時，可以改用 SQS 或 Lambda 當中介。</p>
+<p>🔸 <strong>（原文時期）加密的 SQS 佇列收不到 SNS 訊息。</strong> 原文提到，在扇出架構中，開了伺服器端加密（SSE）的 SQS 佇列<a href="https://lobster1234.github.io/2017/10/14/fan-out-with-sns-and-sqs-gotcha/">會收不到</a> SNS 的訊息。現在的情況見下方。</p>
+<p>🔸 <strong>（補充）SNS 預設不保證順序、也可能重複送。</strong> 需要順序與去重複時，使用 SNS FIFO 主題（見下方）。</p>
+<p>🔸 <strong>（補充）簡訊（SMS）要錢，而且各國規定不同。</strong> 發簡訊會依國家收費，有些國家需要事先註冊寄件者資訊。自學時用 Email 通知就好。</p>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>加密 SQS 可以收 SNS 訊息了：</strong> 原文說加密的 SQS 佇列收不到 SNS 訊息；現在只要佇列使用「客戶自管的 KMS 金鑰」，並在金鑰政策中允許 SNS 使用，就能正常運作；SQS 自管金鑰（SSE-SQS）也可搭配使用。實際設定請以 AWS 官方文件為準。</li>
+<li><strong>SNS FIFO 主題（2020）：</strong> 新增先進先出主題，保證順序、去除重複，可以搭配 SQS FIFO 佇列。</li>
+<li><strong>訊息篩選（Message Filtering）：</strong> 訂閱者可以設定篩選條件，只收自己關心的訊息，不用全部收下再丟掉。</li>
+<li><strong>簡訊功能移轉：</strong> SNS 的簡訊功能在後台逐步與 <strong>AWS End User Messaging</strong>（原 Amazon Pinpoint 的簡訊功能）整合，部分簡訊設定改到那邊管理。</li>
+<li><strong>EventBridge 興起：</strong> 需要依事件內容做複雜轉送、或接收第三方 SaaS 事件時，現在很多人改用 EventBridge；SNS 仍是「簡單廣播通知」的首選。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 想讓「新訂單」事件同時送到出貨系統、會計系統、通知系統，各自獨立處理，該怎麼設計？</summary>
+
+<p>用扇出（Fan-out）架構：建立一個 SNS 主題，讓三個系統各自的 SQS 佇列（或 Lambda）訂閱它。發一則訊息，三邊都會收到複本，彼此互不影響。</p>
+</details>
+
+<details>
+<summary>Q2. 你設定了帳單警示用 SNS 寄 Email，但一直沒收到信，最可能是什麼原因？</summary>
+
+<p>最常見的原因是沒有點 Email 訂閱的確認信。SNS 會先寄確認信，確認後才會開始寄通知。也記得看看垃圾信件匣。</p>
+</details>
+
+<details>
+<summary>Q3. SNS 可以直接把訊息推送到 VPC 私有子網路裡的網址嗎？</summary>
+
+<p>不行。SNS 的 HTTP/S 訂閱者必須是公開網址。要通知私有系統，可以讓 SQS 佇列或 Lambda 訂閱主題，再由它們轉交。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#sns">原文英文段落：SNS</a></li>
+<li><a href="https://aws.amazon.com/sns/faqs/">Amazon SNS 常見問題（官方）</a></li>
+<li><a href="http://docs.aws.amazon.com/sns/latest/dg/SendMessageToSQS.html">把 SNS 訊息送到 SQS（官方）</a></li>
+<li><a href="https://aws.amazon.com/sns/pricing/">Amazon SNS 價格（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="sqs.html"><small>上一章</small>📬 SQS 訊息佇列</a>
+    <a class="pg next" href="ses.html"><small>下一章</small>✉️ SES 寄信服務</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#sns-和-sqs-怎麼分">SNS 和 SQS 怎麼分？</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

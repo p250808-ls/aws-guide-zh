@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Manager 憑證｜AWS 白話自學指南</title>
+<meta name="description" content="AWS Certificate Manager（ACM）幫你申請、存放、自動續約 SSL/TLS 憑證，讓網站可以用 https:// 安全連線。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="certificate-manager">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="active">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第七站：自動化與安全進階</div>
+  <h1 class="page-title"><span class="ico">📜</span>Certificate Manager：免費幫你管理 HTTPS 憑證</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> AWS Certificate Manager（ACM）幫你申請、存放、自動續約 SSL/TLS 憑證，讓網站可以用 <code>https://</code> 安全連線。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>當你在瀏覽器網址列看到一個小鎖頭，代表這個網站有一張「SSL/TLS 憑證」。憑證證明「這個網站真的是它自稱的那個網域」，並讓你和網站之間的資料加密傳輸。</p>
+<p>以前要弄一張憑證很麻煩：要付錢買、要手動安裝、一年後還要記得續約，忘了續約網站就會跳出嚇人的「不安全」警告。</p>
+<p>ACM 就是 AWS 幫你處理這些麻煩事的服務：</p>
+<ul>
+<li>可以直接<strong>在 AWS 申請新憑證</strong>（AWS 自己發的公開憑證不另外收費）。</li>
+<li>也可以<strong>匯入你在別處買的憑證</strong>，統一管理。</li>
+<li>AWS 發的憑證會<strong>自動續約</strong>，不用自己記日期。</li>
+</ul>
+<p><strong>生活比喻：</strong> ACM 像是大樓管理處幫你辦「門牌證明」。你只要證明這個門牌（網域）真的是你的，管理處就幫你發證明、掛在門口，到期前還會自動幫你換新，你完全不用操心。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>你的網站放在 AWS 的負載平衡器（Load Balancer）、CloudFront、API Gateway 或 Elastic Beanstalk 後面，想要啟用 HTTPS。</li>
+<li>你不想再手動管理憑證的到期日。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>你想把憑證裝在<strong>自己的 EC2 伺服器上</strong>（例如自己跑 Nginx）：AWS 發的憑證原本不能匯出，這種情況常用免費的 Let&#39;s Encrypt。（2025 年後 ACM 有推出「可匯出的公開憑證」付費選項，見下方「這幾年的變化」。）</li>
+<li>IoT 裝置的憑證：AWS IoT 有自己的一套憑證機制。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SSL/TLS Certificate</td>
+<td>SSL/TLS 憑證</td>
+<td>證明網站身分、讓連線加密的電子文件</td>
+</tr>
+<tr>
+<td>Domain Validated (DV)</td>
+<td>網域驗證型憑證</td>
+<td>只驗證「你擁有這個網域」，不驗證公司身分。ACM 發的就是這種</td>
+</tr>
+<tr>
+<td>DNS Validation</td>
+<td>DNS 驗證</td>
+<td>在網域的 DNS 設定裡加一筆指定紀錄，證明網域是你的（推薦）</td>
+</tr>
+<tr>
+<td>Email Validation</td>
+<td>Email 驗證</td>
+<td>AWS 寄信到網域相關信箱，你點連結確認（較麻煩）</td>
+</tr>
+<tr>
+<td>Wildcard Certificate</td>
+<td>萬用字元憑證</td>
+<td>像 <code>*.example.com</code> 這樣，一張憑證涵蓋同一層的所有子網域</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>匯入</td>
+<td>把在別處買的憑證放進 ACM 管理</td>
+</tr>
+<tr>
+<td>Renewal</td>
+<td>續約</td>
+<td>憑證到期前換發新的</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>區域</td>
+<td>AWS 在世界各地的資料中心群，例如 us-east-1（維吉尼亞北部）</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<p><strong>ACM 能用在哪些服務？</strong> 原文列出：受管的負載平衡器（Load Balancers）、CloudFront、API Gateway、Elastic Beanstalk。也就是說，憑證是「掛」在這些 AWS 服務上，而不是你自己裝在伺服器裡。</p>
+<p><strong>驗證方式優先選 DNS 驗證。</strong> 申請憑證時要證明網域是你的，有兩種方法：</p>
+<ol>
+<li><strong>DNS 驗證（推薦）</strong>：在網域的 DNS 加一筆 CNAME 紀錄。如果你的網域就放在 Route 53，而且你有權限，主控台上按一個按鈕就能自動加好。網域不在 Route 53 的話，就要自己去 DNS 服務商那裡手動新增。</li>
+<li><strong>Email 驗證</strong>：AWS 會寄信到網域的管理信箱，你要一一點開確認。網域多的時候非常麻煩。</li>
+</ol>
+<p>DNS 驗證的另一個好處：<strong>續約時也能自動完成</strong>，因為那筆 DNS 紀錄一直留著。</p>
+<p><strong>測試用網域沒有設信箱？用 DNS 驗證就好。</strong> 原文特別提到，以前很多人卡在測試網域收不到驗證信，現在改用 DNS 驗證就解決了。</p>
+<p><strong>自動續約的流程。</strong> ACM 續約 AWS 發的憑證時，會依序嘗試：</p>
+<ol>
+<li>連到你的網域看 HTTPS，確認正在使用的就是這張憑證；</li>
+<li>不行的話，檢查當初用來驗證的 DNS 紀錄是否還在；</li>
+<li>再不行，就改寄 Email 請你手動確認。</li>
+</ol>
+<p>所以<strong>驗證用的 DNS 紀錄不要刪掉</strong>，否則續約可能卡住。</p>
+<p><strong>萬用字元憑證只涵蓋「同一層」。</strong> 例如一張 <code>*.bar.example.com</code> 的憑證：</p>
+<ul>
+<li>✅ 可以用在 <code>foo.bar.example.com</code></li>
+<li>❌ 不能用在 <code>bar.example.com</code>（少一層）</li>
+<li>❌ 不能用在 <code>www.bar.foo.example.com</code>（多一層或不同層）</li>
+</ul>
+<p>需要的話，要把這些網域另外加進同一張憑證的申請清單裡。</p>
+<p><strong>沒收到驗證信，先看垃圾信件匣。</strong> 使用 Email 驗證時，AWS 會同時寄信給好幾個地址，有些防垃圾郵件系統會把它當成垃圾信。</p>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<p>⚠️ <strong>CloudFront 用的憑證一定要在 us-east-1（維吉尼亞北部）申請或匯入。</strong> 這是新手最常踩的坑：你在東京區申請的憑證，在 CloudFront 設定畫面裡根本看不到。</p>
+<p>⚠️ <strong>負載平衡器用的憑證必須和負載平衡器在同一個區域。</strong> 憑證不能在區域之間搬移或複製。如果同一個網域在多個區域都有負載平衡器，每個區域都要各申請一張。</p>
+<p>🔸 <strong>ACM 發的憑證不能拿到 AWS 以外使用（鎖定效應）。</strong> 原文寫得很清楚：AWS 發的憑證只能用在支援 ACM 的 AWS 服務上；但你<strong>自己匯入</strong>的憑證，原本的檔案還是可以在其他地方用。</p>
+<p>🔸 <strong>IoT 有自己的憑證方式。</strong> AWS IoT 裝置憑證不是用 ACM 管理，請看 <a href="http://docs.aws.amazon.com/iot/latest/developerguide/create-device-certificate.html">IoT 的說明文件</a>。</p>
+<p>🔸 <strong>一張憑證可放的網域數有上限。</strong> 原文時期預設是 10 個，可以請 AWS 客服提高（原文說最多 100 個）。如果用 Email 驗證，每個網域都要各自點一次確認信，網域一多會很痛苦。</p>
+<p>🔸 <strong>不能在既有憑證上加減網域。</strong> 想改網域清單，只能重新申請一張新憑證，並重新驗證所有網域。原文還提到，向客服申請提高上限時，可以在第一封信就聲明你了解這件事，省掉客服來回確認的時間。</p>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>Email 驗證不再查 WHOIS：</strong> 原文說 Email 驗證會寄到 WHOIS 紀錄裡的聯絡信箱加上常見管理信箱；AWS 後來（約 2024 年）停止使用 WHOIS 查信箱，只寄到 <code>admin@</code>、<code>webmaster@</code> 這類常見管理信箱。這讓 DNS 驗證更顯得是首選。實際細節請以 AWS 官方文件為準。</li>
+<li><strong>可匯出的公開憑證：</strong> 原文說 ACM 發的憑證不能拿到 AWS 外使用；2025 年 AWS 推出「可匯出的公開憑證」，付費後可以把憑證和私鑰匯出，裝在 EC2 或自己的伺服器上。一般的（不可匯出）公開憑證仍然免費。</li>
+<li><strong>私有憑證另有服務：</strong> 企業內部用的私有憑證，現在由 AWS Private CA（以前叫 ACM Private CA）處理，這是付費服務。</li>
+<li><strong>更多服務支援 ACM：</strong> 除了原文列的服務外，現在 App Runner、AWS Amplify 等服務也能使用 ACM 憑證（各服務支援情況請以官方文件為準）。</li>
+<li><strong>憑證效期越來越短：</strong> 整個網路產業正在逐步縮短公開憑證的最長有效期。對 ACM 使用者影響不大，因為它會自動續約——這正是用 ACM 的好處。</li>
+<li><strong>「網域數上限」仍存在：</strong> 每張憑證預設的網域數上限仍是 10 個，可申請提高；確切上限請以 AWS 官方文件為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 你想讓 CloudFront 網站用 HTTPS，在東京區（ap-northeast-1）申請了 ACM 憑證，卻在 CloudFront 設定裡找不到它。為什麼？</summary>
+
+<p>因為 CloudFront 只認 <strong>us-east-1（維吉尼亞北部）</strong> 的 ACM 憑證。請切換到 us-east-1 重新申請（或匯入）憑證即可。</p>
+</details>
+
+<details>
+<summary>Q2. 一張 `*.shop.example.com` 的憑證，能不能用在 `shop.example.com`？</summary>
+
+<p>不能。萬用字元 <code>*</code> 只代表「剛好再多一層」，例如 <code>abc.shop.example.com</code>。<code>shop.example.com</code> 本身要另外加進憑證的網域清單。</p>
+</details>
+
+<details>
+<summary>Q3. 為什麼比較推薦 DNS 驗證而不是 Email 驗證？</summary>
+
+<p>DNS 驗證只要加一筆 DNS 紀錄（網域在 Route 53 的話一鍵完成），而且紀錄留著，之後續約可以自動完成。Email 驗證則要收信、點連結，網域多時每個都要點，還可能被當成垃圾信，續約時也可能又要你手動確認。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#certificate-manager">原文英文段落：Certificate Manager</a></li>
+<li><a href="http://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html">ACM 使用者指南（官方）</a></li>
+<li><a href="https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate-dns.html">ACM 的 DNS 驗證說明（官方）</a></li>
+<li><a href="https://aws.amazon.com/certificate-manager/pricing/">ACM 價格（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="kms.html"><small>上一章</small>🔑 KMS 金鑰管理</a>
+    <a class="pg next" href="waf.html"><small>下一章</small>🧱 WAF 網頁防火牆</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

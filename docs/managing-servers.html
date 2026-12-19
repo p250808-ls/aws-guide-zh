@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理伺服器與應用｜AWS 白話自學指南</title>
+<meta name="description" content="除了管理 AWS 資源本身，伺服器裡面的設定、應用程式部署、日誌與監控也要管好；核心觀念是讓每台伺服器都「壞了就換」，而不是「壞了要搶救」。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="managing-servers">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="active">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第一站：認識 AWS</div>
+  <h1 class="page-title"><span class="ico">🖥️</span>管理伺服器與應用程式：把伺服器當牛，不要當寵物</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> 除了管理 AWS 資源本身，伺服器裡面的設定、應用程式部署、日誌與監控也要管好；核心觀念是讓每台伺服器都「壞了就換」，而不是「壞了要搶救」。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>前一章講的是「AWS 資源」的設定管理（開了哪些機器、網路怎麼設）。這章講的是另一個由來已久的問題：<strong>伺服器本身</strong>的設定管理——裡面裝了什麼軟體、怎麼部署應用程式、怎麼看日誌和指標。</p>
+<p>原文說這份指南的重點是 AWS，不是一般的 DevOps，但這些觀念是用好 AWS 的前提，所以先簡單介紹。</p>
+<p><strong>生活比喻（寵物 vs 牛）：</strong></p>
+<ul>
+<li><strong>寵物（Pets）</strong>：每台伺服器都有名字、被細心照顧，生病了要花大錢搶救，死了大家很難過。</li>
+<li><strong>牛（Cattle）</strong>：牧場裡的牛有編號，一頭病了就換一頭，牧場照常運作。</li>
+</ul>
+<p>雲端的建議是把伺服器當<strong>牛</strong>：設計成可以隨時丟掉、隨時重建，就算某台伺服器突然消失，也不太需要擔心。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>只要你在 AWS 上跑自己的伺服器（EC2）或應用程式，這些觀念都適用。</li>
+<li>系統需要穩定運作、需要擴充、需要多人一起維護時更重要。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>如果你完全用代管服務或無伺服器服務（例如 Lambda、Fargate），很多「伺服器設定管理」的工作由 AWS 代勞，但<strong>日誌、指標、時間設定</strong>的觀念仍然適用。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Twelve-Factor App</td>
+<td>十二要素應用程式</td>
+<td>Heroku 提出的 12 條部署應用程式的最佳實務</td>
+</tr>
+<tr>
+<td>Pets vs Cattle</td>
+<td>寵物 vs 牛</td>
+<td>伺服器應該可以隨時替換，而不是細心照顧的唯一個體</td>
+</tr>
+<tr>
+<td>Immutable Infrastructure</td>
+<td>不可變基礎設施</td>
+<td>伺服器建好後就不再修改；要更新就整台換新的</td>
+</tr>
+<tr>
+<td>State</td>
+<td>狀態</td>
+<td>程式執行中需要保存的資料，例如使用者上傳的檔案、交易紀錄</td>
+</tr>
+<tr>
+<td>Configuration Management</td>
+<td>設定管理</td>
+<td>用工具統一管理多台伺服器的軟體與設定</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>容器</td>
+<td>把程式和它需要的所有東西打包在一起，到哪裡都能一樣地執行</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>Docker</td>
+<td>最常見的容器工具</td>
+</tr>
+<tr>
+<td>Microservices</td>
+<td>微服務</td>
+<td>把一個大系統拆成很多小服務各自部署</td>
+</tr>
+<tr>
+<td>Instance Metadata Service</td>
+<td>執行個體中繼資料服務</td>
+<td>EC2 機器內部可以查詢「我是誰、我在哪個可用區域」的服務</td>
+</tr>
+<tr>
+<td>Log Management</td>
+<td>日誌管理</td>
+<td>把各伺服器的日誌集中收集、搜尋、保存</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>指標</td>
+<td>數字型的監控資料，例如 CPU 使用率、每秒請求數</td>
+</tr>
+<tr>
+<td>UTC</td>
+<td>世界協調時間</td>
+<td>全球統一的標準時間，不受夏令時間影響</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td>網路時間協定</td>
+<td>讓伺服器時鐘自動校正的機制</td>
+</tr>
+<tr>
+<td>Chaos Engineering</td>
+<td>混沌工程</td>
+<td>故意製造故障來測試系統是否夠堅強</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<h3 id="基本理念"><a class="anchor" href="#基本理念" aria-hidden="true">#</a>基本理念</h3>
+<ul>
+<li><strong>參考十二要素應用程式</strong>：Heroku 的 <a href="http://12factor.net/">Twelve-Factor App</a> 整理了部署應用程式的一般最佳實務，值得一讀。</li>
+<li><strong>把伺服器當牛，不要當寵物</strong>：設計系統時讓基礎設施是<strong>可拋棄的</strong>，某台伺服器意外被刪掉也不會造成大問題。</li>
+<li><strong>不可變基礎設施</strong>：是上面觀念的延伸——伺服器上線後不再手動修改，要更新就用新的映像檔建立新機器、再把舊的換掉。</li>
+<li>🔹 <strong>盡量不要把狀態存在 EC2 上</strong>：機器應該可以隨時被關掉或意外掛掉，而影響很小。需要保存的資料應該盡快移到機器以外的地方，例如：<ul>
+<li><strong>RDS</strong>（關聯式資料庫）</li>
+<li><strong>S3</strong>（檔案）</li>
+<li><strong>DynamoDB</strong>（NoSQL 資料）</li>
+<li><strong>EFS</strong>（共用網路檔案系統）</li>
+<li><strong>EBS</strong> 也可以，但一般<strong>不應該是開機磁碟</strong>，而且需要手動或自動重新掛載。</li>
+</ul>
+</li>
+</ul>
+<h3 id="伺服器設定管理工具"><a class="anchor" href="#伺服器設定管理工具" aria-hidden="true">#</a>伺服器設定管理工具</h3>
+<ul>
+<li>有<a href="https://en.wikipedia.org/wiki/Comparison_of_open-source_configuration_management_software">一大堆</a>開源工具可以管理伺服器設定。</li>
+<li>它們通常<strong>不綁定特定雲端</strong>，各種 Linux（很多也支援其他作業系統）都能用。</li>
+<li>主流工具：<a href="https://github.com/puppetlabs/puppet">Puppet</a>、<a href="https://github.com/chef/chef">Chef</a>、<a href="https://github.com/ansible/ansible">Ansible</a>、<a href="https://github.com/saltstack/salt">SaltStack</a>。這份指南不深入介紹，只在跟 AWS 有關時提到。</li>
+</ul>
+<h3 id="容器與-aws"><a class="anchor" href="#容器與-aws" aria-hidden="true">#</a>容器與 AWS</h3>
+<ul>
+<li><strong>Docker 與容器化</strong>正在改變伺服器和服務的部署方式。</li>
+<li><strong>容器是什麼</strong>：把應用程式和它所有的相依套件用固定的方式打包。建立容器時，除了作業系統核心（kernel）以外，程式需要的每個函式庫和執行檔都包含在裡面。</li>
+<li>🔹 <strong>最大好處</strong>：可以在自己電腦上測試驗證，不用擔心「我電腦上可以跑，伺服器上卻不行」這種環境差異。</li>
+<li><strong>連帶好處</strong>：需要的 AMI 和開機腳本變少。大部分部署只需要一個開機腳本範本：抓取匯出的 Docker 映像檔，然後執行它。</li>
+<li>採用<strong>微服務架構</strong>的公司常會轉向容器化部署。</li>
+<li>AWS 的容器服務：<ul>
+<li><strong>ECS</strong>：2014 年底推出，用 Docker 管理叢集（另有專章）。</li>
+<li><strong>EKS</strong>：2018 年中推出，管理 Kubernetes 叢集（另有專章）。</li>
+<li>原文也提到，當時仍有很多人自己直接部署 Docker，不透過這些服務。</li>
+</ul>
+</li>
+</ul>
+<h3 id="可見性-日誌與指標"><a class="anchor" href="#可見性-日誌與指標" aria-hidden="true">#</a>可見性：日誌與指標</h3>
+<ul>
+<li>🔹 <strong>記錄執行個體與部署資訊</strong>：在日誌或報表裡保存機器資訊（執行個體 ID、可用區域等）和部署資訊（應用程式的建置編號、Git 版本等）。<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html">執行個體中繼資料服務</a>可以幫你取得 AWS 相關資訊。出問題時，你才知道是「哪台機器、哪個版本」。</li>
+<li><strong>使用日誌管理服務</strong>：一定要能在<strong>伺服器以外</strong>的地方查看和管理日誌（伺服器當牛，隨時可能被換掉，日誌不能只放在上面）。<ul>
+<li><strong>雲端日誌服務</strong>：例如 Sumo Logic、Splunk Cloud、Loggly 等，最容易設定和使用，但也最貴，資料量大時要考慮費用。</li>
+<li><strong>開源方案</strong>：Elasticsearch + Logstash + Kibana（合稱 Elastic Stack 或 ELK）、Graylog。</li>
+<li>原文建議：如果負擔得起（資料少或預算多）又沒有特殊需求，<strong>盡量用代管服務</strong>，因為自己架一套能擴充的日誌處理系統是出了名的耗時。</li>
+</ul>
+</li>
+<li><strong>追蹤並畫出指標</strong>：AWS 主控台可以顯示 CloudWatch 的簡單圖表，但通常你會想追蹤更多種指標（來自 CloudWatch 和你自己的應用程式）。只要量還負擔得起，<strong>能收集的有用指標就盡量收集</strong>。<ul>
+<li>商業服務如 <a href="https://www.datadoghq.com/">Datadog</a> 等有更多功能或更好的介面，可以省很多時間。</li>
+<li>開源的時間序列資料庫：<a href="https://prometheus.io">Prometheus</a>、<a href="https://github.com/graphite-project/graphite-web">Graphite</a>。</li>
+<li>開源儀表板：<a href="https://github.com/grafana/grafana">Grafana</a>，可以把上面兩者的資料畫成圖表。</li>
+</ul>
+</li>
+</ul>
+<h3 id="管理伺服器的小技巧"><a class="anchor" href="#管理伺服器的小技巧" aria-hidden="true">#</a>管理伺服器的小技巧</h3>
+<ul>
+<li>❗ <strong>伺服器時區一律設成 UTC</strong>：除非<strong>絕對必要</strong>，否則伺服器時區都設成 <a href="https://en.wikipedia.org/wiki/Coordinated_Universal_Time">UTC</a>。原因：<ul>
+<li>很多分散式系統靠時間來同步和協調，UTC 是全世界共同的參考。</li>
+<li>UTC 沒有夏令時間，也不會因為地方時間調整而跳動。</li>
+<li>能省下大量追查「時區造成的詭異錯誤」的時間。</li>
+<li>日誌和稽核系統裡的事件時間軸會一致、好對照。</li>
+<li>給台灣讀者的提醒：台灣時間是 UTC+8，看日誌時自己加 8 小時即可，不要為了方便把伺服器改成台灣時區。</li>
+<li>設定方式請參考各發行版的文件，例如 <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-time.html">Amazon Linux 的時間設定</a>。</li>
+</ul>
+</li>
+<li><strong>NTP 與準確時間</strong>：如果你用的不是 Amazon Linux（它已預先設定好），要確認伺服器的 <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-time.html#configure_ntp">NTP 設定正確</a>，避免時鐘慢慢偏移。時間偏掉會造成各種問題：從 API 呼叫失敗（AWS 會拒絕時間差太多的請求）到日誌誤導人。這應該是<strong>每台伺服器自動化設定的一部分</strong>。</li>
+<li><strong>測試不可變基礎設施</strong>：想主動測試系統能不能承受機器被關掉或故障，可以在<strong>上班時間</strong>隨機關掉機器——這樣問題浮現時，工程師剛好在場可以找出並修好。<ul>
+<li>Netflix 的 <a href="https://github.com/Netflix/SimianArmy/wiki/Chaos-Monkey">Chaos Monkey</a>（屬於 Simian Army 工具組）是熱門工具。</li>
+<li>BBC 的 <a href="https://github.com/bbc/chaos-lambda">chaos-lambda</a> 是輕量的替代品，跑在 AWS Lambda 上。</li>
+</ul>
+</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>⚠️ <strong>把重要資料只存在單台 EC2 上</strong>：機器一壞，資料就沒了。狀態要放在 RDS、S3、DynamoDB、EFS 等地方。</li>
+<li>⚠️ <strong>伺服器時區不是 UTC</strong>：分散式系統的時間對不起來，日誌難以對照，夏令時間切換時還可能出現重複或消失的時段。</li>
+<li>🔸 <strong>時鐘偏移太多時 NTP 不會幫你拉回來</strong>：原文提到，如果時間已經偏移很多（一般是超過 1000 秒），NTP 不會自動調整回來，要手動修正。</li>
+<li>🔸 <strong>日誌只存在伺服器本機</strong>：機器被替換或故障時，日誌跟著消失，事後無法追查問題。</li>
+<li>🔸 <strong>代管日誌服務很貴</strong>：資料量大時費用會快速增加，要預先估算。</li>
+<li>🔸 <strong>把 EBS 當開機磁碟並存放狀態</strong>：會讓機器變成「寵物」，難以替換；而且 EBS 需要手動或自動重新掛載。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li>原文說 NTP 設定要自己確認；現在 AWS 提供 <strong>Amazon Time Sync Service</strong>，EC2 可以直接用它校時，Amazon Linux 2 和 Amazon Linux 2023 預設使用 <strong>chrony</strong> 搭配這個服務。</li>
+<li>原文說用執行個體中繼資料服務取得機器資訊；現在官方強烈建議使用更安全的 <strong>IMDSv2</strong>（2019 年推出，需要先取得權杖再查詢），新的執行個體類型與 AMI 也越來越多預設只允許 IMDSv2。</li>
+<li>原文說用 Chaos Monkey（Simian Army）；Simian Army 已不再維護，Chaos Monkey 獨立成另一個專案。AWS 現在也有官方的混沌工程服務 <strong>AWS Fault Injection Service（FIS）</strong>。</li>
+<li>原文提到的日誌服務：部分已被收購或改名（例如 Scalyr 被 SentinelOne 收購、LogDNA 改名為 Mezmo），選用前請查最新狀況。AWS 自家的 <strong>CloudWatch Logs</strong> 功能也比當年強很多。</li>
+<li>原文提到的開源 Elasticsearch：授權在 2021 年改變後，AWS 主導了開源分支 <strong>OpenSearch</strong>；ELK 和 OpenSearch 都是常見的日誌方案。</li>
+<li>指標與監控方面，<strong>OpenTelemetry</strong> 已成為收集指標、日誌與追蹤資料的業界標準，AWS 也提供代管的 Prometheus 與 Grafana 服務。</li>
+<li>容器方面：原文提到 ECS 與 EKS；現在還有 <strong>Fargate</strong>（不用管伺服器的容器執行環境）、<strong>App Runner</strong> 等選擇，容器化已是主流部署方式。</li>
+<li>設定管理方面：原文列出的 Puppet、Chef、Ansible、SaltStack 仍存在，但隨著容器與不可變基礎設施普及，「進到機器裡改設定」的需求變少了。AWS 自家的 <strong>Systems Manager</strong> 也能做很多伺服器管理工作（例如不開 SSH 就能登入機器、批次執行指令）。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 「把伺服器當牛，不要當寵物」是什麼意思？</summary>
+
+<p>伺服器要設計成可以隨時丟掉、隨時重建的，不要讓某一台變成獨一無二、需要細心照顧的存在。這樣某台機器意外消失時，系統影響很小，換一台新的就好。</p>
+</details>
+
+<details>
+<summary>Q2. 使用者上傳的照片，應該存在 EC2 機器的本機硬碟上嗎？</summary>
+
+<p>不應該。原文建議盡量不要在 EC2 上保存狀態，因為機器隨時可能被替換或故障。照片這類檔案應該存到 S3（或依需求用 EFS 等），讓機器本身保持可拋棄。</p>
+</details>
+
+<details>
+<summary>Q3. 台灣的團隊架伺服器，時區應該設成台灣時間（UTC+8）比較方便嗎？</summary>
+
+<p>不建議。原文說除非絕對必要，伺服器時區一律設成 UTC：不受夏令時間影響、分散式系統容易協調、日誌時間軸一致。需要看台灣時間時，自己在顯示或報表層換算即可。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#managing-servers-and-applications">原文：Managing Servers and Applications</a></li>
+<li><a href="https://github.com/open-guides/og-aws#tips-for-managing-servers">原文：Tips for Managing Servers</a></li>
+<li><a href="http://12factor.net/">The Twelve-Factor App</a></li>
+<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-time.html">EC2 時間設定（官方文件）</a></li>
+<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html">EC2 執行個體中繼資料（官方文件）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="managing-aws.html"><small>上一章</small>🧰 管理 AWS 的工具</a>
+    <a class="pg next" href="billing.html"><small>下一章</small>💰 帳單與成本（必讀）</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickSight 報表｜AWS 白話自學指南</title>
+<meta name="description" content="QuickSight 是 AWS 的商業智慧（BI）工具，讓你把資料接進來，用拖拉的方式做出圖表和儀表板，分享給同事看。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="quicksight">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="active">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第六站：訊息、分析與其他服務</div>
+  <h1 class="page-title"><span class="ico">📊</span>QuickSight：在雲端做報表和儀表板的商業智慧工具</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> QuickSight 是 AWS 的商業智慧（BI）工具，讓你把資料接進來，用拖拉的方式做出圖表和儀表板，分享給同事看。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>QuickSight 是一個在瀏覽器裡使用的報表與資料視覺化服務，屬於「商業智慧（Business Intelligence, BI）」工具，跟 Tableau、Power BI 是同一類。你把資料來源（例如 S3 裡的檔案、RDS 資料庫、Redshift、Athena 查詢結果）接上去，就能用滑鼠拖拉做出長條圖、折線圖、地圖、表格，再組成儀表板分享給別人。</p>
+<p><strong>生活比喻：</strong> 資料庫像是一大本密密麻麻的帳本，QuickSight 就像一位會畫圖的會計助理：你說「我想看每個月各分店的營業額」，他就把帳本整理成一張清楚的圖表貼在公布欄（儀表板）上，大家打開就看得到，資料更新時圖也跟著更新。</p>
+<p>原文對 QuickSight 只有基本連結和兩點陷阱，下面補充一些入門必懂的觀念。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>資料已經放在 AWS（S3、Athena、Redshift、RDS 等），想直接做報表。</li>
+<li>想把儀表板分享給很多「只看不改」的同事或客戶。</li>
+<li>想把圖表嵌入（embed）到自己的網站或系統裡。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>只是自己做幾張簡單圖表 → Excel、Google 試算表可能更快。</li>
+<li>公司已經全面使用 Power BI 或 Tableau → 不一定要換。</li>
+<li>要即時監控伺服器 CPU、錯誤數 → 用 CloudWatch 儀表板或 Grafana 比較合適。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BI (Business Intelligence)</td>
+<td>商業智慧</td>
+<td>把公司資料整理成報表、圖表，幫助做決策</td>
+</tr>
+<tr>
+<td>Data source</td>
+<td>資料來源</td>
+<td>資料從哪裡來，例如 S3、Athena、RDS</td>
+</tr>
+<tr>
+<td>Dataset</td>
+<td>資料集</td>
+<td>從資料來源整理出來、準備拿來畫圖的資料</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>分析</td>
+<td>你編輯圖表的工作區</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>儀表板</td>
+<td>發布出去給別人看的唯讀版本</td>
+</tr>
+<tr>
+<td>SPICE</td>
+<td>SPICE 記憶體引擎</td>
+<td>QuickSight 內建的高速記憶體資料儲存，把資料載入後查詢更快</td>
+</tr>
+<tr>
+<td>Author / Reader</td>
+<td>作者 / 讀者</td>
+<td>作者可以建立和編輯，讀者只能看；計費方式不同</td>
+</tr>
+<tr>
+<td>Service role</td>
+<td>服務角色</td>
+<td>QuickSight 用來存取你其他 AWS 資源的 IAM 角色</td>
+</tr>
+<tr>
+<td>Glue Data Catalog</td>
+<td>Glue 資料目錄</td>
+<td>記錄資料表欄位結構的地方，Athena 會用到</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<p>原文沒有這部分，以下為補充重點：</p>
+<ul>
+<li><strong>先從 Athena + S3 開始練習（補充）：</strong> 把 CSV 檔放在 S3，用 Athena 建資料表，再讓 QuickSight 連 Athena，是在 AWS 上做報表最常見、成本也低的入門組合。</li>
+<li><strong>善用 SPICE 加速（補充）：</strong> 把資料匯入 SPICE 後，圖表操作會比每次直接查資料庫快很多，也能減少對資料庫的負擔。可以設定排程定期重新整理資料。</li>
+<li><strong>注意權限設定（補充）：</strong> QuickSight 要讀 S3 或 Athena 時，需要在 QuickSight 的管理設定裡勾選允許存取哪些資源，否則會出現權限錯誤。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>⚠️ <strong>預設讀不到使用 Glue Schema Registry 結構定義的資料表：</strong> 如果你的資料表連結到 AWS Glue Schema Registry 裡的結構定義（schema），QuickSight 一開始會讀不到。原因是 QuickSight 自動建立的 IAM 角色 <code>aws-quicksight-service-role-v0</code> 沒有足夠權限。你<strong>不能</strong>改用別的角色，但<strong>可以</strong>替這個角色加上權限。遇到時的錯誤訊息是 <code>SQL_EXCEPTION</code>，細節類似 <code>SYNTAX_ERROR: line 2:8: Column &#39;columnname&#39; cannot be resolved</code>，其中 <code>columnname</code> 會是資料表的第一個欄位名稱。看到這個錯誤，先懷疑權限問題，而不是 SQL 寫錯。</li>
+<li>🔸 <strong>論壇與區域限制（原文時代）：</strong> 原文說只有在美國東部（維吉尼亞北部）區域建立的 QuickSight 帳號，才能使用 QuickSight 的論壇 / 社群；而且每個 AWS 帳號只能在一個區域建立 QuickSight 帳號。</li>
+<li>🔸 <strong>計費方式要先看懂（補充）：</strong> QuickSight 依「使用者」計費，作者和讀者價格不同，另外 SPICE 容量超過免費額度也要付費。練習完若不再使用，記得到設定裡取消訂閱，避免持續收費。實際價格請以 <a href="https://aws.amazon.com/quicksight/pricing/">官方價格頁</a> 為準。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>加入生成式 AI 功能：</strong> 原文時代沒有這些功能。現在 QuickSight 整合了 Amazon Q（生成式 AI），可以用自然語言提問（例如「上個月哪個產品賣最好？」）自動產生圖表，或協助撰寫資料摘要。</li>
+<li><strong>品牌整合到 Amazon Quick Suite：</strong> AWS 在 2025 年推出 Amazon Quick Suite，把 QuickSight 的 BI 功能納入其中。介面與名稱可能跟舊教學不同，請以 AWS 官方文件為準。</li>
+<li><strong>社群已開放：</strong> 原文說的「只有特定區域帳號才能進論壇」，現在 QuickSight 有公開的社群網站，一般使用者都能瀏覽和發問。</li>
+<li><strong>區域限制的說法要更新：</strong> 原文說每個 AWS 帳號只能在一個區域有 QuickSight 帳號。現在仍是一個帳號一份 QuickSight 訂閱、有一個「主要區域（identity region）」，但可以在其他支援的區域使用並存放 SPICE 資料。細節請以官方文件為準。</li>
+<li><strong>更多計費選項：</strong> 讀者改有依使用量計費（按工作階段）等選項，也有嵌入式分析的計費方案，價格持續調整。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. QuickSight 是做什麼用的？跟 CloudWatch 儀表板有什麼不同？</summary>
+
+<p>QuickSight 是商業智慧工具，用來把業務資料（銷售、使用者行為等）做成報表和儀表板，給同事或主管看。CloudWatch 儀表板則主要用來監控 AWS 資源的運作狀況（CPU、錯誤數等），偏向技術維運。</p>
+</details>
+
+<details>
+<summary>Q2. QuickSight 讀 Athena 資料表時出現 `SQL_EXCEPTION`，說第一個欄位 cannot be resolved，最可能是什麼原因？</summary>
+
+<p>如果資料表使用 AWS Glue Schema Registry 的結構定義，最可能是 QuickSight 的服務角色 <code>aws-quicksight-service-role-v0</code> 權限不足。解法是替這個角色加上需要的權限（不能換成別的角色）。</p>
+</details>
+
+<details>
+<summary>Q3. SPICE 是什麼？為什麼要用它？</summary>
+
+<p>SPICE 是 QuickSight 內建的記憶體資料引擎。把資料匯入 SPICE 後，做圖表、篩選時速度更快，也不用每次都去查原本的資料庫，可以減輕資料庫負擔。超過免費容量要另外付費。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#quicksight">原文英文段落：Quicksight</a></li>
+<li><a href="https://docs.aws.amazon.com/quicksight/latest/user/welcome.html">Amazon QuickSight 使用者指南</a></li>
+<li><a href="https://aws.amazon.com/quicksight/pricing/">QuickSight 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="emr.html"><small>上一章</small>🐘 EMR 大數據</a>
+    <a class="pg next" href="iot.html"><small>下一章</small>📡 IoT 物聯網</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

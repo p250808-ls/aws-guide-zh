@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route 53 網域名稱｜AWS 白話自學指南</title>
+<meta name="description" content="Route 53 負責把好記的網址（例如 example.com ）翻譯成電腦看得懂的 IP 位址，也可以讓你在這裡買網域。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="route53">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="active">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第三站：網路與流量</div>
+  <h1 class="page-title"><span class="ico">🧾</span>Route 53：AWS 的網域名稱與 DNS 服務</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Route 53 負責把好記的網址（例如 <code>example.com</code>）翻譯成電腦看得懂的 IP 位址，也可以讓你在這裡買網域。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>網路上的每台伺服器都有一個 IP 位址，例如 <code>203.0.113.10</code>，但人很難記數字。<strong>DNS（Domain Name System，網域名稱系統）</strong> 就是網路的「電話簿」：你輸入 <code>example.com</code>，DNS 告訴你的電腦該連到哪個 IP。</p>
+<p>Route 53 是 AWS 的 DNS 服務，主要做三件事：</p>
+<ol>
+<li><strong>網域註冊（Domain registration）：</strong> 在這裡買網域、續約</li>
+<li><strong>DNS 代管（Hosted zones）：</strong> 設定「這個名稱對應到哪裡」的紀錄</li>
+<li><strong>健康檢查與路由政策：</strong> 依使用者位置、延遲、伺服器是否健康，決定要回答哪個 IP</li>
+</ol>
+<p>名稱的由來：DNS 使用的網路埠號是 53。</p>
+<p><strong>生活比喻：</strong> Route 53 像「查號台 + 總機」。查號台（DNS）告訴你某家店的電話號碼；聰明的總機（路由政策）還會依你住哪裡，幫你轉到最近的分店，如果某間分店休息（健康檢查失敗），就改轉到別間。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>你的服務主要放在 AWS 上，想要方便地把網域指向負載平衡器、CloudFront、S3 網站等</li>
+<li>需要依地理位置或延遲把使用者導到最近的區域</li>
+<li>需要搭配健康檢查做自動容錯移轉（Failover）</li>
+<li>VPC 內部需要私有的 DNS 名稱（Private Hosted Zone）</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>只是很簡單的個人網站，原本的網域商附送的 DNS 也夠用</li>
+<li>公司已經長期使用其他 DNS 供應商且有特殊需求</li>
+<li>簡單用途下換 DNS 供應商不難，但用了 Route 53 專屬功能（別名紀錄、地理路由）後就比較難搬走</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DNS</td>
+<td>網域名稱系統</td>
+<td>把名稱翻成 IP 的網路電話簿</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>網域</td>
+<td>例如 <code>example.com</code> 這個你買下的名字</td>
+</tr>
+<tr>
+<td>Hosted zone</td>
+<td>代管區域</td>
+<td>某個網域所有 DNS 紀錄的集合，像一本小電話簿</td>
+</tr>
+<tr>
+<td>Public / Private hosted zone</td>
+<td>公有 / 私有代管區域</td>
+<td>公有的全世界都查得到；私有的只有指定 VPC 內查得到</td>
+</tr>
+<tr>
+<td>Record</td>
+<td>紀錄</td>
+<td>電話簿裡的一行，例如「www 對應到某 IP」</td>
+</tr>
+<tr>
+<td>A record</td>
+<td>A 紀錄</td>
+<td>名稱對應到 IPv4 位址</td>
+</tr>
+<tr>
+<td>CNAME</td>
+<td>別名指向紀錄</td>
+<td>名稱對應到「另一個名稱」</td>
+</tr>
+<tr>
+<td>Alias record</td>
+<td>別名紀錄（Route 53 專屬）</td>
+<td>直接指向 AWS 資源（如負載平衡器），由 Route 53 在伺服器端解析</td>
+</tr>
+<tr>
+<td>NS record</td>
+<td>名稱伺服器紀錄</td>
+<td>指出「這個網域由哪幾台 DNS 伺服器負責回答」</td>
+</tr>
+<tr>
+<td>Name server</td>
+<td>名稱伺服器</td>
+<td>實際回答 DNS 查詢的伺服器</td>
+</tr>
+<tr>
+<td>Routing policy</td>
+<td>路由政策</td>
+<td>決定回答哪個結果的規則，例如延遲型、地理型、容錯移轉</td>
+</tr>
+<tr>
+<td>Latency-based routing</td>
+<td>延遲型路由</td>
+<td>把使用者導向延遲最低的 AWS 區域</td>
+</tr>
+<tr>
+<td>Zone file</td>
+<td>區域檔</td>
+<td>DNS 紀錄的標準匯出格式</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>存活時間</td>
+<td>DNS 答案可以被快取多久</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>認識「別名紀錄（Alias record）」：</strong> 這是最值得學的 Route 53 功能。<ul>
+<li>Route 53 支援所有標準 DNS 紀錄類型，但<a href="http://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html">別名紀錄</a>不是 DNS 標準，而是 Route 53 的擴充功能（其他 DNS 供應商也有類似功能，但名稱各不相同）。</li>
+<li>別名有點像 CNAME，但它是在 Route 53 伺服器端「內部解析」的。例如：傳統做法是用 CNAME 指向負載平衡器（CLB 或 ALB）的 DNS 名稱；改用別名指向同一個負載平衡器，效果一樣，但外部使用者只會直接看到最終的目標。</li>
+<li>別名可以用 API 立即更新，不必擔心 DNS 傳播延遲，所以常是比 CNAME 更好的選擇。</li>
+<li>可以用在 CLB、ALB，以及其他 AWS 支援的資源。</li>
+<li>有點容易搞混的是：依目標類型不同，別名可以是 A 型或 CNAME 型等。</li>
+<li>因為別名是擴充功能，如果匯出成<a href="https://en.wikipedia.org/wiki/Zone_file">區域檔（zone file）</a>，裡面會多出非標準的「ALIAS」行。</li>
+</ul>
+</li>
+<li><strong>延遲型路由：</strong> <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html#routing-policy-latency">延遲型路由（Latency-based routing）</a>會自動把全球各地的使用者導向離他最近（延遲最低）、你有部署服務的 AWS 區域。</li>
+<li><strong>網域註冊和 DNS 代管是兩回事：</strong> 在 Route 53 買或轉入網域時，Route 53 會自動指派四台名稱伺服器給它（例如 <code>ns-2.awsdns-00.com</code>），也會順便幫你建立一個代管區域。但你不一定要在同一個帳號、甚至不一定要在 Route 53 做 DNS 管理，只要設定 NS 紀錄指向負責的名稱伺服器即可。<ul>
+<li>一個常見做法：把非常重要的「網域註冊」放在一個專門、嚴格控管的帳號（原文稱 <a href="https://cloudonaut.io/your-single-aws-account-is-a-serious-risk/">bastion account</a>），而應用程式需要改動的「代管區域」放在另一個帳號管理。</li>
+</ul>
+</li>
+</ul>
+<h3 id="一份簡單的-dns-設定長什麼樣子-補充"><a class="anchor" href="#一份簡單的-dns-設定長什麼樣子-補充" aria-hidden="true">#</a>一份簡單的 DNS 設定長什麼樣子？（補充）</h3>
+<p>假設你的網站放在一個 ALB 後面，郵件用別家服務，代管區域裡大概會有這些紀錄（示意，非實際設定）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>類型</th>
+<th>值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>example.com</code></td>
+<td>A（別名）</td>
+<td>指向你的 ALB</td>
+<td>網域根直接連到網站</td>
+</tr>
+<tr>
+<td><code>www.example.com</code></td>
+<td>A（別名）</td>
+<td>指向你的 ALB</td>
+<td>有加 www 也能連</td>
+</tr>
+<tr>
+<td><code>example.com</code></td>
+<td>MX</td>
+<td>郵件服務商提供的主機</td>
+<td>收信用</td>
+</tr>
+<tr>
+<td><code>example.com</code></td>
+<td>NS</td>
+<td>四台 <code>awsdns</code> 名稱伺服器</td>
+<td>建立代管區域時自動產生</td>
+</tr>
+</tbody></table>
+</div><h3 id="替代方案與綁定程度"><a class="anchor" href="#替代方案與綁定程度" aria-hidden="true">#</a>替代方案與綁定程度</h3>
+<ul>
+<li>過去 AWS 在 DNS 市場起步較慢（因為企業選 DNS 很看重可靠度與長期合作關係），但 Route 53 已經成熟，成為許多公司的標準選擇。以 DNS 業界的傳統價格來看它很便宜，還內建地理 DNS 等以前屬於「高級版」的功能。如果你已經在用 AWS，用它很方便。</li>
+<li>⛓ 簡單用途通常不會被綁住，但用了地理路由、別名紀錄等專屬功能後，就會越來越依賴 Route 53。</li>
+<li>🚪 其他 DNS 供應商很多，從老牌高價的 <a href="https://www.neustar.biz/services/dns-services">UltraDNS</a>、<a href="http://dyn.com/managed-dns/">Dyn</a>，到價格較親民的 <a href="http://www.dnsmadeeasy.com/">DNSMadeEasy</a>。原文提到，多數 DNS 專家認為這個市場不透明，可靠度和效能與價格不太相關。</li>
+<li>⏱ 在效能測試中，Route 53 通常排在中段，例如 <a href="http://www.solvedns.com/dns-comparison/">SolveDNS 報告</a>。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>私有代管區域只回應 VPC 內的查詢（原文時期）：</strong> Private Hosted Zone 只回答從 VPC 內發出的 DNS 查詢，所以透過 VPN 或 Direct Connect 從公司機房連進來的查詢，Route 53 不會回答。原文建議的解法是自建<a href="https://d1.awsstatic.com/whitepapers/hybrid-cloud-dns-options-for-vpc.pdf">混合雲 DNS 方案</a>，或使用 Simple AD 提供的 IP 來查詢。（現在有官方解法，見下節。）</li>
+<li>🔸 <strong>（補充）DNS 快取：</strong> 一般 DNS 紀錄修改後，因為 TTL 快取，各地使用者可能要過一段時間才看到新結果。重要切換前可以先把 TTL 調短。</li>
+<li>🔸 <strong>（補充）網域註冊與代管區域分開計費：</strong> 買網域付的是註冊費；代管區域另外按月計費，DNS 查詢量也會計費（查詢 AWS 資源的別名紀錄通常免費），請以 <a href="https://aws.amazon.com/route53/pricing/">Route 53 價格頁</a> 為準。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>混合雲 DNS 有官方解法：</strong> 原文說私有代管區域無法回應 VPN / Direct Connect 來的查詢，要自建方案；2018 年推出 <strong>Route 53 Resolver</strong> 的<strong>輸入端點（Inbound endpoint）與輸出端點（Outbound endpoint）</strong>，公司機房可以透過輸入端點查詢 VPC 的私有 DNS，反之亦然。</li>
+<li><strong>DNS 防火牆：</strong> 2021 年推出 <strong>Route 53 Resolver DNS Firewall</strong>，可以封鎖 VPC 內查詢惡意網域，也部分取代了原文 VPC 章節提到的「自建 DNS 過濾」做法。</li>
+<li><strong>DNSSEC：</strong> 2020 年起 Route 53 支援 DNSSEC 簽章，提升 DNS 回應的防偽能力。</li>
+<li><strong>更多路由政策：</strong> 除了原文提到的延遲型路由，現在還有地理位置、地理鄰近（Geoproximity）、加權、容錯移轉、多值回答，以及 2022 年推出的 <strong>IP 型路由</strong>。</li>
+<li><strong>災難復原：</strong> 2021 年推出 <strong>Route 53 Application Recovery Controller</strong>，協助管理跨區域的容錯切換。</li>
+<li><strong>供應商市場變動：</strong> 原文提到的 Dyn 被 Oracle 收購後，其代管 DNS 服務已逐步停止，舊連結可能已失效。其他供應商的現況請自行查證。</li>
+<li><strong>負載平衡器名稱：</strong> 原文提到的 CLB（Classic Load Balancer）已是舊世代，新架構多用 ALB 或 NLB，別名紀錄一樣適用。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 要讓 `example.com` 指向一個 ALB（應用程式負載平衡器），用 CNAME 和用 Route 53 別名紀錄，哪個比較好？為什麼？</summary>
+
+<p>通常用別名紀錄比較好。別名紀錄由 Route 53 在伺服器端直接解析，可以用 API 立即更新，不必擔心 DNS 傳播延遲；而且網域根（例如 <code>example.com</code> 本身）依 DNS 標準不能用 CNAME，別名紀錄則可以。</p>
+</details>
+
+<details>
+<summary>Q2. 在 Route 53 買了網域，DNS 紀錄一定要放在同一個 AWS 帳號的 Route 53 裡管理嗎？</summary>
+
+<p>不一定。網域註冊和 DNS 代管是兩個不同的服務。你可以把網域註冊放在一個嚴格控管的帳號，把代管區域放在另一個帳號，甚至放在別家 DNS 供應商，只要名稱伺服器（NS）設定正確即可。</p>
+</details>
+
+<details>
+<summary>Q3. 原文說公司機房透過 VPN 查不到 VPC 的私有代管區域，現在 AWS 有什麼官方解法？</summary>
+
+<p>使用 Route 53 Resolver 的輸入端點（Inbound endpoint）。公司機房的 DNS 伺服器把相關查詢轉送到這個端點，就能查到 VPC 內的私有 DNS 紀錄。反方向則用輸出端點（Outbound endpoint）。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#route-53">原文英文段落：Route 53</a></li>
+<li><a href="http://docs.aws.amazon.com/Route53/latest/DeveloperGuide/">Route 53 開發者指南</a></li>
+<li><a href="http://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html">選擇別名或非別名紀錄</a></li>
+<li><a href="https://aws.amazon.com/route53/pricing/">Route 53 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="elastic-ip.html"><small>上一章</small>📍 Elastic IP</a>
+    <a class="pg next" href="cloudfront.html"><small>下一章</small>🚀 CloudFront 內容傳遞</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>延伸閱讀與授權｜AWS 白話自學指南</title>
+<meta name="description" content="這一章整理原文推薦的學習資源，加上現在（2025–2026）更適合自學者的官方資源，並說明本站內容的來源與授權。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="further-reading">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="active">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第七站：自動化與安全進階</div>
+  <h1 class="page-title"><span class="ico">📚</span>延伸閱讀與授權：繼續學下去的資源</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> 這一章整理原文推薦的學習資源，加上現在（2025–2026）更適合自學者的官方資源，並說明本站內容的來源與授權。</p>
+</blockquote>
+<h2 id="怎麼使用這一章"><a class="anchor" href="#怎麼使用這一章" aria-hidden="true">#</a>怎麼使用這一章？</h2>
+<p>原文最後一部分列出了一些「特別有用、值得知道」的資源。這些資源大多是英文，而且有些年代較久，部分連結可能已經失效或內容過時。本站把它們分類整理，並加上中文說明和「現在還適合嗎」的提醒。</p>
+<p><strong>給自學者的建議閱讀順序：</strong></p>
+<ol>
+<li>先用本站把各服務的基本觀念看過一遍。</li>
+<li>到 AWS 官方的免費學習平台跟著做實作（見下方「現在推薦的官方資源」）。</li>
+<li>讀 AWS Well-Architected Framework，學「怎麼設計才算好」。</li>
+<li>有興趣再挑書或部落格深入。</li>
+</ol>
+<h2 id="原文推薦-aws-相關"><a class="anchor" href="#原文推薦-aws-相關" aria-hidden="true">#</a>原文推薦：AWS 相關</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>資源</th>
+<th>中文說明</th>
+<th>現在還適合嗎？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.expeditedssl.com/aws-in-plain-english">AWS In Plain English</a></td>
+<td>用白話英文重新解釋每個 AWS 服務名稱是做什麼的</td>
+<td>入門很好懂，但服務清單較舊</td>
+</tr>
+<tr>
+<td><a href="https://github.com/donnemartin/awesome-aws">Awesome AWS</a></td>
+<td>整理大量 AWS 相關工具和軟體的清單</td>
+<td>適合找工具時查閱</td>
+</tr>
+<tr>
+<td><a href="https://wblinks.com/notes/aws-tips-i-wish-id-known-before-i-started/">AWS Tips I Wish I&#39;d Known Before I Started</a></td>
+<td>Rich Adams 寫的「早知道就好了」AWS 小技巧</td>
+<td>觀念仍有價值，部分細節已過時</td>
+</tr>
+<tr>
+<td><a href="https://aws.amazon.com/whitepapers/">AWS Whitepapers</a></td>
+<td>AWS 官方技術白皮書，涵蓋架構、資安、成本等主題</td>
+<td>官方持續更新，推薦</td>
+</tr>
+<tr>
+<td><a href="https://lastweekinaws.com">Last Week in AWS</a></td>
+<td>每週一封的 AWS 新聞電子報，風格幽默</td>
+<td>仍在發行，想追新消息可訂閱</td>
+</tr>
+<tr>
+<td><a href="https://www.awsgeek.com">AWS Geek</a></td>
+<td>AWS 社群英雄 Jerry Hargrove 的手繪服務筆記與圖解</td>
+<td>圖解很適合視覺型學習者</td>
+</tr>
+</tbody></table>
+</div><h2 id="原文推薦-書籍"><a class="anchor" href="#原文推薦-書籍" aria-hidden="true">#</a>原文推薦：書籍</h2>
+<p>原文列出的書大多出版於 2014–2018 年左右。<strong>雲端服務變化很快，舊書的操作步驟和畫面多半已經不一樣</strong>，但概念章節仍可參考。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>書名</th>
+<th>主題</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.manning.com/books/amazon-web-services-in-action">Amazon Web Services in Action</a></td>
+<td>AWS 綜合入門與實作（之後有出新版）</td>
+</tr>
+<tr>
+<td><a href="https://www.manning.com/books/aws-lambda-in-action">AWS Lambda in Action</a></td>
+<td>Lambda 與無伺服器應用</td>
+</tr>
+<tr>
+<td><a href="https://www.manning.com/books/serverless-architectures-on-aws">Serverless Architectures on AWS</a></td>
+<td>無伺服器架構設計</td>
+</tr>
+<tr>
+<td><a href="https://pragprog.com/book/brapps/serverless-single-page-apps">Serverless Single Page Apps</a></td>
+<td>用無伺服器方式做單頁網頁應用</td>
+</tr>
+<tr>
+<td><a href="https://terraformbook.com/">The Terraform Book</a></td>
+<td>用 Terraform 管理基礎架構</td>
+</tr>
+<tr>
+<td><a href="https://www.amazon.com/gp/product/B016QBB0GO">AWS Scripted 2 book series</a></td>
+<td>用腳本自動化 AWS</td>
+</tr>
+<tr>
+<td><a href="https://www.amazon.com/dp/1118571835">Amazon Web Services For Dummies</a></td>
+<td>給新手的 AWS 入門（較舊）</td>
+</tr>
+<tr>
+<td><a href="http://shop.oreilly.com/product/0636920027638.do">AWS System Administration</a></td>
+<td>AWS 系統管理</td>
+</tr>
+<tr>
+<td><a href="http://shop.oreilly.com/product/0636920020202.do">Python and AWS Cookbook</a></td>
+<td>用 Python 操作 AWS（較舊）</td>
+</tr>
+<tr>
+<td><a href="http://shop.oreilly.com/product/0636920026839.do">Resilience and Reliability on AWS</a></td>
+<td>在 AWS 上建立可靠系統</td>
+</tr>
+<tr>
+<td><a href="https://www.amazon.com/Amazon-Web-Services/e/B007R6MVQ6">AWS documentation as Kindle ebooks</a></td>
+<td>AWS 文件的 Kindle 電子書版本</td>
+</tr>
+</tbody></table>
+</div><p><strong>小提醒：</strong> 買書前先看出版年份，盡量選近兩三年的版本。</p>
+<h2 id="原文推薦-一般參考資料"><a class="anchor" href="#原文推薦-一般參考資料" aria-hidden="true">#</a>原文推薦：一般參考資料</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>資源</th>
+<th>中文說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://aws.amazon.com/architecture/well-architected/">AWS Well-Architected Framework</a></td>
+<td>AWS 官方的「好架構」指南，涵蓋資安、可靠性、效能、成本等面向，附檢查清單。原文連結的是舊版 PDF，現在請看官方網頁版（現在共有六大支柱，比原文時期多了「永續性」）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mfornos/awesome-microservices">Awesome Microservices</a></td>
+<td>微服務架構相關工具與技術清單，可以認識熱門開源專案</td>
+</tr>
+<tr>
+<td><a href="https://istlsfastyet.com/">Is TLS Fast Yet?</a></td>
+<td>Ilya Grigorik 整理的 TLS（HTTPS 加密）效能說明</td>
+</tr>
+<tr>
+<td><a href="https://hpbn.co/">High Performance Browser Networking</a></td>
+<td>一本可以免費線上閱讀的網頁網路效能專書</td>
+</tr>
+</tbody></table>
+</div><h2 id="現在推薦的官方資源-補充"><a class="anchor" href="#現在推薦的官方資源-補充" aria-hidden="true">#</a>現在推薦的官方資源（補充）</h2>
+<p>以下是本站補充的資源，比較適合 2025 年後的自學者：</p>
+<ul>
+<li><strong><a href="https://skillbuilder.aws/">AWS Skill Builder</a></strong>：AWS 官方的線上學習平台，有大量免費課程，部分課程有中文字幕或中文版本。</li>
+<li><strong><a href="https://docs.aws.amazon.com/">AWS 官方文件</a></strong>：每個服務最準確的說明，很多頁面有繁體中文翻譯（頁面右上角可切換語言）。</li>
+<li><strong><a href="https://aws.amazon.com/free/">AWS 免費方案</a></strong>：開始動手前先看清楚哪些服務可以免費試用。</li>
+<li><strong><a href="https://calculator.aws/">AWS Pricing Calculator</a></strong>：動手前先試算費用。</li>
+<li><strong>AWS 認證（Certification）</strong>：如果想要有個學習目標，可以從「AWS Certified Cloud Practitioner」這類入門認證開始準備。</li>
+</ul>
+<h2 id="免責聲明"><a class="anchor" href="#免責聲明" aria-hidden="true">#</a>免責聲明</h2>
+<p>原文的作者和貢獻者聲明：</p>
+<ul>
+<li>他們<strong>無法保證</strong>內容的正確性。</li>
+<li>內容是免費提供的，閱讀它不代表你和作者之間有任何合約或協議。</li>
+<li>因內容錯誤或遺漏（不論原因）造成的任何損失、損害或中斷，作者和貢獻者都<strong>不負任何責任</strong>。</li>
+</ul>
+<p>本站的中文內容是根據原文改寫、整理，並加上「這幾年的變化」等補充，同樣<strong>可能有錯誤或過時的地方</strong>。實際操作 AWS 時，特別是牽涉到費用和資安的部分，<strong>請一律以 AWS 官方文件為準</strong>。</p>
+<h2 id="授權說明"><a class="anchor" href="#授權說明" aria-hidden="true">#</a>授權說明</h2>
+<ul>
+<li><strong>原文：</strong> <a href="https://github.com/open-guides/og-aws">The Open Guide to Amazon Web Services</a>（作者為 Open Guides 社群的眾多貢獻者）。</li>
+<li><strong>原文授權：</strong> 依原文檔案最後的說明，原文採用 <strong><a href="http://creativecommons.org/licenses/by-sa/4.0/">創用 CC 姓名標示–相同方式分享 4.0 國際授權（CC BY-SA 4.0）</a></strong>。</li>
+<li><strong>這代表什麼？</strong>（白話說明）<ul>
+<li><strong>姓名標示（BY）：</strong> 使用或改作時，要註明原作者和出處。</li>
+<li><strong>相同方式分享（SA）：</strong> 如果你改作（例如翻譯、改寫）並散布，改作的成果也要用相同的授權分享。</li>
+</ul>
+</li>
+<li><strong>本站內容：</strong> 本站是原文的中文改寫與補充，屬於改作作品，因此同樣以 CC BY-SA 4.0 授權分享，並在此註明原文出處。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>原文已多年未大幅更新：</strong> 原文最後一次較大規模的更新約在 2022 年以前，很多段落寫於 2017–2020 年。本站各章的「這幾年的變化」就是為了補上這段落差。</li>
+<li><strong>部分推薦連結可能失效：</strong> 例如部分出版社的舊網址已改版，若連結打不開，可以用書名搜尋。</li>
+<li><strong>Well-Architected Framework 已改版：</strong> 原文連結的 PDF 是舊版（五大支柱），現在官方網頁版有六大支柱，並持續更新。</li>
+<li><strong>AWS 官方學習資源變豐富：</strong> AWS Skill Builder、官方文件的多語系翻譯等，讓中文自學者比原文時期容易很多。</li>
+</ul>
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#further-reading">原文英文段落：Further Reading</a></li>
+<li><a href="https://github.com/open-guides/og-aws">原文 GitHub 專案首頁</a></li>
+<li><a href="https://aws.amazon.com/architecture/well-architected/">AWS Well-Architected Framework（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="waf.html"><small>上一章</small>🧱 WAF 網頁防火牆</a>
+    <span></span>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#怎麼使用這一章">怎麼使用這一章？</a></li><li><a href="#原文推薦-aws-相關">原文推薦：AWS 相關</a></li><li><a href="#原文推薦-書籍">原文推薦：書籍</a></li><li><a href="#原文推薦-一般參考資料">原文推薦：一般參考資料</a></li><li><a href="#現在推薦的官方資源-補充">現在推薦的官方資源（補充）</a></li><li><a href="#免責聲明">免責聲明</a></li><li><a href="#授權說明">授權說明</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

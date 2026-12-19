@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElastiCache 快取｜AWS 白話自學指南</title>
+<meta name="description" content="ElastiCache 是 AWS 幫你顧好的「超快記憶體暫存區」，把常用或算過的結果先放著，下次直接拿，不用重算、不用一直查資料庫。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="elasticache">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="active">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第四站：資料庫與儲存</div>
+  <h1 class="page-title"><span class="ico">🧠</span>ElastiCache：AWS 代管的記憶體快取</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> ElastiCache 是 AWS 幫你顧好的「超快記憶體暫存區」，把常用或算過的結果先放著，下次直接拿，不用重算、不用一直查資料庫。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>ElastiCache 是 AWS 的代管「記憶體內快取（in-memory cache）」服務。資料放在記憶體（RAM）裡，讀寫速度比硬碟上的資料庫快非常多。</p>
+<p>它支援兩種開源的快取軟體，並且用它們原本的連線方式（API）提供服務：</p>
+<ul>
+<li><a href="https://memcached.org">Memcached</a>：簡單的「鍵值（key/value）」快取。</li>
+<li><a href="https://redis.io">Redis</a>：除了鍵值，還支援清單、集合、排序集合等複雜資料結構。</li>
+</ul>
+<p>最大的好處是：快取機器的安裝、修補、調校都由 AWS 處理。你只要開一個叢集，把連線端點（Endpoint）設定到程式裡就能用。</p>
+<p><strong>生活比喻：</strong> 資料庫像是「圖書館的書庫」，要找一本書得走進去翻；ElastiCache 像是「櫃台旁邊的熱門書架」，大家常借的書先放在手邊，拿取超快。但熱門書架空間小，而且關燈（重開機）可能就清空了，所以只放「可以重新取得」的東西。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>同一個查詢結果被大量重複讀取（例如首頁熱門文章、商品資訊）。</li>
+<li>計算成本高、但結果可以重複使用的資料。</li>
+<li>存放使用者登入狀態（Session）、排行榜、計數器等（Redis 特別適合）。</li>
+<li>想減輕資料庫負擔、加快網站回應速度。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>需要永久保存、不能遺失的資料 → 用資料庫（RDS、DynamoDB）。</li>
+<li>想要「Redis 介面 + 資料持久保存」當主要資料庫 → 考慮 Amazon MemoryDB（見「這幾年的變化」）。</li>
+<li>只是 DynamoDB 讀取想加速 → 可考慮專用的 DynamoDB Accelerator（DAX）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cache</td>
+<td>快取</td>
+<td>把常用資料暫存在快速的地方，減少重複查詢或計算</td>
+</tr>
+<tr>
+<td>In-memory</td>
+<td>記憶體內</td>
+<td>資料放在 RAM，不是硬碟，所以非常快</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>引擎</td>
+<td>選用的快取軟體：Memcached、Redis（現在還有 Valkey）</td>
+</tr>
+<tr>
+<td>Node</td>
+<td>節點</td>
+<td>一台快取機器</td>
+</tr>
+<tr>
+<td>Cluster</td>
+<td>叢集</td>
+<td>多個節點組成的一組快取</td>
+</tr>
+<tr>
+<td>Endpoint</td>
+<td>連線端點</td>
+<td>程式連線快取用的網址</td>
+</tr>
+<tr>
+<td>Node Type</td>
+<td>節點類型</td>
+<td>機器規格，決定記憶體大小與效能</td>
+</tr>
+<tr>
+<td>Auto Discovery</td>
+<td>自動探索</td>
+<td>Memcached 用戶端自動得知叢集裡有哪些節點的功能</td>
+</tr>
+<tr>
+<td>Replication</td>
+<td>複寫</td>
+<td>Redis 可以有主節點與複本節點，提高可用性</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>仔細選擇引擎、叢集設定和機器規格：</strong> 依照你的程式需求選<a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/SelectEngine.html">引擎</a>、叢集架構和<a href="http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/CacheNodes.SelectSize.html">節點類型</a>。官方文件詳細比較了各引擎的優缺點和限制。簡單來說：<ul>
+<li><strong>Redis</strong>：適合存比較複雜的資料結構，功能多（例如持久化、複寫、發布訂閱）。</li>
+<li><strong>Memcached</strong>：單純的鍵值快取。因為簡單，速度可能稍快一點，也容易水平擴充（加節點）。</li>
+</ul>
+</li>
+<li><strong>Memcached 可用 AWS 加強版 SDK 做自動探索：</strong> AWS 針對某些程式語言提供加強版用戶端，支援<a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/AutoDiscovery.html">自動探索（Auto Discovery）</a>。一般的 Memcached 用戶端沒有這個功能，加減節點時就得手動改設定。</li>
+<li>（補充）<strong>快取資料要設過期時間（TTL）：</strong> 讓舊資料自動過期，避免使用者一直看到過時的內容。</li>
+<li>（補充）<strong>別把快取放到公開網路：</strong> 快取叢集應放在 VPC 內，只讓應用程式的伺服器連線，並視需要開啟傳輸加密與驗證。</li>
+</ul>
+<h2 id="兩種常見的快取用法-補充"><a class="anchor" href="#兩種常見的快取用法-補充" aria-hidden="true">#</a>兩種常見的快取用法（補充）</h2>
+<p>原文沒有提到快取策略，以下是最常見的兩種，幫助你理解 ElastiCache 在程式裡怎麼用：</p>
+<ol>
+<li><strong>延遲載入（Lazy Loading / Cache-Aside）：</strong><ul>
+<li>程式先問快取「有沒有這筆資料？」</li>
+<li>有（命中，cache hit）→ 直接回傳，很快。</li>
+<li>沒有（未命中，cache miss）→ 去資料庫查，查到後順便放進快取，下次就有了。</li>
+<li>優點：只快取真的有人要的資料。缺點：第一次查會比較慢，資料可能過時。</li>
+</ul>
+</li>
+<li><strong>寫入時同步更新（Write-Through）：</strong><ul>
+<li>每次寫入資料庫時，同時更新快取。</li>
+<li>優點：快取裡的資料比較新。缺點：會快取很多可能沒人讀的資料，寫入也多一步。</li>
+</ul>
+</li>
+</ol>
+<p>實務上常常兩種混用，再搭配過期時間（TTL）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比較</th>
+<th>延遲載入</th>
+<th>寫入時同步更新</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>快取什麼</td>
+<td>有人讀過的資料</td>
+<td>所有寫入的資料</td>
+</tr>
+<tr>
+<td>資料新鮮度</td>
+<td>可能過時，靠 TTL 控制</td>
+<td>較新</td>
+</tr>
+<tr>
+<td>第一次讀取</td>
+<td>較慢（要查資料庫）</td>
+<td>快</td>
+</tr>
+<tr>
+<td>記憶體使用</td>
+<td>較省</td>
+<td>較多</td>
+</tr>
+</tbody></table>
+</div><h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>別和其他資源放在同一個 CloudFormation 堆疊：</strong> 有些快取叢集的變更（例如<a href="http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/Scaling.html">調整規模</a>）有限制。如果你用 CloudFormation（AWS 的自動化建置工具）把快取和其他資源放在同一個「堆疊（stack）」裡，一旦需要改快取，整個堆疊可能卡在無法更新的狀態。建議把 ElastiCache（以及其他有類似限制的資源）放在<strong>獨立的堆疊</strong>，需要大改時直接用新堆疊整個換掉。</li>
+<li>⚠️ （補充）<strong>快取不是資料庫：</strong> 節點重開機、故障或記憶體不夠時，資料可能消失。程式要設計成「快取拿不到就回資料庫查」。</li>
+<li>🔸 （補充）<strong>記憶體滿了會踢掉舊資料：</strong> 記憶體用完時，快取會依規則刪掉部分資料（eviction）。要監控記憶體使用量，必要時換更大規格或加節點。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>新增 Valkey 引擎（2024）：</strong> Redis 在 2024 年改了授權條款，不再是傳統開源授權。Linux 基金會主導了一個開源分支叫 Valkey，ElastiCache 已支援 Valkey，而且價格比 Redis 引擎便宜。原文只提 Memcached 和 Redis，現在多了 Valkey 可選。</li>
+<li><strong>Redis 引擎改名：</strong> AWS 把原本的「ElastiCache for Redis」改稱為「ElastiCache (Redis OSS)」。</li>
+<li><strong>ElastiCache Serverless（2023）：</strong> 不用選節點規格和數量，AWS 依用量自動擴充，按使用量計費。原文「仔細選規格」的煩惱，在 Serverless 模式下大多由 AWS 處理。</li>
+<li><strong>Amazon MemoryDB：</strong> AWS 推出了相容 Redis（後來也支援 Valkey）的「持久化記憶體資料庫」，資料會跨可用區域保存，可以當主要資料庫用，不只是快取。</li>
+<li><strong>資料分層（Data Tiering）：</strong> 部分節點類型可把較少用的資料放到 SSD，降低大量資料的成本。</li>
+<li><strong>線上調整規模更方便：</strong> Redis 叢集模式現在支援線上增減分片（shard）等操作，原文提到的「調整規模有限制」已改善不少，但 CloudFormation 獨立堆疊的建議仍是好習慣。</li>
+<li>實際支援的版本、功能與價格，請以 AWS 官方文件為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. Redis 和 Memcached 最大的差別是什麼？</summary>
+
+<p>Memcached 是單純的鍵值快取，簡單、容易水平擴充；Redis 支援清單、集合、排序集合等複雜資料結構，功能比較多（例如複寫、持久化）。需要複雜資料結構時選 Redis（或相容的 Valkey），只要簡單快取時 Memcached 也很好用。</p>
+</details>
+
+<details>
+<summary>Q2. 為什麼建議把 ElastiCache 放在獨立的 CloudFormation 堆疊？</summary>
+
+<p>因為快取叢集的某些變更（例如調整規模）有限制。如果它和其他資源綁在同一個堆疊，改不動時可能讓整個堆疊卡住無法更新。放在獨立堆疊，必要時可以直接建新的堆疊替換，不會影響其他資源。</p>
+</details>
+
+<details>
+<summary>Q3. 可以把重要訂單資料只存在 ElastiCache 嗎？</summary>
+
+<p>不建議。ElastiCache 是快取，資料放在記憶體，節點故障或重開機時可能遺失，記憶體滿了也會被自動刪掉。重要資料應該存在資料庫（例如 RDS、DynamoDB），快取只放「遺失了也能重新取得」的資料。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#elasticache">原文英文段落：ElastiCache</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/index.html">ElastiCache 使用者指南（Redis / Valkey）</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/index.html">ElastiCache 使用者指南（Memcached）</a></li>
+<li><a href="https://aws.amazon.com/elasticache/pricing/">ElastiCache 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="dynamodb.html"><small>上一章</small>⚡ DynamoDB</a>
+    <a class="pg next" href="efs.html"><small>下一章</small>📁 EFS 共享檔案系統</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#兩種常見的快取用法-補充">兩種常見的快取用法（補充）</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

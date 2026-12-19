@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBS 區塊儲存｜AWS 白話自學指南</title>
+<meta name="description" content="EBS（Elastic Block Store）是可以「插」在 EC2 虛擬機上的雲端硬碟，用起來就像一顆網路硬碟。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="ebs">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="active">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第二站：核心三本柱</div>
+  <h1 class="page-title"><span class="ico">💽</span>EBS：給 EC2 用的雲端硬碟</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> EBS（Elastic Block Store）是可以「插」在 EC2 虛擬機上的雲端硬碟，用起來就像一顆網路硬碟。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>EBS 提供的是「區塊儲存（block storage）」。白話說，就是一顆空白硬碟：你把它接到 EC2 執行個體（instance，也就是雲端的虛擬機）上，作業系統就會看到一顆新的磁碟，可以格式化、建立資料夾、放檔案，跟你電腦裡的硬碟沒兩樣。</p>
+<p><strong>生活比喻：</strong> EC2 像一台租來的電腦主機，EBS 就像可以拔插的外接硬碟。主機壞了，硬碟拔下來接到另一台主機上，資料還在。不過這顆外接硬碟<strong>同一時間只能插在一台電腦上</strong>。</p>
+<p>幾個重點：</p>
+<ul>
+<li>EBS 磁碟區（volume）一般<strong>一次只能接到一台 EC2</strong>。如果你需要多台機器共用同一個檔案系統，要用 EFS（本站有專章），但 EFS 價格高很多。</li>
+<li>EBS 的資料可以做「快照（snapshot）」，快照會存到 S3，是備份 EBS 最常見的方式。</li>
+<li>EBS 跟 EC2 必須在同一個可用區域（Availability Zone, AZ）裡才能接上。</li>
+</ul>
+<p>原文也附了一篇比較 EFS、EBS、S3 差異的討論：<a href="http://stackoverflow.com/questions/29575877/aws-efs-vs-ebs-vs-s3-differences-when-to-use">AWS EFS vs EBS vs S3</a>。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>EC2 的開機磁碟（作業系統裝在這裡）。</li>
+<li>自己在 EC2 上架資料庫（例如 MySQL、PostgreSQL），需要低延遲、穩定讀寫的硬碟。</li>
+<li>任何「一台機器專用」的資料。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>多台機器要同時讀寫同一批檔案 → 用 EFS（或 FSx）。</li>
+<li>要存大量圖片、影片、備份檔，讓網站或程式透過網址取用 → 用 S3，便宜又耐用。</li>
+<li>不想自己管資料庫 → 用 RDS，AWS 幫你處理硬碟與備份。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Volume</td>
+<td>磁碟區</td>
+<td>一顆 EBS 硬碟</td>
+</tr>
+<tr>
+<td>Block storage</td>
+<td>區塊儲存</td>
+<td>以「硬碟」形式提供的儲存空間，作業系統自己管檔案系統</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>快照</td>
+<td>某個時間點的硬碟備份，存在 S3</td>
+</tr>
+<tr>
+<td>IOPS</td>
+<td>每秒讀寫次數</td>
+<td>Input/Output Operations Per Second，硬碟每秒能處理幾次讀寫，越高越快</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>傳輸量</td>
+<td>每秒能搬多少資料，例如 MiB/s</td>
+</tr>
+<tr>
+<td>Provisioned IOPS</td>
+<td>預先配置的 IOPS</td>
+<td>付錢「保證」某個 IOPS 水準</td>
+</tr>
+<tr>
+<td>Volume type</td>
+<td>磁碟區類型</td>
+<td>硬碟種類，例如 gp2、gp3、io1、io2、st1、sc1</td>
+</tr>
+<tr>
+<td>EBS-optimized instance</td>
+<td>EBS 最佳化執行個體</td>
+<td>有專用頻寬連到 EBS 的 EC2，讀寫比較穩</td>
+</tr>
+<tr>
+<td>RAID</td>
+<td>磁碟陣列</td>
+<td>把多顆硬碟組合起來，提高速度或安全性</td>
+</tr>
+<tr>
+<td>SLA</td>
+<td>服務水準協議</td>
+<td>AWS 承諾的可用時間，達不到會補償</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>用 RAID 提升效能：</strong> 可以把多顆 EBS 組成 <a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/raid-config.html">RAID</a>（通常是 RAID 0，把資料分散寫到多顆硬碟）來<a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSPerformance.html">提高效能</a>。不過 RAID 0 只要壞一顆，整組資料就沒了，一定要搭配快照備份。</li>
+<li><strong>先讀懂 EBS 的讀寫特性：</strong> AWS 有一篇 <a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-io-characteristics.html">EBS I/O 特性說明</a> 和<a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSPerformance.html">效能建議</a>，在意效能的話值得一讀。</li>
+<li><strong>可以花錢買保證的效能：</strong> 用「預先配置 IOPS（Provisioned IOPS）」類型的硬碟（io1 / io2），指定你要的 IOPS，AWS 就保證給你這個水準。適合對效能要求很嚴格的資料庫。</li>
+<li><strong>gp2 的上限：</strong> 原文寫的時候，一顆 gp2 硬碟最多 16,000 IOPS。要達到這個上限，硬碟要夠大，而且要接在「EBS 最佳化」的 EC2 上。</li>
+<li><strong>省錢小技巧：把硬碟加大，而不是買更貴的類型：</strong> gp2 的 IOPS 是跟著容量成長的（容量越大，IOPS 越高）。所以有時候直接把硬碟加大，比改買 Provisioned IOPS 便宜很多，原文說很多情況下可以省下約 2/3 的費用。（註：新的 gp3 已經把容量和 IOPS 分開計價，見「這幾年的變化」。）</li>
+<li><strong>區塊大小：</strong> 原文提到 EBS 的標準區塊大小是 16 KB（用來估算 IOPS 時會用到）。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>⚠️ <strong>EBS 不是不會壞：</strong> EBS 的耐用度大約跟一般硬碟差不多好一點，原文引用的年故障率是 <a href="http://aws.amazon.com/ebs/details/#availabilityanddurability">0.1%–0.2%</a>。聽起來很低，但如果你<strong>沒有備份</strong>，那就是一千顆裡面會壞一兩顆。相比之下 S3 的耐用度極高。<strong>重要資料一定要用快照備份到 S3。</strong></li>
+<li>🔸 <strong>SLA 是 99.99%：</strong> EBS 有 <a href="http://aws.amazon.com/ec2/sla/">SLA</a> 承諾 99.99% 可用時間。要做到更高可用性，得自己設計多 AZ 架構。</li>
+<li>⚠️ <strong>選錯磁碟區類型會很慢：</strong> EBS 有不同<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html">類型</a>。st1、sc1 是傳統的旋轉式硬碟（HDD），還有更舊的 &quot;standard&quot;（magnetic）類型，它們的 IOPS 只有幾百，除非你真的要壓成本、而且是大量循序讀寫的用途，否則不要選。一般情況選 SSD 類型（原文時代是 gp2 或 io1，現在通常是 gp3）。</li>
+<li>⚠️ <strong>從快照還原的硬碟，一開始會很慢：</strong> 從快照建立新硬碟時，資料是「第一次被讀到才從 S3 搬過來」（lazy loading，延遲載入）。所以剛還原的硬碟，第一次讀每個區塊都會比較慢。如果你要馬上拿來跑正式服務，可以先用 <code>dd</code> 或 <code>fio</code> 把整顆硬碟讀過一遍（官方叫「初始化」），做法見<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-restoring-volume.html">官方文件</a>。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>gp3 推出（2020）：</strong> 原文推薦 gp2，現在一般建議用 <strong>gp3</strong>。gp3 不論容量大小都有基本的 3,000 IOPS 和 125 MiB/s，需要更高效能時可以另外加購，而且通常比 gp2 便宜。原文說「加大 gp2 容量來換 IOPS」的技巧，在 gp3 上已經不需要了。</li>
+<li><strong>io2 與 io2 Block Express：</strong> 原文提到 io1，現在有更耐用、效能更高的 io2（含 Block Express），適合關鍵資料庫。詳細上限請以 AWS 官方文件為準。</li>
+<li><strong>Multi-Attach（多重掛載）：</strong> 原文說 EBS 一次只能接一台 EC2。現在 io1 / io2 在特定條件下（Nitro 系列執行個體、同一個 AZ）可以同時接到多台，但需要應用程式自己處理同時寫入的問題，一般人還是當作「一顆只接一台」比較安全。</li>
+<li><strong>Elastic Volumes：</strong> 現在可以在不停機的情況下直接調整硬碟大小、類型和 IOPS，不用像以前一樣先做快照再重建。</li>
+<li><strong>預設加密：</strong> 現在可以在帳號層級開啟「EBS 預設加密」，之後新建的硬碟都自動加密。</li>
+<li><strong>快照功能變多：</strong> 例如快速快照還原（Fast Snapshot Restore，可避免上面說的「還原後很慢」問題，但要另外付費）、快照封存層（Snapshot Archive，長期保存更便宜）、資源回收筒（Recycle Bin，誤刪快照可以救回）。</li>
+<li><strong>快照管理自動化：</strong> 可以用 Amazon Data Lifecycle Manager 或 AWS Backup 自動排程備份，不必自己寫腳本。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 我有三台 EC2 都要讀寫同一個資料夾裡的檔案，可以讓它們共用一顆 EBS 嗎？</summary>
+
+<p>一般來說不行。EBS 基本上一次只能接一台 EC2（io1/io2 的 Multi-Attach 是特殊情況，而且需要特別處理）。多台機器共用檔案，應該用 EFS 這種網路檔案系統。</p>
+</details>
+
+<details>
+<summary>Q2. EBS 已經有 99.99% 的 SLA，是不是就不用備份了？</summary>
+
+<p>不是。SLA 講的是「可以用的時間」，不是「資料永遠不會壞」。EBS 每年還是有約 0.1%–0.2% 的故障率，重要資料一定要做快照，快照會存在耐用度極高的 S3。</p>
+</details>
+
+<details>
+<summary>Q3. 我從快照還原了一顆硬碟，掛上去之後資料庫跑得特別慢，可能是什麼原因？</summary>
+
+<p>從快照還原的硬碟採用「延遲載入」，資料第一次被讀取時才從 S3 搬過來，所以一開始會慢。可以先用 <code>dd</code> 或 <code>fio</code> 把整顆硬碟讀一遍做初始化，或花錢開啟快速快照還原（Fast Snapshot Restore）。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#ebs">原文英文段落：EBS</a></li>
+<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html">Amazon EBS 使用者指南</a></li>
+<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html">EBS 磁碟區類型說明</a></li>
+<li><a href="https://aws.amazon.com/ebs/pricing/">EBS 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="ec2.html"><small>上一章</small>💻 EC2 虛擬機器</a>
+    <a class="pg next" href="ami.html"><small>下一章</small>📀 AMI 機器映像檔</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

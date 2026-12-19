@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redshift 資料倉儲｜AWS 白話自學指南</title>
+<meta name="description" content="Redshift 是專門用來「分析大量資料」的資料庫，可以一次掃過幾億筆資料算出報表，但不適合拿來當網站的日常資料庫。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="redshift">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="active">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第六站：訊息、分析與其他服務</div>
+  <h1 class="page-title"><span class="ico">🏭</span>Redshift：AWS 的資料倉儲</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Redshift 是專門用來「分析大量資料」的資料庫，可以一次掃過幾億筆資料算出報表，但不適合拿來當網站的日常資料庫。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p><strong>Redshift</strong> 是 AWS 代管的**資料倉儲（Data Warehouse）**服務。它的特色是：</p>
+<ul>
+<li><strong>大規模平行處理（Massively Parallel Processing, MPP）</strong>：把資料分散在好幾台電腦上，大家一起算。</li>
+<li><strong>可擴充</strong>：資料變多，可以加機器。</li>
+<li><strong>欄式儲存（Columnar Storage）</strong>：資料是「一欄一欄」存，而不是「一列一列」存。</li>
+</ul>
+<p>原文提到 Redshift 很廣泛被使用，它最早是用 ParAccel 的技術打造，對外提供和 <strong>PostgreSQL</strong> 相容的介面，所以很多 Postgres 的工具可以直接連。</p>
+<h3 id="生活比喻"><a class="anchor" href="#生活比喻" aria-hidden="true">#</a>生活比喻</h3>
+<p>一般資料庫（例如 MySQL、PostgreSQL）像便利商店的收銀機：一筆一筆快速處理交易，每次只看一張發票。</p>
+<p>資料倉儲像會計師事務所的年度結算：一次把整年幾百萬張發票拿出來，算出「哪個月、哪個商品賣最好」。它不擅長一張一張處理，但很擅長一次看全部。</p>
+<h3 id="什麼是-欄式儲存"><a class="anchor" href="#什麼是-欄式儲存" aria-hidden="true">#</a>什麼是「欄式儲存」？</h3>
+<p>假設有一張表有 50 個欄位，你只想算「總銷售金額」：</p>
+<ul>
+<li>列式儲存：要把每一列 50 個欄位都讀出來，再挑出金額。</li>
+<li>欄式儲存：直接只讀「金額」那一欄，快很多，而且同一欄的資料很像，壓縮效果也好。</li>
+</ul>
+<h3 id="架構-領導節點與運算節點"><a class="anchor" href="#架構-領導節點與運算節點" aria-hidden="true">#</a>架構：領導節點與運算節點</h3>
+<p>Redshift 叢集（Cluster）有兩種角色：</p>
+<ul>
+<li><strong>領導節點（Leader Node）</strong>：負責接收你的查詢、規劃怎麼做，再把工作分派出去。</li>
+<li><strong>運算節點（Compute Node）</strong>：真正存資料、做計算的機器。每個運算節點又分成好幾個<strong>切片（Slice）</strong>。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>公司要做商業智慧（Business Intelligence, BI）報表，分析大量歷史資料。</li>
+<li>搭配 Tableau、Power BI、Looker、Amazon QuickSight 等報表工具。</li>
+<li>資料量從幾百 GB 到 PB 等級，查詢多是「整批統計」。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>網站或 App 的日常交易（新增訂單、修改會員資料）：用 RDS、Aurora 或 DynamoDB。</li>
+<li>資料量不大（例如幾 GB）：一般 PostgreSQL 就夠了，便宜又簡單。</li>
+<li>資料都放在 S3、只是偶爾查一下：可以考慮 <strong>Amazon Athena</strong>，用多少付多少。（補充）</li>
+</ul>
+</li>
+<li>⚠️ <strong>選擇要慎重</strong>：原文特別提醒，不管你選哪一家資料倉儲，公司很可能會被「綁住」很久，而且這個市場很分散。選擇前要好好研究市場，以及你會用哪些 BI 工具。</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data Warehouse</td>
+<td>資料倉儲</td>
+<td>專門存放、分析大量歷史資料的資料庫</td>
+</tr>
+<tr>
+<td>Columnar Storage</td>
+<td>欄式儲存</td>
+<td>資料按「欄」存放，只讀需要的欄位，分析很快</td>
+</tr>
+<tr>
+<td>Cluster</td>
+<td>叢集</td>
+<td>一組一起工作的 Redshift 機器</td>
+</tr>
+<tr>
+<td>Leader Node</td>
+<td>領導節點</td>
+<td>負責接收查詢、分派工作的「主管」</td>
+</tr>
+<tr>
+<td>Compute Node</td>
+<td>運算節點</td>
+<td>負責存資料、做計算的「員工」</td>
+</tr>
+<tr>
+<td>Slice</td>
+<td>切片</td>
+<td>運算節點內再細分的工作單位</td>
+</tr>
+<tr>
+<td>Distribution Key / Style</td>
+<td>分配鍵 / 分配方式</td>
+<td>決定一筆資料要放到哪個節點</td>
+</tr>
+<tr>
+<td>Sort Key</td>
+<td>排序鍵</td>
+<td>決定資料在磁碟上的排列順序，影響查詢速度</td>
+</tr>
+<tr>
+<td>COPY</td>
+<td>載入指令</td>
+<td>從 S3 等來源大量匯入資料的指令，比一筆一筆 INSERT 快很多</td>
+</tr>
+<tr>
+<td>VACUUM</td>
+<td>整理空間</td>
+<td>刪除或更新資料後，回收空間並重新排序</td>
+</tr>
+<tr>
+<td>ANALYZE</td>
+<td>更新統計資訊</td>
+<td>讓查詢最佳化器知道資料長什麼樣子</td>
+</tr>
+<tr>
+<td>WLM (Workload Management)</td>
+<td>工作負載管理</td>
+<td>設定不同查詢的排隊與資源分配規則</td>
+</tr>
+<tr>
+<td>Parameter Group</td>
+<td>參數群組</td>
+<td>一組資料庫設定值</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>快照</td>
+<td>整個叢集某個時間點的備份</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<h3 id="基本觀念"><a class="anchor" href="#基本觀念" aria-hidden="true">#</a>基本觀念</h3>
+<ul>
+<li><strong>「大致」相容 Postgres，但不完全一樣</strong>：Redshift 的 SQL 語法和效能特性都跟 Postgres 不同，別以為 Postgres 會的它都會。</li>
+<li><strong>資料型別比較少</strong>：Redshift 只支援 <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_Supported_data_types.html">12 種基本資料型別</a>（另有<a href="https://docs.aws.amazon.com/redshift/latest/dg/c_unsupported-postgresql-datatypes.html">不支援的 Postgres 型別清單</a>）。</li>
+<li><strong>有些函式只能在領導節點跑</strong>：部分函式<a href="https://docs.aws.amazon.com/redshift/latest/dg/c_SQL_functions_leader_node_only.html">只能在領導節點執行</a>，不能用在查詢運算節點上的資料表。</li>
+<li><strong>建立自己的參數群組</strong>：預設的<a href="http://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html">參數群組</a>不能動態修改設定，所以一開始就建立一個新的給自己的叢集用。</li>
+<li><strong>BI 工具支援廣泛</strong>：主流第三方 BI 工具都能連 Redshift。</li>
+</ul>
+<h3 id="效能調校資源"><a class="anchor" href="#效能調校資源" aria-hidden="true">#</a>效能調校資源</h3>
+<ul>
+<li><a href="https://blogs.aws.amazon.com/bigdata/post/Tx31034QG0G3ED1/Top-10-Performance-Tuning-Techniques-for-Amazon-Redshift">Top 10 Performance Tuning Techniques for Amazon Redshift</a>：AWS 官方部落格整理的十大效能調校技巧。</li>
+<li><a href="https://github.com/awslabs/amazon-redshift-utils">Amazon Redshift Utils</a>：AWS 提供的一組實用腳本和檢視表，讓維運更輕鬆。</li>
+</ul>
+<h3 id="vacuum-和-analyze"><a class="anchor" href="#vacuum-和-analyze" aria-hidden="true">#</a>VACUUM 和 ANALYZE</h3>
+<ul>
+<li><strong>大量刪改後要 VACUUM</strong>：在大量刪除或更新資料後，定期執行 <a href="http://docs.aws.amazon.com/redshift/latest/dg/t_Reclaiming_storage_space202.html">VACUUM</a> 回收空間、提升查詢速度。</li>
+<li><strong>不要整個叢集一起做</strong>：不要對整個叢集無差別地做 <a href="http://docs.aws.amazon.com/redshift/latest/dg/r_VACUUM_command.html">VACUUM</a> 或 <a href="http://docs.aws.amazon.com/redshift/latest/dg/r_ANALYZE.html">ANALYZE</a>，逐表檢查本身就很浪費。只對需要的表做。<ul>
+<li>可以用 <a href="https://github.com/awslabs/amazon-redshift-utils/tree/master/src/AnalyzeVacuumUtility">Analyze &amp; Vacuum Schema Utility</a> 自動判斷。</li>
+<li>想自己寫維護流程，判斷用的 SQL 在它的 <a href="https://github.com/awslabs/amazon-redshift-utils/blob/master/src/AnalyzeVacuumUtility/README.md">README</a> 裡。</li>
+</ul>
+</li>
+</ul>
+<h3 id="欄位壓縮"><a class="anchor" href="#欄位壓縮" aria-hidden="true">#</a>欄位壓縮</h3>
+<ul>
+<li><strong>用自動壓縮</strong>：Redshift 有多種<a href="http://docs.aws.amazon.com/redshift/latest/dg/t_Compressing_data_on_disk.html">欄位壓縮</a>方式。AWS 強烈建議在 <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html">COPY</a> 載入時使用<a href="http://docs.aws.amazon.com/redshift/latest/dg/c_Loading_tables_auto_compress.html">自動壓縮</a>，讓 Redshift 抽樣分析最適合的壓縮方式。</li>
+<li><strong>第一批資料要夠多</strong>：自動壓縮只能套用在「空的表」上。所以第一次載入要有足夠代表性的資料量（預設抽樣 100,000 列）。</li>
+</ul>
+<h3 id="沒有索引-靠-分配鍵-和-排序鍵"><a class="anchor" href="#沒有索引-靠-分配鍵-和-排序鍵" aria-hidden="true">#</a>沒有索引，靠「分配鍵」和「排序鍵」</h3>
+<ul>
+<li><strong>沒有索引</strong>：Redshift 是欄式儲存，沒有傳統資料庫的索引功能。改用<a href="http://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html">分配鍵</a>和<a href="http://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-sort-key.html">排序鍵</a>提升效能。</li>
+<li><strong>排序鍵有兩種</strong>：<ul>
+<li><strong>複合排序鍵（Compound Sort Key）</strong>：由多個欄位依序組成。查詢條件用到「前面幾個欄位」時最有效，就像電話簿先按姓、再按名排序，查姓很快，只查名就沒用。</li>
+<li><strong>交錯排序鍵（Interleaved Sort Key）</strong>：每個欄位權重相同。如果事先不知道會用哪個欄位篩選，這種比較好。參考：<a href="https://aws.amazon.com/blogs/aws/quickly-filter-data-in-amazon-redshift-using-interleaved-sorting/">交錯排序範例</a></li>
+</ul>
+</li>
+<li>🔸 <strong>分配方式很關鍵</strong>：資料實際上分散在不同節點，選對<a href="http://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html">分配方式</a>對效能影響很大。原文說有三種：<ul>
+<li><strong>EVEN</strong>（原文時代的預設）：平均分散。</li>
+<li><strong>KEY</strong>：依某欄位的值分配。常一起 JOIN 的表，用 JOIN 的欄位當分配鍵，相關資料就會在同一個節點，不用跨節點搬資料。</li>
+<li><strong>ALL</strong>：每個節點都放一份完整副本。適合小型的表（例如「縣市代碼表」）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>⚠️ <strong>不擅長同時處理很多查詢</strong>：Redshift 很會處理「大查詢」，但不擅長「很多查詢同時跑」。如果預期會有大量並行查詢，原文建議複製資料或把資料分散到多個叢集。（這點近年有改善，見「這幾年的變化」。）</li>
+<li>🔸 <strong>領導節點是單點故障</strong>：領導節點負責所有跟用戶端、運算節點的溝通，它掛了整個叢集就停了。</li>
+<li>🔸 <strong>領導節點可能變瓶頸</strong>：大部分查詢能在運算節點平行處理，但有些步驟一定要在領導節點做，這時它會拖慢整體。</li>
+<li>🔸 <strong>交易提交很貴</strong>：Redshift 的交易提交（commit）成本高，而且整個叢集一次只能處理一個。盡量把多個寫入指令（COPY、INSERT、UPDATE）包成<strong>同一個交易</strong>。</li>
+<li>🔸 <strong>不支援多可用區域部署</strong>：原文寫的時候，Redshift 不支援多可用區域（Multi-AZ），自己搭很麻煩。這裡有個<a href="https://blogs.aws.amazon.com/bigdata/post/Tx13ZDHZANSX9UX/Building-Multi-AZ-or-Multi-Region-Amazon-Redshift-Clusters">用 Kinesis 做多可用區的範例</a>。（現在已有變化，見下方。）</li>
+<li>🔸 <strong>小表很多會浪費空間</strong>：Redshift 存一張表的最小空間（MB）= 節點數 × 每節點切片數 × 欄位數。例如 16 個節點的叢集，一張 20 個欄位的空表就會佔 640 MB。</li>
+<li>🔸 <strong>載入資料時查詢會變慢</strong>：正在大量匯入資料時，查詢效能會明顯下降。調整 <a href="http://docs.aws.amazon.com/redshift/latest/dg/c_workload_mngmt_classification.html">WLM</a> 有一點幫助；如果需要穩定的讀取效能，可以準備一個複本叢集（要多付錢），更新時互相切換。</li>
+<li>⚠️ <strong>千萬不要直接調整正在使用的叢集大小</strong>：原文提醒，調整大小（resize）可能要好幾個小時，極少數情況還會卡住，讓叢集無法使用。比較安全的做法：從快照建一個新叢集 → 調整新叢集大小 → 再關掉舊叢集。（現在有更快的方式，見下方。）</li>
+<li>🔸 <strong>保留字跟 Postgres 不同</strong>：Redshift 有一些 Postgres 沒有的<a href="https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html">保留字</a>，要特別注意 <code>DELTA</code>（和 <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_Delta_encoding.html">Delta 編碼</a>有關）。欄位取名叫 delta 就會出錯。</li>
+<li>🔸 <strong>很多 Postgres 函式不支援</strong>：尤其是一些日期時間和彙總函式。<a href="https://docs.aws.amazon.com/redshift/latest/dg/c_unsupported-postgresql-functions.html">完整清單</a>。</li>
+<li>🔸 <strong>主鍵、唯一、外鍵限制「只是參考」</strong>：Redshift 不會真的檢查這些限制，你放了重複的主鍵它也照收，但查詢最佳化器會參考它們（所以設錯可能導致結果錯誤）。只有 <code>NOT NULL</code> 會真的檢查。參考：<a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Defining_constraints.html">Defining constraints</a></li>
+<li>🔸 <strong>排序鍵壓縮可能拖慢查詢</strong>：對排序鍵欄位做壓縮，<a href="https://aws.amazon.com/blogs/big-data/optimizing-for-star-schemas-and-interleaved-sorting-on-amazon-redshift/">可能嚴重影響效能</a>。用到排序鍵的查詢很慢時，可以試著拿掉排序鍵的壓縮。</li>
+<li>🔸 <strong>排序鍵建立後不能改</strong>：原文時代，表建好後就不能改<a href="http://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html">排序鍵</a>。要改排序鍵或分配鍵，只能建新表再搬資料，例如：</li>
+</ul>
+<pre><code class="language-sql">insert into new_table select * from old_table;
+</code></pre>
+<ul>
+<li>⚠️ <strong>搬資料要兩倍空間</strong>：用「insert into x select from y」這種方式搬資料時，叢集上要有 y 表<strong>兩倍</strong>大小的可用空間，因為 Redshift 會先複製到磁碟再寫進新表。大表的處理方式可以參考<a href="https://www.periscopedata.com/blog/changing-dist-and-sort-keys-in-redshift.html">這篇文章</a>（原文連結，可能已失效）。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>運算與儲存分開（RA3 節點）</strong>：原文時代，儲存空間綁在節點上。2019 年推出的 <strong>RA3</strong> 節點搭配「受管儲存（Managed Storage）」，資料可以放到 S3，運算和儲存可以分開擴充。</li>
+<li><strong>Redshift Serverless</strong>：2022 年正式推出，不用自己管叢集和節點，依使用量計費，很適合學習或用量不固定的情境。</li>
+<li><strong>並行查詢改善</strong>：原文說 Redshift 不擅長同時處理很多查詢。現在有 <strong>並行擴展（Concurrency Scaling）</strong>，查詢一多會自動加開臨時運算資源；也有「自動 WLM」幫你分配資源。</li>
+<li><strong>調整大小變快</strong>：原文說「千萬不要直接 resize」。現在有 <strong>彈性調整大小（Elastic Resize）</strong>，通常幾分鐘就能完成，不必再自己從快照重建（傳統調整方式仍然存在，請以官方文件為準）。</li>
+<li><strong>很多維護工作自動化了</strong>：現在 Redshift 會在背景自動執行 VACUUM DELETE 和 ANALYZE；也有「自動資料表最佳化」，能自動選擇分配方式和排序鍵（<code>AUTO</code>）。原文說的 EVEN 預設，現在新表預設多為 <code>AUTO</code>。</li>
+<li><strong>可以修改分配鍵與排序鍵</strong>：原文說排序鍵建了就不能改，現在已可用 <code>ALTER TABLE</code> 修改分配方式和排序鍵（有部分條件限制，請以官方文件為準）。</li>
+<li><strong>多可用區域</strong>：原文說不支援 Multi-AZ，現在 RA3 叢集已支援多可用區域部署（請以官方文件確認支援的節點類型與區域）。</li>
+<li><strong>直接查 S3 的資料</strong>：2017 年推出 <strong>Redshift Spectrum</strong>，可以不用載入就直接查詢 S3 上的檔案。</li>
+<li><strong>半結構化資料</strong>：新增 <code>SUPER</code> 資料型別，可以存 JSON 這類資料，型別不再只有原文說的 12 種。</li>
+<li><strong>Zero-ETL 整合</strong>：近年推出從 Aurora 等資料庫「零 ETL」自動同步到 Redshift 的功能，不用自己寫搬資料的程式。</li>
+<li><strong>舊節點退場</strong>：原文時代常見的 DS2 等舊節點類型已被淘汰，AWS 建議改用 RA3。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 為什麼 Redshift 不適合當網站「會員註冊、下訂單」的資料庫？</summary>
+
+<p>因為 Redshift 是為「一次分析大量資料」設計的資料倉儲。它的交易提交很昂貴、而且整個叢集一次只處理一個，不擅長大量小筆、頻繁的寫入。網站日常交易應該用 RDS、Aurora 或 DynamoDB。</p>
+</details>
+
+<details>
+<summary>Q2. 有兩張大表經常用 `customer_id` 做 JOIN，原文建議用哪種分配方式？為什麼？</summary>
+
+<p>用 <strong>KEY</strong> 分配，並以 <code>customer_id</code> 當分配鍵。這樣同一個客戶的資料會放在同一個節點上，JOIN 時不必跨節點搬資料，查詢會快很多。</p>
+</details>
+
+<details>
+<summary>Q3. 你在 Redshift 設定了主鍵，結果還是存進了重複的資料，這是 bug 嗎？</summary>
+
+<p>不是 bug。Redshift 的主鍵、唯一、外鍵限制只是「參考用」，不會真的檢查，只有 <code>NOT NULL</code> 會被強制執行。避免重複要靠你的載入流程自己處理。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#redshift">原文英文段落：Redshift</a></li>
+<li><a href="http://docs.aws.amazon.com/redshift/latest/dg/">Redshift 開發者指南（官方）</a></li>
+<li><a href="https://aws.amazon.com/redshift/faqs/">Redshift 常見問題（官方）</a></li>
+<li><a href="https://github.com/awslabs/amazon-redshift-utils">Amazon Redshift Utils（AWS 官方 GitHub）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="kinesis.html"><small>上一章</small>🌊 Kinesis 串流資料</a>
+    <a class="pg next" href="emr.html"><small>下一章</small>🐘 EMR 大數據</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

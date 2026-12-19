@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Hub（已淘汰）｜AWS 白話自學指南</title>
+<meta name="description" content="Mobile Hub 曾經是幫手機和網頁 App 一鍵組好 AWS 後端的工具， 現在已經停止 ，由 AWS Amplify 取代。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="mobile-hub">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="active">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第六站：訊息、分析與其他服務</div>
+  <h1 class="page-title"><span class="ico">🪦</span>Mobile Hub：已停止的 App 後端組裝工具（現在請用 Amplify）</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Mobile Hub 曾經是幫手機和網頁 App 一鍵組好 AWS 後端的工具，<strong>現在已經停止</strong>，由 <strong>AWS Amplify</strong> 取代。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<blockquote>
+<p>⚠️ <strong>先講結論：</strong> Mobile Hub 已經被 AWS 淘汰，不要再學它的操作方式。如果你想用 AWS 做 App 的後端，請直接學 <strong>AWS Amplify</strong>。這章只簡單說明它「曾經是什麼」，以及「現在該用什麼」。</p>
+</blockquote>
+<p>Mobile Hub 當年的目的，是讓不熟 AWS 的 App 開發者，不用一個一個設定服務，就能組出完整的後端。</p>
+<h3 id="生活比喻"><a class="anchor" href="#生活比喻" aria-hidden="true">#</a>生活比喻</h3>
+<p>Mobile Hub 像「裝潢套餐」：你不用自己找水電、木工、油漆師傅，只要勾選「我要登入功能、資料庫、檔案儲存」，它就幫你把背後的 AWS 服務都接好。</p>
+<p>現在這家裝潢公司已經歇業了，接手的是一家新公司叫 <strong>Amplify</strong>，提供類似但更完整的服務。</p>
+<h3 id="原文中的-mobile-hub-結構"><a class="anchor" href="#原文中的-mobile-hub-結構" aria-hidden="true">#</a>原文中的 Mobile Hub 結構</h3>
+<ul>
+<li>每個<strong>專案（project）<strong>有一個</strong>後端（backend）</strong>，加上一個或多個<strong>應用程式（application）</strong>。</li>
+<li>後端由可設定的**功能（feature）**組成，例如：分析、雲端邏輯、聊天機器人、網站代管與串流、NoSQL 資料庫、使用者檔案儲存、使用者登入。</li>
+<li>每個功能背後用了一兩個 AWS 服務，包括 API Gateway、CloudFront、Cognito、Device Farm、DynamoDB、Lambda、Lex、Pinpoint、S3。</li>
+<li>提供 Android（Java）、iOS（Swift）、Web（JavaScript）、React Native 的開發套件（SDK），以及一個給 JavaScript 用的命令列工具 <code>awsmobile</code>。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<strong>現在都不適合使用 Mobile Hub</strong>，它已經停止。</li>
+<li>現在該用什麼：<ul>
+<li>想快速幫網頁或手機 App 加上登入、資料庫、檔案上傳、API：用 <strong>AWS Amplify</strong>。</li>
+<li>想把前端網站（React、Vue、Next.js 等）部署上線：用 <strong>Amplify Hosting</strong>。</li>
+<li>想自己完全掌控架構：直接使用各個服務（Cognito、API Gateway、Lambda、DynamoDB、S3），搭配 CloudFormation 或 CDK 管理。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mobile Hub</td>
+<td>行動中心</td>
+<td>已停止的舊服務，幫 App 組裝 AWS 後端</td>
+</tr>
+<tr>
+<td>AWS Amplify</td>
+<td>AWS Amplify</td>
+<td>Mobile Hub 的接班人，幫網頁 / 手機 App 建後端與部署</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>後端</td>
+<td>App 背後負責登入、存資料、商業邏輯的部分</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td>功能模組</td>
+<td>Mobile Hub 中可勾選的一塊功能，例如登入、資料庫</td>
+</tr>
+<tr>
+<td>SDK</td>
+<td>開發套件</td>
+<td>讓 App 程式方便呼叫 AWS 服務的程式庫</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>命令列工具</td>
+<td>在終端機打指令操作的工具</td>
+</tr>
+<tr>
+<td>Cognito</td>
+<td>Cognito</td>
+<td>AWS 的使用者登入與身分驗證服務</td>
+</tr>
+<tr>
+<td>CloudFormation</td>
+<td>CloudFormation</td>
+<td>用設定檔建立 AWS 資源的服務，Mobile Hub 背後就是用它</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<p>以下是原文的技巧，<strong>僅供了解歷史</strong>；對應到 Amplify 的做法寫在每點後面。</p>
+<ul>
+<li><strong>主控台有入門範本</strong>：Mobile Hub 主控台提供各平台的入門套件和教學。→ 現在 Amplify 官方文件有各前端框架的入門教學。</li>
+<li><strong>本機開發 Lambda</strong>：用 <code>awsmobile pull</code> / <code>awsmobile push</code> 在雲端和本機資料夾之間同步 Lambda 程式碼。→ 現在 Amplify 有自己的命令列工具與本機開發流程。</li>
+<li><strong>Mobile Hub 本身免費</strong>：但背後用到的每個 AWS 服務各自計費。→ Amplify 也是一樣的概念：工具本身不收費，用到的服務（以及 Amplify Hosting）才收費。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<p>以下也是原文的歷史提醒，但<strong>第二點的觀念到今天仍然適用</strong>：</p>
+<ul>
+<li>🔸 <strong>匯入現有 Lambda 有些問題</strong>：Cloud API 功能可以匯入已存在的 Lambda 函式，但當時的命令列工具還有不少毛病，可參考 <a href="https://github.com/aws/awsmobile-cli/issues">GitHub issues</a>。</li>
+<li>⚠️ <strong>不要在工具外面手動改資源</strong>：Mobile Hub 背後用 CloudFormation 建立資源。如果你跑到其他主控台手動修改這些服務，Mobile Hub 就會「搞混」，狀態對不上。<ul>
+<li>這個觀念現在用 Amplify、CDK、CloudFormation 也一樣：<strong>用工具建立的資源，就用同一套工具修改</strong>，不要手動去改。</li>
+</ul>
+</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>原文說 Mobile Hub 是 AWS 的 App 後端組裝工具，現在它已被 AWS Amplify 取代</strong>：AWS 從 2018 年左右開始改推 Amplify，Mobile Hub 主控台與 <code>awsmobile</code> 命令列工具後來都停止，官方建議把專案移轉到 Amplify。</li>
+<li><strong>Amplify 也一直在演進</strong>：<ul>
+<li>初期的 Amplify 是用 Amplify CLI 一步步問答來建立後端（常被稱為 Gen 1）。</li>
+<li>2024 年推出 <strong>Amplify Gen 2</strong>，改成用 TypeScript 程式碼定義後端（底層是 AWS CDK），更適合版本控管和團隊開發。新專案建議直接用 Gen 2。</li>
+</ul>
+</li>
+<li><strong>Amplify Hosting</strong>：可以把前端網站連接 GitHub，每次推送程式就自動建置、部署上線。</li>
+<li><strong>原文提到的部分服務也有變化</strong>：<ul>
+<li><strong>Device Farm</strong> 仍在，但支援的測試框架有調整（見 Device Farm 章節）。</li>
+<li><strong>Pinpoint</strong>（推播、分析）：AWS 已宣布結束支援的時程，相關功能轉移到其他服務，請以 AWS 官方公告為準。</li>
+<li><strong>Lex</strong>（聊天機器人）推出了 V2 版本。</li>
+</ul>
+</li>
+<li><strong>給初學者的建議</strong>：網路上搜尋到「Mobile Hub」或 <code>awsmobile</code> 的教學文章都已過時，看到可以直接略過，改找 Amplify 的官方文件。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 你在網路上找到一篇 2018 年用 Mobile Hub 建 App 後端的教學，應該照著做嗎？</summary>
+
+<p>不應該。Mobile Hub 已經停止服務，由 <strong>AWS Amplify</strong> 取代。應該改找 Amplify（建議 Gen 2）的官方教學。</p>
+</details>
+
+<details>
+<summary>Q2. Mobile Hub 原本有什麼「免費」的地方？要注意什麼？</summary>
+
+<p>Mobile Hub 工具本身免費，但它背後用到的每個 AWS 服務（例如 DynamoDB、Lambda、S3）都各自計費。現在的 Amplify 也是同樣概念。</p>
+</details>
+
+<details>
+<summary>Q3. 為什麼「用工具建立的 AWS 資源，不要再到主控台手動改」？</summary>
+
+<p>因為這類工具（Mobile Hub、Amplify、CloudFormation、CDK）會記錄資源「應該長什麼樣子」。你在外面手動修改，工具記錄的狀態就和實際對不上，之後更新時可能出錯或被覆蓋。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#mobile-hub">原文英文段落：Mobile Hub</a></li>
+<li><a href="https://aws.amazon.com/amplify/">AWS Amplify 首頁（官方）</a></li>
+<li><a href="https://docs.amplify.aws/">AWS Amplify 文件（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="device-farm.html"><small>上一章</small>📱 Device Farm 手機測試</a>
+    <a class="pg next" href="cloudformation.html"><small>下一章</small>🏗️ CloudFormation 基礎設施即程式碼</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

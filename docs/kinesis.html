@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinesis 串流資料｜AWS 白話自學指南</title>
+<meta name="description" content="Kinesis 是一條「資料輸送帶」，可以源源不絕地接收大量即時資料（例如點擊紀錄、感測器數值），再交給其他程式或服務處理。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="kinesis">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="active">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第六站：訊息、分析與其他服務</div>
+  <h1 class="page-title"><span class="ico">🌊</span>Kinesis：即時資料串流（Data Streams 與 Data Firehose）</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Kinesis 是一條「資料輸送帶」，可以源源不絕地接收大量即時資料（例如點擊紀錄、感測器數值），再交給其他程式或服務處理。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>原文分成兩個服務來講，本章合在一起介紹：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原文名稱</th>
+<th>現在的名稱</th>
+<th>一句話</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kinesis Streams（更早只叫 Kinesis）</td>
+<td><strong>Amazon Kinesis Data Streams</strong></td>
+<td>高吞吐量的資料串流，要自己寫程式來讀</td>
+</tr>
+<tr>
+<td>Kinesis Firehose</td>
+<td><strong>Amazon Data Firehose</strong>（2024 年改名）</td>
+<td>幾乎不用寫程式，自動把資料送到 S3、Redshift 等目的地</td>
+</tr>
+</tbody></table>
+</div><h3 id="生活比喻-迴轉壽司"><a class="anchor" href="#生活比喻-迴轉壽司" aria-hidden="true">#</a>生活比喻：迴轉壽司</h3>
+<ul>
+<li><strong>Kinesis Data Streams</strong> 像迴轉壽司的輸送帶：師傅（資料來源）不斷把壽司（資料）放上去，客人（消費者程式）各自從輸送帶上拿。壽司會在輸送帶上保留一段時間，不同客人都可以拿到同一盤（多個程式讀同一份資料）。輸送帶可以加寬（增加分片）。</li>
+<li><strong>Data Firehose</strong> 像「外送打包服務」：壽司做好後自動裝盒、累積一定數量就送到指定地點（S3、Redshift 等），你不用自己去拿。</li>
+</ul>
+<h3 id="kinesis-data-streams-的重點"><a class="anchor" href="#kinesis-data-streams-的重點" aria-hidden="true">#</a>Kinesis Data Streams 的重點</h3>
+<ul>
+<li>用來<strong>接收高吞吐量的資料串流</strong>，讓其他 AWS 服務立即或稍後處理。</li>
+<li>串流由**分片（Shard）**組成。原文說每個分片提供：<ul>
+<li>寫入：每秒 1 MB</li>
+<li>讀取：每秒 2 MB，最多每秒 5 次讀取</li>
+</ul>
+</li>
+<li>分片數量可以用程式依各種指標增加或減少。</li>
+<li>每筆資料進來時都會拿到一個唯一的<strong>序號（Sequence Number）</strong>，串流中的資料按序號排列，所以<strong>時間順序會被保留</strong>（在同一個分片內）。</li>
+<li>官方的<a href="http://docs.aws.amazon.com/streams/latest/dev/key-concepts.html">重要名詞說明頁</a>整理了 Kinesis 的主要概念。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>網站點擊紀錄、App 事件紀錄，需要即時收集與分析。</li>
+<li>IoT 感測器持續傳回大量數據。</li>
+<li>系統紀錄檔（log）集中收集。</li>
+<li>想把即時資料自動存到 S3 或 Redshift（用 Firehose 最省事）。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>只是要在兩個程式之間傳「工作訊息」，每則處理一次就好：用 <strong>SQS</strong>（訊息佇列）比較簡單。（補充）</li>
+<li>已經大量使用 <strong>Apache Kafka</strong>：原文說 Kinesis 最常被拿來和 Kafka 比較。你可以在 EC2 上自己架 Kafka，但要自己維護 Zookeeper 和 Kafka broker 的高可用性。現在 AWS 也有代管的 Kafka 服務 <strong>Amazon MSK</strong>。（MSK 為補充）</li>
+<li>⚠️ <strong>被綁住的程度</strong>：Kinesis 使用 AWS 專屬的 API，將來要搬走會有成本，選用前要有心理準備。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stream</td>
+<td>串流</td>
+<td>一條持續流動的資料輸送帶</td>
+</tr>
+<tr>
+<td>Shard</td>
+<td>分片</td>
+<td>串流的「車道」，車道越多容量越大</td>
+</tr>
+<tr>
+<td>Record</td>
+<td>資料紀錄</td>
+<td>放進串流的一筆資料</td>
+</tr>
+<tr>
+<td>Sequence Number</td>
+<td>序號</td>
+<td>每筆資料進入時拿到的唯一編號，用來排序</td>
+</tr>
+<tr>
+<td>Partition Key</td>
+<td>分區鍵</td>
+<td>決定資料要進哪個分片，同一個鍵會進同一個分片（補充）</td>
+</tr>
+<tr>
+<td>Producer</td>
+<td>生產者</td>
+<td>把資料放進串流的程式或裝置</td>
+</tr>
+<tr>
+<td>Consumer</td>
+<td>消費者</td>
+<td>從串流讀取資料的程式</td>
+</tr>
+<tr>
+<td>KCL (Kinesis Client Library)</td>
+<td>Kinesis 用戶端函式庫</td>
+<td>幫你寫消費者程式的工具包</td>
+</tr>
+<tr>
+<td>Retention Period</td>
+<td>保留期間</td>
+<td>資料在串流裡可以保存多久（補充）</td>
+</tr>
+<tr>
+<td>Delivery Stream</td>
+<td>傳送串流</td>
+<td>Firehose 中，負責把資料送到目的地的設定</td>
+</tr>
+<tr>
+<td>At least once</td>
+<td>至少一次</td>
+<td>每筆資料保證被處理，但可能被處理不只一次</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<h3 id="kinesis-data-streams"><a class="anchor" href="#kinesis-data-streams" aria-hidden="true">#</a>Kinesis Data Streams</h3>
+<ul>
+<li><strong>用 KCL 寫消費者程式</strong>：<a href="https://docs.aws.amazon.com/streams/latest/dev/developing-consumers-with-kcl.html">KCL（Kinesis Client Library）</a> 提供 Java、Node.js、Python、Ruby、.NET 的程式骨架。你只要：<ol>
+<li>提供設定檔，指向正確的串流。</li>
+<li>在骨架裡填寫三個函式：初始化消費者、處理資料、關閉消費者。</li>
+</ol>
+</li>
+<li><strong>KCL 用 DynamoDB 記錄進度</strong>：KCL 會用一張 DynamoDB 表記錄「哪些資料已經處理過」，確保每筆資料<strong>至少被處理一次（at least once）</strong>。<ul>
+<li>⚠️ 這代表<strong>同一筆資料可能被處理兩次</strong>，你的程式要能處理重複資料（例如重複寫入時不會出錯）。</li>
+</ul>
+</li>
+<li><strong>KCL 自動分配工作</strong>：KCL 也用 DynamoDB 追蹤其他 KCL「工作者（worker）」，並自動把分片盡量平均分給所有工作者。</li>
+<li><strong>依需求調整分片數</strong>：原文提到，好的 Kinesis 應用程式會依所需容量自動增減分片數量（Kafka 沒有直接對應的做法）。</li>
+</ul>
+<h3 id="data-firehose"><a class="anchor" href="#data-firehose" aria-hidden="true">#</a>Data Firehose</h3>
+<ul>
+<li>原文沒有 Firehose 的 Tips，以下為補充：</li>
+<li>（補充）<strong>最簡單的入門方式</strong>：想把即時資料存進 S3，用 Firehose 幾乎不用寫程式，設定來源和目的地即可。</li>
+<li>（補充）<strong>會先累積再送出</strong>：Firehose 會依「累積大小」或「時間間隔」打包資料再送出，所以資料到達目的地會有一點延遲（通常是幾十秒到幾分鐘等級，可設定），不是逐筆即時。</li>
+<li>（補充）<strong>可以順便轉換格式</strong>：可以搭配 Lambda 處理資料，或把資料轉成 Parquet 等適合分析的格式。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<h3 id="kinesis-data-streams-1"><a class="anchor" href="#kinesis-data-streams-1" aria-hidden="true">#</a>Kinesis Data Streams</h3>
+<ul>
+<li>🔸 <strong>每個分片每秒只能讀 5 次</strong>：原文時代，每個分片只允許<a href="http://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html">每秒 5 次讀取</a>。每個消費者程式都要去「每一個分片」檢查新資料，所以不管分片有多少，整條串流能同時服務的消費者程式數量是有上限的。<ul>
+<li>例：有 5 個消費者程式讀同一條串流，每個程式每秒都要輪詢每個分片一次，就剛好用完每分片每秒 5 次的額度，所以延遲無法低於 1 秒。</li>
+<li><a href="https://brandur.org/kinesis-in-production">這篇文章</a>進一步討論了 Kinesis 在正式環境的效能與限制。</li>
+<li>這個限制現在有解法，見「這幾年的變化」的「增強型扇出」。</li>
+</ul>
+</li>
+<li>⚠️ <strong>不在免費方案內，用完記得刪除</strong>：Kinesis Data Streams <strong>不包含在免費方案中</strong>。如果你用個人帳號練習，結束後一定要刪除串流，不然會持續收費（原文說每個分片每月約 11 美元，現在價格請以官方價目表為準）。</li>
+</ul>
+<h3 id="data-firehose-1"><a class="anchor" href="#data-firehose-1" aria-hidden="true">#</a>Data Firehose</h3>
+<ul>
+<li>🔸 <strong>送到 Elasticsearch 時不能有 <code>_id</code> 欄位</strong>：原文提到，Firehose 送資料到 Elasticsearch 時，JSON 文件裡如果有 <code>_id</code> 屬性，Firehose 不會傳送，<strong>而且不會記錄任何錯誤</strong>，資料就這樣默默不見了。（Elasticsearch 服務現已改名為 OpenSearch Service，此行為是否仍相同請以官方文件為準。）</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>改名</strong>：<ul>
+<li>原文說 Kinesis Streams → 現在叫 <strong>Amazon Kinesis Data Streams</strong>。</li>
+<li>原文說 Kinesis Firehose → 先改名 Kinesis Data Firehose，2024 年再改名為 <strong>Amazon Data Firehose</strong>。</li>
+<li>原文提到的 Kinesis Analytics → 現在是 <strong>Amazon Managed Service for Apache Flink</strong>（2023 年改名）。</li>
+<li>Amazon Elasticsearch Service → 2021 年改名為 <strong>Amazon OpenSearch Service</strong>。</li>
+</ul>
+</li>
+<li><strong>隨需容量模式（On-Demand）</strong>：原文說要自己增減分片。2021 年起有「隨需模式」，Kinesis 會依流量自動調整容量，不用自己管分片數（價格計算方式不同，請以官方價目表為準）。</li>
+<li><strong>增強型扇出（Enhanced Fan-Out）</strong>：2018 年推出，讓每個註冊的消費者在每個分片都有自己專屬的每秒 2 MB 讀取量，資料用「推送」方式送過來，不再受原文「每分片每秒 5 次讀取」的共用限制，延遲也更低（需額外付費）。</li>
+<li><strong>保留期間更長</strong>：原文時代資料預設只保留 24 小時；現在可以延長，最長可達 365 天（延長需額外付費）。</li>
+<li><strong>Kafka 的代管選擇</strong>：原文說要用 Kafka 得自己在 EC2 架設，現在有 <strong>Amazon MSK</strong>（Managed Streaming for Apache Kafka，2019 年推出）可以選。</li>
+<li><strong>Firehose 目的地變多</strong>：除了 S3、Redshift、OpenSearch，現在也能送到 Splunk、自訂 HTTP 端點，以及 Snowflake、Apache Iceberg 資料表等（完整清單請以官方文件為準）。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. KCL 保證每筆資料「至少處理一次」，這對你寫程式有什麼影響？</summary>
+
+<p>代表同一筆資料<strong>可能被處理兩次以上</strong>。你的程式要能安全地處理重複資料，例如用唯一編號判斷「這筆已經處理過了」，避免重複扣款、重複寄信等問題。</p>
+</details>
+
+<details>
+<summary>Q2. 你只是想把網站的點擊紀錄自動存到 S3 給之後分析，不想寫太多程式，應該選 Kinesis Data Streams 還是 Data Firehose？</summary>
+
+<p>選 <strong>Amazon Data Firehose</strong>。它會自動把資料累積、打包後送到 S3，幾乎不用寫程式。Kinesis Data Streams 比較彈性，但要自己寫消費者程式來讀取資料。</p>
+</details>
+
+<details>
+<summary>Q3. 為什麼用個人帳號練習 Kinesis Data Streams 後，一定要記得刪除串流？</summary>
+
+<p>因為 Kinesis Data Streams <strong>不在免費方案內</strong>，串流只要存在就會按分片（或隨需模式的用量）持續收費。忘記刪除，帳單會一直累積。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#kinesis-streams">原文英文段落：Kinesis Streams</a></li>
+<li><a href="https://github.com/open-guides/og-aws#kinesis-firehose">原文英文段落：Kinesis Firehose</a></li>
+<li><a href="https://docs.aws.amazon.com/streams/latest/dev/introduction.html">Kinesis Data Streams 開發者指南（官方）</a></li>
+<li><a href="http://docs.aws.amazon.com/streams/latest/dev/key-concepts.html">Kinesis Data Streams 重要名詞（官方）</a></li>
+<li><a href="https://aws.amazon.com/firehose/">Amazon Data Firehose 首頁（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="ses.html"><small>上一章</small>✉️ SES 寄信服務</a>
+    <a class="pg next" href="redshift.html"><small>下一章</small>🏭 Redshift 資料倉儲</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

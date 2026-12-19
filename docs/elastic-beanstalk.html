@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elastic Beanstalk｜AWS 白話自學指南</title>
+<meta name="description" content="Elastic Beanstalk（簡稱 EB）讓你把網站程式丟上去，AWS 自動幫你開好伺服器、負載平衡器和自動擴充，你只要專心寫程式。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="elastic-beanstalk">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="active">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第五站：容器與無伺服器</div>
+  <h1 class="page-title"><span class="ico">🌱</span>Elastic Beanstalk：上傳程式就能自動架好網站的平台</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Elastic Beanstalk（簡稱 EB）讓你把網站程式丟上去，AWS 自動幫你開好伺服器、負載平衡器和自動擴充，你只要專心寫程式。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>EB 是一種 PaaS（Platform as a Service，平台即服務）。一般在 AWS 架網站，要自己開 EC2、設定負載平衡器、Auto Scaling、監控、記錄檔……很多步驟。EB 把這些打包好：你選好語言平台（例如 Python、Node.js、Java、PHP、Docker），上傳程式碼，它就幫你全部建起來。</p>
+<p><strong>生活比喻：</strong> 自己用 EC2 架站像是自己買地蓋房子，水電、格局都自己處理；EB 像是「代客蓋房」服務，你只要交出設計圖（程式碼），營造商幫你蓋好、接好水電、還會在人多時自動加蓋房間。但房子還是登記在你名下，你隨時可以進去改。</p>
+<p>幾個重點：</p>
+<ul>
+<li>EB 負責：部署、設定、開資源（provisioning）、負載平衡、自動擴充、監控、記錄檔。</li>
+<li>EB 開出來的都是<strong>你帳號裡的一般 AWS 資源</strong>（EC2、負載平衡器等），你仍然可以完全存取和控制它們。</li>
+<li>💸 <strong>EB 本身不收費</strong>，但它幫你開的 EC2、負載平衡器、儲存空間等，照一般價格收費。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>想快速把一個傳統網站或 API 架上 AWS，又不想學太多基礎設施細節。</li>
+<li>小團隊、學習用、原型專案。</li>
+<li>應用程式是常見的語言框架，或已經包成 Docker。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>需要非常細緻控制網路與架構 → 直接用 EC2 + ALB + Auto Scaling，或用 CloudFormation / CDK 描述整套架構。</li>
+<li>已經容器化、想要更現代的做法 → 考慮 ECS（含 Fargate）或其他容器服務。</li>
+<li>純前端靜態網站 → 用 S3 + CloudFront 或 Amplify Hosting 更簡單便宜。</li>
+<li>流量很低、不想有機器一直開著 → 可以考慮 Lambda 這類無伺服器方案。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PaaS</td>
+<td>平台即服務</td>
+<td>你只管程式，底下的伺服器平台由服務商處理</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>應用程式</td>
+<td>EB 裡的一個專案容器，底下可以有多個環境</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>環境</td>
+<td>一套實際在跑的資源，例如「測試環境」「正式環境」</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>平台</td>
+<td>語言與執行環境的組合，例如「Python 3.x on Amazon Linux」</td>
+</tr>
+<tr>
+<td>Deployment policy</td>
+<td>部署策略</td>
+<td>新版本怎麼換上去：一次全部、分批、或另開一組再切換</td>
+</tr>
+<tr>
+<td>Health check</td>
+<td>健康檢查</td>
+<td>EB 定期檢查機器和程式是否正常</td>
+</tr>
+<tr>
+<td>ebextensions</td>
+<td>EB 擴充設定</td>
+<td>放在程式碼裡 <code>.ebextensions</code> 資料夾的設定檔，用來客製化環境</td>
+</tr>
+<tr>
+<td>Managed platform updates</td>
+<td>受管平台更新</td>
+<td>讓 EB 在指定的維護時段自動更新作業系統與平台</td>
+</tr>
+<tr>
+<td>EB CLI</td>
+<td>EB 命令列工具</td>
+<td>在自己電腦上用指令（<code>eb ...</code>）操作 EB 的工具</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>開發階段想加快部署：</strong> 正式上線前或在開發環境，可以暫時關掉健康檢查，並把「部署策略（Deployment policy）」設成 <code>All at once</code>（一次全部更新）。這樣部署最快，但更新期間服務會短暫中斷，<strong>正式環境不要這樣做</strong>。</li>
+<li><strong>重複使用設定：</strong> 如果有一份設定想套用到多個 EB 應用程式，可以用 <code>eb config save --cfg myEBConfig</code> 把目前的設定存起來，之後再套用。</li>
+<li><strong>自己加警報：</strong> EB 預設<strong>沒有設定任何警報（alarm）</strong>。你在乎的指標（例如 CPU 過高、錯誤數變多），要自己到 CloudWatch 加警報。</li>
+<li><strong>開啟自動平台更新：</strong> EB 預設<strong>不會</strong>開啟<a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-platform-update-managed.html">受管平台更新</a>。建議在設定中打開，讓 EB 在你指定的維護時段自動套用安全性更新。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>不要手動改機器上的 Apache / nginx 設定檔：</strong> 每次部署都會被覆蓋掉。要改設定，請寫在程式碼裡（原文建議用 <a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html">ebextensions</a>；新平台另有 <code>.platform</code> 資料夾的做法，見下方變化）。</li>
+<li>🔸 <strong>環境建立後不能改 <code>Name</code> 標籤：</strong> 名稱要一開始就想好。</li>
+<li>🔸 <strong>被「隔離」的機器還是會被部署：</strong> 如果某些機器多次部署失敗，EB 有時會把它們隔離（quarantine），但之後的部署<strong>仍然會</strong>部署到這些機器上。要避免，就得把那些機器終止掉，或修好根本問題。</li>
+<li>🔸 <strong>上傳檔案大小預設約 10 MB：</strong> 多數預設設定下，上傳檔案被限制在約 10 MB 左右，要改就得調整 <a href="https://stackoverflow.com/questions/18908426/increasing-client-max-body-size-in-nginx-conf-on-aws-elastic-beanstalk">nginx 設定</a>（<code>client_max_body_size</code>）。</li>
+<li>🔸 <strong>本機存的設定不會自動同步：</strong> 如果你改了本機 <code>.elasticbeanstalk/saved_configs/</code> 裡的檔案，它不會自動跟 EB 上的環境設定同步，要手動抓下來、再存回去才會生效。</li>
+<li>🔸 <strong>刪除環境會刪掉它建立的資源（補充）：</strong> 如果你讓 EB 幫你建資料庫（RDS），刪掉環境時資料庫可能一起被刪。正式環境的資料庫建議另外自己建立，再讓 EB 連過去。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>平台換成 Amazon Linux 2 / Amazon Linux 2023：</strong> 原文時代的平台多建立在舊的 Amazon Linux（AMI）上，那一代已停止支援。現在新平台建立在 Amazon Linux 2 或 Amazon Linux 2023 上，各語言平台版本也有自己的退役時間表，請以官方「平台支援時程」為準。</li>
+<li><strong>改 nginx 設定的方式變了：</strong> 在 Amazon Linux 2 以後的平台，官方建議把 nginx 設定放在程式碼的 <code>.platform/nginx/</code> 資料夾，並用 <code>.platform/hooks/</code> 放部署時要執行的腳本。原文的 ebextensions 仍可用來設定其他選項，但 nginx 相關做法要看新文件。</li>
+<li><strong>部署方式更多元：</strong> 現在除了 <code>All at once</code>、<code>Rolling</code> 之外，還有 <code>Immutable</code>（另開一組新機器、確認沒問題才換）和流量分割（Traffic splitting，先導一部分流量到新版本測試）等部署策略。</li>
+<li><strong>服務仍在維護，但新專案常有其他選擇：</strong> EB 仍然可以使用，但新的容器化專案常會改用 ECS / Fargate 等服務。學習時可以把 EB 當成「快速體驗 AWS 架站」的入門工具。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 使用 Elastic Beanstalk 要不要另外付錢？</summary>
+
+<p>EB 本身免費，但它替你建立的 EC2、負載平衡器、儲存等資源都要照一般價格付費。所以練習完記得把環境終止掉，避免一直被收費。</p>
+</details>
+
+<details>
+<summary>Q2. 我直接 SSH 進 EB 的機器改了 nginx 設定，為什麼下次部署後又變回原樣？</summary>
+
+<p>因為 EB 每次部署都會重新產生這些設定檔，手動修改會被覆蓋。正確做法是把設定寫進程式碼裡（ebextensions，或新平台的 <code>.platform/nginx/</code> 資料夾），讓每次部署都自動套用。</p>
+</details>
+
+<details>
+<summary>Q3. EB 預設會在 CPU 飆高時發警報通知我嗎？</summary>
+
+<p>不會。EB 預設沒有任何警報，你需要自己在 CloudWatch 針對想監控的指標建立警報。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#elastic-beanstalk">原文英文段落：Elastic Beanstalk</a></li>
+<li><a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html">Elastic Beanstalk 開發人員指南</a></li>
+<li><a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.html">使用 .ebextensions 進行進階設定</a></li>
+<li><a href="https://aws.amazon.com/elasticbeanstalk/faqs/">Elastic Beanstalk 常見問題</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="fargate.html"><small>上一章</small>🛸 Fargate</a>
+    <a class="pg next" href="batch.html"><small>下一章</small>🧮 Batch 批次運算</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

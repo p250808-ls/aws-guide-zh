@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpsWorks（已停止）｜AWS 白話自學指南</title>
+<meta name="description" content="OpsWorks 是 AWS 以前提供的「自動設定伺服器」服務（用 Chef 或 Puppet）， 已在 2024 年全面停止服務 ，現在請改用其他工具。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="opsworks">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="active">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第七站：自動化與安全進階</div>
+  <h1 class="page-title"><span class="ico">🪦</span>OpsWorks：已停止服務的設定管理工具</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> OpsWorks 是 AWS 以前提供的「自動設定伺服器」服務（用 Chef 或 Puppet），<strong>已在 2024 年全面停止服務</strong>，現在請改用其他工具。</p>
+</blockquote>
+<blockquote>
+<p>⚠️ <strong>重要提醒：</strong> 這一章是為了讓你看懂舊文章、舊專案而保留。<strong>新學習者不需要學 OpsWorks</strong>，直接跳到下面「現在該用什麼？」即可。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>管理很多台伺服器時，每台都要裝軟體、改設定、更新套件。一台一台手動做很容易出錯，所以有了「設定管理（Configuration Management）」工具：你寫一份「伺服器應該長什麼樣子」的說明書，工具會自動把每台伺服器調整成那個樣子。</p>
+<p>最有名的工具是 <strong>Chef</strong> 和 <strong>Puppet</strong>。OpsWorks 就是 AWS 幫你代管 Chef / Puppet 的服務。</p>
+<p><strong>生活比喻：</strong> 像連鎖餐廳的「標準作業手冊」。總部寫好一份手冊，每家分店都照著擺設、照著做菜。OpsWorks 就是 AWS 幫你派督導去每家分店確認有沒有照手冊做。</p>
+<p>原文介紹，OpsWorks 分成三個服務：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>服務</th>
+<th>白話說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpsWorks Stacks</td>
+<td>用 Chef 設定伺服器，還能幫你建立 EC2 和部署應用程式</td>
+</tr>
+<tr>
+<td>OpsWorks for Chef Automate</td>
+<td>在你的帳號裡架一台代管的 Chef 伺服器</td>
+</tr>
+<tr>
+<td>OpsWorks for Puppet Enterprise</td>
+<td>在你的帳號裡架一台代管的 Puppet 主伺服器</td>
+</tr>
+</tbody></table>
+</div><p>原文的其他重點（歷史參考）：</p>
+<ul>
+<li>三者都能管理 EC2 和公司自己機房的伺服器。</li>
+<li>想寫自訂設定（Chef 的 recipe、Puppet 的 module），要先學會 Chef 或 Puppet 的語法；AWS 客服不支援 Chef/Puppet 程式碼的問題。</li>
+<li>原文時期的鎖定效應不大，因為主要競爭者 Chef、Puppet、Ansible 本身都是開源或可獨立使用的工具。</li>
+<li>原文列出部分區域無法使用 OpsWorks（例如蒙特婁、GovCloud、北京；Chef Automate / Puppet 版不支援的區域更多）。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<strong>現在已經沒有適合的情況</strong>，服務已停止。</li>
+<li>不適合 / 有更好的選擇：所有情況都請改用下一節的替代方案。</li>
+</ul>
+<h2 id="現在該用什麼"><a class="anchor" href="#現在該用什麼" aria-hidden="true">#</a>現在該用什麼？</h2>
+<p>依你想做的事選擇：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你想做的事</th>
+<th>建議的 AWS 服務 / 工具</th>
+<th>白話說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>統一管理很多台伺服器的設定、打修補程式、執行指令</td>
+<td><strong>AWS Systems Manager</strong>（State Manager、Patch Manager、Run Command）</td>
+<td>AWS 官方建議的主要替代品，不用自己架 Chef/Puppet 伺服器</td>
+</tr>
+<tr>
+<td>想繼續用 Ansible 寫好的設定</td>
+<td><strong>Systems Manager 執行 Ansible Playbook</strong></td>
+<td>Systems Manager 可以直接跑 Ansible</td>
+</tr>
+<tr>
+<td>用程式碼建立整套 AWS 環境（伺服器、網路、資料庫）</td>
+<td><strong>CloudFormation</strong> 或 <strong>AWS CDK</strong>（或第三方的 Terraform）</td>
+<td>「基礎設施即程式碼（Infrastructure as Code）」</td>
+</tr>
+<tr>
+<td>只是想把網站程式丟上去，不想管伺服器</td>
+<td><strong>Elastic Beanstalk</strong>、<strong>App Runner</strong>、<strong>Lightsail</strong></td>
+<td>自動幫你處理伺服器和部署</td>
+</tr>
+<tr>
+<td>用容器（Docker）部署應用程式</td>
+<td><strong>ECS</strong>、<strong>EKS</strong></td>
+<td>現在主流的部署方式</td>
+</tr>
+<tr>
+<td>仍需要 Chef 或 Puppet</td>
+<td>自己在 EC2 上安裝，或使用 Chef / Puppet 官方的商業服務</td>
+<td>AWS 不再代管</td>
+</tr>
+</tbody></table>
+</div><p><strong>自學者的建議：</strong> 先學 <strong>CloudFormation 或 CDK</strong>（建立環境）加上 <strong>Systems Manager</strong>（管理伺服器），這是現在 AWS 上最常見的組合。</p>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>原文說 OpsWorks 有三個服務可用；現在三個都已停止服務：</strong><ul>
+<li>OpsWorks for Puppet Enterprise 與 OpsWorks for Chef Automate：2024 年上半年停止服務。</li>
+<li>OpsWorks Stacks：2024 年 5 月停止服務。</li>
+<li>停止後無法再建立或管理 OpsWorks 資源，原本的主控台和 API 都已無法使用（細節請以 AWS 官方公告為準）。</li>
+</ul>
+</li>
+<li><strong>AWS 官方提供的遷移方向</strong>主要是 Systems Manager（例如 Application Manager）；AWS 也曾提供將 OpsWorks Stacks 轉換成 Systems Manager 的遷移工具。</li>
+<li><strong>原文提到的 Chef 版本（12、11.x）、Berkshelf 等細節都已過時</strong>，看舊文章時請注意。</li>
+<li>業界趨勢也從「設定好一台伺服器再長期維護」，轉向「用容器或映像檔，壞了直接換新的（不可變基礎設施，Immutable Infrastructure）」。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 2026 年的今天，新專案還能用 OpsWorks 嗎？</summary>
+
+<p>不能。OpsWorks 的三個服務都已在 2024 年停止服務，無法再建立新資源。</p>
+</details>
+
+<details>
+<summary>Q2. 想要統一管理 50 台 EC2 的修補程式和設定，現在 AWS 官方建議用什麼？</summary>
+
+<p>AWS Systems Manager。它的 Patch Manager 負責打修補程式，State Manager 負責維持設定，Run Command 可以一次在多台機器上執行指令，也能跑 Ansible Playbook。</p>
+</details>
+
+<details>
+<summary>Q3. OpsWorks 背後使用的兩套開源設定管理工具是什麼？</summary>
+
+<p>Chef 和 Puppet。它們（以及 Ansible）到現在仍可以在 AWS 上自己安裝使用，只是 AWS 不再代管。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#opsworks">原文英文段落：OpsWorks</a></li>
+<li><a href="https://aws.amazon.com/systems-manager/">AWS Systems Manager 首頁（官方）</a></li>
+<li><a href="https://aws.amazon.com/cloudformation/">AWS CloudFormation 首頁（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="cloudformation.html"><small>上一章</small>🏗️ CloudFormation 基礎設施即程式碼</a>
+    <a class="pg next" href="kms.html"><small>下一章</small>🔑 KMS 金鑰管理</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#現在該用什麼">現在該用什麼？</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

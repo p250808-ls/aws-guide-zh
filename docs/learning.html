@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學習與認證｜AWS 白話自學指南</title>
+<meta name="description" content="AWS 官方提供分等級的認證考試，能證明你的雲端知識；它在某些工作環境很重要，在某些地方則不太被看重。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="learning">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="active">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第一站：認識 AWS</div>
+  <h1 class="page-title"><span class="ico">🎓</span>學習與職涯：AWS 認證要不要考？</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> AWS 官方提供分等級的認證考試，能證明你的雲端知識；它在某些工作環境很重要，在某些地方則不太被看重。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>AWS 認證（AWS Certification）是 AWS 官方舉辦的考試，通過後拿到一張數位證書，證明你懂某個領域的 AWS 知識。</p>
+<p>認證大致分成四個層級：</p>
+<ul>
+<li><strong>基礎（Foundational）</strong>：給完全沒經驗、或非技術人員，例如業務、專案經理。</li>
+<li><strong>助理（Associate）</strong>：有一點實作經驗的人，是最多人考的一層。</li>
+<li><strong>專業（Professional）</strong>：進階，題目情境複雜、考試時間長。</li>
+<li><strong>專門（Specialty）</strong>：針對特定領域，例如資安、網路。</li>
+</ul>
+<p><strong>生活比喻：</strong> 認證像是「駕照」：證明你懂交通規則、會基本操作，但不代表你已經是老司機。真正上路（實際做專案）的經驗還是要自己累積。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>想進<strong>顧問公司</strong>或 AWS 合作夥伴公司工作（這些公司常需要員工持有認證）。</li>
+<li>在<strong>大型非科技公司</strong>擔任重要技術角色，認證是有用的資歷證明。</li>
+<li><strong>自學者想要有系統的學習路線</strong>：照著考試大綱讀，可以避免東學一點、西學一點。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>在很多科技公司和新創公司，認證<strong>不常見，也不被認為是必要的</strong>。原文甚至提到：公不公平先不論，有些矽谷的面試官和工程師會把履歷上的認證當成「負面訊號」（覺得只會考試）。</li>
+<li>如果你的目標是「做出東西」，實際動手做一個小專案，可能比考證照更有說服力。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Certification</td>
+<td>認證</td>
+<td>AWS 官方的能力證明考試</td>
+</tr>
+<tr>
+<td>Cloud Practitioner</td>
+<td>雲端從業人員</td>
+<td>最入門的基礎級認證</td>
+</tr>
+<tr>
+<td>Solutions Architect</td>
+<td>解決方案架構師</td>
+<td>考你怎麼「設計」系統架構，最熱門的認證路線</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>開發人員</td>
+<td>考你怎麼用 AWS 寫程式、部署應用程式</td>
+</tr>
+<tr>
+<td>SysOps Administrator</td>
+<td>系統維運管理員</td>
+<td>考你怎麼「維運」系統：監控、備份、排錯</td>
+</tr>
+<tr>
+<td>DevOps Engineer</td>
+<td>DevOps 工程師</td>
+<td>專業級，考自動化部署與維運</td>
+</tr>
+<tr>
+<td>Specialty</td>
+<td>專門認證</td>
+<td>針對資安、網路等單一領域</td>
+</tr>
+<tr>
+<td>re:Invent / Summit</td>
+<td>AWS 大型活動</td>
+<td>AWS 每年的大型研討會與各地的高峰會</td>
+</tr>
+</tbody></table>
+</div><h2 id="原文列出的認證-當時版本"><a class="anchor" href="#原文列出的認證-當時版本" aria-hidden="true">#</a>原文列出的認證（當時版本）</h2>
+<p>原文撰寫時列出的認證如下（<strong>現在已有變動，見「這幾年的變化」</strong>）：</p>
+<ul>
+<li><strong>基礎級</strong><ul>
+<li>Certified Cloud Practitioner（雲端從業人員）</li>
+</ul>
+</li>
+<li><strong>助理級</strong><ul>
+<li>Certified Solutions Architect – Associate（解決方案架構師 助理級）</li>
+<li>Certified Developer – Associate（開發人員 助理級）</li>
+<li>Certified SysOps Administrator – Associate（系統維運管理員 助理級）</li>
+</ul>
+</li>
+<li><strong>專業級</strong><ul>
+<li>Certified Solutions Architect – Professional（解決方案架構師 專業級）</li>
+<li>Certified DevOps Engineer – Professional（DevOps 工程師 專業級）</li>
+</ul>
+</li>
+<li><strong>專門級</strong><ul>
+<li>Security – Specialty（資安）</li>
+<li>Advanced Networking – Specialty（進階網路）</li>
+<li>Machine Learning – Specialty（機器學習）</li>
+<li>Data Analytics – Specialty（資料分析）</li>
+<li>Database – Specialty（資料庫）</li>
+</ul>
+</li>
+</ul>
+<p>🔹 原文特別提到：<strong>以前要先考過助理級才能考專業級，現在已經沒有這個限制。</strong>（不過實務上，多數人還是會從助理級開始累積。）</p>
+<h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>先看一份實用總覽</strong>：原文推薦一份整理得很完整的<a href="https://gist.github.com/leonardofed/bbf6459ad154ad5215d354f3825435dc">認證準備心得</a>（英文，內容較舊）。官方的<a href="https://aws.amazon.com/training/">訓練頁面</a>和<a href="https://aws.amazon.com/certification/faqs/">常見問題</a>也要看。</li>
+<li><strong>準備管道</strong>：原文當時提到兩種：<ul>
+<li>AWS 自己開的課程（當時以講師授課、到場上課為主）。</li>
+<li>第三方的影音線上課程，例如 A Cloud Guru、Cloud Academy、Linux Academy。</li>
+</ul>
+</li>
+<li><strong>自學者的建議順序</strong>（補充）：<ol>
+<li>先讀這個網站的入門章節與 IAM、S3、EC2、VPC。</li>
+<li>如果想考，從 <strong>Cloud Practitioner</strong> 或 <strong>Solutions Architect – Associate</strong> 開始。</li>
+<li>一邊讀一邊在免費方案範圍內動手做，記得設預算警示。</li>
+</ol>
+</li>
+<li><strong>小福利</strong>：原文提到，持有認證的人在 AWS 的官方活動（例如 Summit、re:Invent）可以進「認證者休息室」，通常有充電座、座位和比較好喝的咖啡。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>認證不等於實戰能力</strong>：考過不代表你能處理真實系統的問題。很多公司更看重你做過什麼專案。</li>
+<li>🔸 <strong>不同公司看法差很多</strong>：顧問業和大型企業重視，部分科技新創不在意甚至反感。考之前先想清楚目標工作環境。</li>
+<li>🔸 <strong>認證有效期限</strong>（補充）：AWS 認證有有效期限（一般是三年），到期要重新認證。實際規定請以 <a href="https://aws.amazon.com/certification/">AWS 官方認證頁面</a>為準。</li>
+<li>🔸 <strong>網路上的考古題與課程可能過時</strong>：考試版本會更新，買課或看資料前，確認它對應的是目前的考試版本。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<p>⚠️ <strong>認證的名稱、種類與考試版本這幾年變動很大，報名前一定要看官方最新清單。</strong></p>
+<ul>
+<li><strong>已退役的認證</strong>：原文列的 <strong>Data Analytics – Specialty</strong>、<strong>Database – Specialty</strong> 已於 2024 年退役（同時退役的還有 SAP on AWS – Specialty）。</li>
+<li><strong>新增的認證</strong>：2024 年起新增了 <strong>Data Engineer – Associate</strong>、<strong>Machine Learning Engineer – Associate</strong>、<strong>AI Practitioner</strong>（基礎級，聚焦 AI 與生成式 AI）等。</li>
+<li><strong>Machine Learning – Specialty</strong>：AWS 已宣布這張認證退役的時程，請以官方公告為準。</li>
+<li><strong>考試版本會持續改版</strong>：例如 Solutions Architect – Associate、SysOps Administrator 等都有更新過考試大綱（版本代號如 SAA-C03），內容與題型可能和舊課程不同。</li>
+<li><strong>訓練管道變了</strong>：<ul>
+<li>原文說 AWS 課程以講師到場授課為主；現在 AWS 有官方線上學習平台 <strong>AWS Skill Builder</strong>，提供許多免費數位課程。</li>
+<li>原文提到的 Linux Academy 已被 A Cloud Guru 收購，而 A Cloud Guru 後來又併入 Pluralsight。</li>
+</ul>
+</li>
+<li><strong>原文說的「助理級不再是專業級的前提」</strong>：這點現在仍然一樣。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 想考 AWS 專業級（Professional）認證，一定要先考過助理級嗎？</summary>
+
+<p>不用。原文提到以前需要，但現在已經取消這個前提限制。不過多數人還是建議先從助理級累積知識與經驗。</p>
+</details>
+
+<details>
+<summary>Q2. 在哪一類公司，AWS 認證通常最被重視？</summary>
+
+<p>顧問公司（含 AWS 合作夥伴），以及在大型非科技公司擔任重要技術職位時。很多科技公司和新創則不太在意，甚至有人把它當成負面訊號。</p>
+</details>
+
+<details>
+<summary>Q3. 你在網路上找到一份 2019 年的認證準備清單，可以直接照著準備嗎？</summary>
+
+<p>不建議。這幾年認證種類（例如 Data Analytics、Database 專門級已退役）和考試版本都改了很多。應先到 AWS 官方認證頁面確認目前的認證名稱與考試大綱，再找對應版本的教材。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#learning-and-career-development">原文：Learning and Career Development</a></li>
+<li><a href="https://aws.amazon.com/certification/">AWS 官方認證頁面</a></li>
+<li><a href="https://aws.amazon.com/certification/faqs/">AWS 認證常見問題</a></li>
+<li><a href="https://aws.amazon.com/training/">AWS 訓練與學習資源</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="general.html"><small>上一章</small>🗺️ AWS 總覽</a>
+    <a class="pg next" href="managing-aws.html"><small>下一章</small>🧰 管理 AWS 的工具</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#原文列出的認證-當時版本">原文列出的認證（當時版本）</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

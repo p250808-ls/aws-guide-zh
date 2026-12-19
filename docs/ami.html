@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMI 機器映像檔｜AWS 白話自學指南</title>
+<meta name="description" content="AMI（Amazon Machine Image）是開 EC2 時用的「系統範本」，裡面裝好了作業系統和軟體，用它可以快速複製出一模一樣的伺服器。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="ami">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="active">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第二站：核心三本柱</div>
+  <h1 class="page-title"><span class="ico">📀</span>AMI：EC2 的開機映像檔</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> AMI（Amazon Machine Image）是開 EC2 時用的「系統範本」，裡面裝好了作業系統和軟體，用它可以快速複製出一模一樣的伺服器。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p><strong>AMI</strong> 是「不可修改（immutable）」的映像檔，用來開出預先設定好的 EC2 執行個體。</p>
+<p><strong>生活比喻：</strong> AMI 像「餅乾模具」或「電腦還原光碟」。</p>
+<ul>
+<li>用同一個模具，可以壓出無數片形狀一樣的餅乾（EC2 機器）。</li>
+<li>模具本身不會變。想改形狀，就要做一個新模具（建立新 AMI）。</li>
+<li>你可以用別人做好的模具（公開 AMI、官方 AMI），也可以自己做（自訂 AMI）。</li>
+</ul>
+<h3 id="ami-的來源"><a class="anchor" href="#ami-的來源" aria-hidden="true">#</a>AMI 的來源</h3>
+<ul>
+<li><strong>公開 AMI</strong>：可以免費使用（共享／社群 AMI），或在 <a href="http://aws.amazon.com/marketplace"><strong>AWS Marketplace</strong></a> 買賣（例如預裝好商業軟體的 AMI）。</li>
+<li><strong>私人 AMI</strong>：只有你（或你分享的帳號）看得到。</li>
+<li><strong>作業系統官方 AMI</strong>：很多作業系統廠商都有發布基礎 AMI。例如 Ubuntu 可用 <a href="https://cloud-images.ubuntu.com/locator/ec2/">Ubuntu AMI Finder</a> 查詢；AWS 也有自家的 <a href="https://aws.amazon.com/amazon-linux-ami/">Amazon Linux AMI</a>。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<strong>每次開 EC2 都會用到</strong>，你一定要選一個 AMI。</li>
+<li>適合：把「裝好軟體、設定好」的機器存成自訂 AMI，之後要多開幾台一模一樣的機器時直接用。</li>
+<li>適合：搭配 Auto Scaling，讓新機器開機就能馬上工作。</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>需要頻繁更新應用程式版本時，每次都重做 AMI 會很累。可以考慮只把基礎環境做進 AMI，應用程式在開機時再安裝，或改用容器（Docker）。</li>
+<li>只是想備份單一顆硬碟資料時，用 EBS 快照就好。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AMI</td>
+<td>機器映像檔</td>
+<td>開 EC2 用的系統範本</td>
+</tr>
+<tr>
+<td>Public / Private AMI</td>
+<td>公開／私人 AMI</td>
+<td>所有人可用，或只有自己可用</td>
+</tr>
+<tr>
+<td>AWS Marketplace</td>
+<td>AWS 市集</td>
+<td>買賣 AMI 和軟體的商店</td>
+</tr>
+<tr>
+<td>EBS-backed</td>
+<td>EBS 支援</td>
+<td>根磁碟是 EBS 的 AMI，開機快、可停機</td>
+</tr>
+<tr>
+<td>Instance store-backed</td>
+<td>執行個體儲存支援</td>
+<td>根磁碟是本機暫存碟的 AMI，舊式做法</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>快照</td>
+<td>硬碟某一刻的備份，自訂 AMI 就是用快照做的</td>
+</tr>
+<tr>
+<td>AMI Copy</td>
+<td>AMI 複製</td>
+<td>把 AMI 複製到其他區域</td>
+</tr>
+<tr>
+<td>Bake</td>
+<td>烘焙</td>
+<td>把軟體和設定預先「做進」AMI 裡</td>
+</tr>
+<tr>
+<td>Packer</td>
+<td>Packer</td>
+<td>自動建立 AMI 的開源工具</td>
+</tr>
+<tr>
+<td>cloud-init</td>
+<td>cloud-init</td>
+<td>Linux 機器第一次開機時自動做設定的程式</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>標籤</td>
+<td>貼在資源上的標記，例如版本號</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>AMI 要和你的部署方式相符</strong>：AMI 依下列條件分別建立，選用或製作時要對上：<ul>
+<li>根磁碟是 EBS 還是執行個體儲存</li>
+<li><a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/virtualization_types.html">虛擬化類型</a>：PV 或 HVM</li>
+<li>架構：32 位元（<code>i386</code>）或 64 位元（<code>amd64</code>）</li>
+</ul>
+</li>
+<li><strong>現代標準組合</strong>：<strong>64 位元 + EBS 支援 + HVM</strong>。</li>
+<li><strong>自己做 AMI</strong>：把一台改好的 EC2 <a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html">拍快照做成 AMI</a>即可。</li>
+<li><strong>EBS 支援的 AMI 開機比較快</strong>：映像資料直接在 EBS 裡，不用再從 S3 拉，所以<a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ComponentsAMIs.html#storage-for-the-root-device">開機比執行個體儲存型快很多</a>。</li>
+<li><strong>AMI 是分區域的</strong>：東京的 AMI 不能直接在新加坡用。要在當地區域找 AMI，或用 <a href="https://aws.amazon.com/about-aws/whats-new/2013/03/12/announcing-ami-copy-for-amazon-ec2/">AMI Copy</a> 複製過去。同一個作業系統在不同區域的 AMI ID 也不同。</li>
+<li><strong>用標籤管理版本</strong>：<a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html">替 AMI 加標籤</a>，標記版本和用途，方便管理生命週期（哪些該淘汰）。</li>
+<li><strong>要「烘焙」多少進 AMI？</strong> 這是取捨：<ul>
+<li><strong>烘得少</strong>（例如只裝設定管理工具，開機後再下載安裝所有軟體）：AMI 數量少、不常要更新；但開機後要等比較久才能用，而且開機時安裝失敗的機會較高。</li>
+<li><strong>烘得中等</strong>（預裝常用軟體，開機時再載入設定）：開機較快、出錯機會少；但需要一套可靠的 AMI 製作流程。</li>
+<li><strong>烘得多</strong>（全部軟體甚至環境設定都裝好）：開機最快、幾乎不會出錯；但每次更新軟體或設定都要重做 AMI，製作流程更複雜。</li>
+</ul>
+</li>
+<li><strong>怎麼選？</strong> 取決於你需要多快擴充容量，以及團隊和產品的成熟度：<ul>
+<li>開機越快，自動擴展時需要預留的備用容量越少，也越能應付突發流量。所以<strong>用 Auto Scaling 的服務，建議多烘一點進 AMI，並用 EBS 支援型</strong>。</li>
+<li>系統變大後，常見做法是「分層製作」：一個不常更新的「共用基礎 AMI」，再加上常常更新的「服務專用 AMI」（裝各自的應用程式）。</li>
+</ul>
+</li>
+<li>更多 AMI 製作策略可參考 <a href="http://techblog.netflix.com/2013/03/ami-creation-with-aminator.html">Netflix 的分享</a>。</li>
+<li><strong>用 <a href="https://packer.io/">Packer</a> 自動化</strong>：用程式設定檔描述 AMI 內容，自動建立，避免手動操作出錯。</li>
+<li><strong>Red Hat 授權搬家</strong>：如果你已經有 Red Hat（RHEL）的地端訂閱，可以透過 Red Hat 的 <a href="https://www.redhat.com/en/technologies/cloud-computing/cloud-access">Cloud Access 計畫</a>把部分訂閱移到 AWS，避免重複付 RHEL 授權費。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>Amazon Linux 套件版本不固定</strong>：原文時代的 Amazon Linux（第一代）<a href="https://aws.amazon.com/amazon-linux-ami/faqs/#lock">預設</a>會指向套件庫的最新版本，所以未來更新時可能裝到「有破壞性變更」的新版本。<ul>
+<li>如果你在做 AMI 時就把更新裝好，問題會在「做 AMI」那一步被發現，而不是在正式機器上。</li>
+<li>Amazon Linux 有「啟動時鎖定（lock on launch）」功能，可以把機器鎖在某個主要版本的套件庫，減少意外，但也就不會自動拿到新套件。搭配「由你決定何時升級 AMI」的流程，可以更好地控制更新時機。</li>
+</ul>
+</li>
+<li>🔸 <strong>cloud-init 可能蓋掉你的設定</strong>：你手動或用 Packer、Ansible 改了某些系統設定（例如 sshd）後做成 AMI，新機器第一次開機時，<strong>cloud-init 可能把你的修改又覆蓋回預設值</strong>。<ul>
+<li>cloud-init 的設定檔通常在 <code>/etc/cloud/</code> 底下（各發行版的檔案不同）。自製 AMI 前要仔細檢查。</li>
+<li>這屬於進階設定，修改前請先在測試環境試過。完整說明見 <a href="https://cloudinit.readthedocs.io/en/latest/">cloud-init 官方文件</a>。</li>
+</ul>
+</li>
+<li>🔸 <strong>（補充）AMI 和快照會一直收費</strong>：AMI 背後的 EBS 快照會收儲存費。不用的舊 AMI 要「取消註冊（deregister）」並刪除對應的快照，否則會一直付錢。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>Amazon Linux 版本：</strong> 原文談的是 Amazon Linux 第一代（已於 2023 年底結束支援）。現在新機器建議用 <strong>Amazon Linux 2023</strong>。它改用<strong>版本化的套件庫</strong>：預設會鎖定在 AMI 對應的版本，要升級時由你明確指定，比原文說的「lock on launch」更容易控制。</li>
+<li><strong>官方 AMI 製作服務：</strong> 2019 年推出 <strong>EC2 Image Builder</strong>，可以在 AWS 上自動建立、測試、發布 AMI（也能做容器映像檔），不一定要自己架 Packer 流程。Packer 仍然很多人用。</li>
+<li><strong>AMI 生命週期管理：</strong> 現在可以設定 <strong>AMI 淘汰日期（deprecation）</strong>，讓舊 AMI 不再出現在搜尋中；<strong>資源回收筒（Recycle Bin）</strong> 可以救回誤刪的 AMI 和快照；<strong>Data Lifecycle Manager</strong> 可以自動建立和清理 AMI。</li>
+<li><strong>封鎖公開分享：</strong> 2023 年推出「封鎖 AMI 公開存取」設定，防止不小心把私人 AMI 公開給全世界。新帳號是否預設開啟，請以官方文件為準。</li>
+<li><strong>找最新官方 AMI：</strong> 現在可以用 <strong>Systems Manager 參數存放區（Parameter Store）的公開參數</strong>查到各區域最新的 Amazon Linux、Windows 等 AMI ID，不必手動查表。</li>
+<li><strong>PV 和 32 位元：</strong> 已基本淘汰，現在建立的 AMI 都是 64 位元 HVM。另外多了 <strong>ARM64（Graviton）</strong> 架構的 AMI，選 AMI 時要注意 x86_64 和 arm64 的差別。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 你在東京區域做了一個自訂 AMI，想在新加坡區域用它開機器，可以直接用嗎？</summary>
+
+<p>不行。AMI 是分區域的，必須先用 AMI Copy 把它複製到新加坡區域，複製後會有新的 AMI ID。</p>
+</details>
+
+<details>
+<summary>Q2. 一個需要在流量暴增時「幾十秒內就能加機器」的服務，AMI 應該烘得多還是烘得少？</summary>
+
+<p>烘得多。把軟體預先裝進 AMI、並使用 EBS 支援型，開機後很快就能上線，自動擴展才跟得上突發流量。代價是每次更新軟體都要重做 AMI，所以要有自動化流程（例如 Packer 或 EC2 Image Builder）。</p>
+</details>
+
+<details>
+<summary>Q3. 你改好 sshd 設定做成 AMI，開新機器後設定卻變回預設值，可能是什麼原因？</summary>
+
+<p>很可能是 cloud-init 在第一次開機時覆蓋了設定。要檢查 <code>/etc/cloud/</code> 下的設定檔，調整 cloud-init 對應的選項，並在測試環境先驗證。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#amis">原文英文段落：AMIs</a></li>
+<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html">Amazon Machine Images (AMI) 官方說明</a></li>
+<li><a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html">從 EBS 支援的執行個體建立 AMI</a></li>
+<li><a href="https://aws.amazon.com/image-builder/">EC2 Image Builder</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="ebs.html"><small>上一章</small>💽 EBS 區塊儲存</a>
+    <a class="pg next" href="cloudwatch.html"><small>下一章</small>📈 CloudWatch 監控</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

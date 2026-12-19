@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SES 寄信服務｜AWS 白話自學指南</title>
+<meta name="description" content="SES（Simple Email Service）讓你的程式可以大量寄出電子郵件，例如註冊驗證信、訂單通知、電子報。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="ses">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="active">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第六站：訊息、分析與其他服務</div>
+  <h1 class="page-title"><span class="ico">✉️</span>SES：AWS 的寄信服務</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> SES（Simple Email Service）讓你的程式可以大量寄出電子郵件，例如註冊驗證信、訂單通知、電子報。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p><strong>SES（Simple Email Service，簡單電子郵件服務）</strong> 是 AWS 的寄信服務。原文的描述很簡短：它提供 <strong>SMTP 端點</strong>，讓你的應用程式可以直接串接來寄信。</p>
+<ul>
+<li>**SMTP（Simple Mail Transfer Protocol）**是寄送電子郵件的標準協定，幾乎所有程式語言和系統都支援。</li>
+<li>除了 SMTP，SES 也可以透過 AWS 的 API（或 SDK）寄信。（補充）</li>
+</ul>
+<h3 id="生活比喻"><a class="anchor" href="#生活比喻" aria-hidden="true">#</a>生活比喻</h3>
+<p>SES 像一間「大量寄件的郵局」：</p>
+<ul>
+<li>你把信交給郵局（SES），郵局負責送到對方信箱（Gmail、Outlook 等）。</li>
+<li>郵局很在意「信譽」：如果你寄的信常常<strong>退件</strong>（地址不存在）或被收件人<strong>檢舉為垃圾信</strong>，郵局會限制甚至停止你寄信，因為這會害整間郵局被其他信箱服務當成垃圾信來源。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>網站或 App 的<strong>交易型郵件</strong>：註冊驗證、忘記密碼、訂單確認、出貨通知。</li>
+<li>系統通知信：例如監控告警（也常搭配 SNS）。</li>
+<li>行銷電子報（要特別注意收件人同意與退訂機制）。</li>
+<li>（補充）SES 也可以<strong>收信</strong>，例如把寄到某個地址的信存進 S3 或觸發 Lambda 處理。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>想要現成的電子報編輯器、名單管理介面：Mailchimp 等行銷工具比較方便（SES 偏向給工程師用）。（補充）</li>
+<li>只是要寄少量通知給自己：用 <strong>SNS</strong> 的電子郵件訂閱更簡單。（補充）</li>
+<li>公司員工日常收發信：那是 Gmail / Outlook 這類信箱服務，SES 不是信箱。（補充）</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SMTP</td>
+<td>簡單郵件傳輸協定</td>
+<td>寄電子郵件的標準方式</td>
+</tr>
+<tr>
+<td>SMTP Endpoint</td>
+<td>SMTP 端點</td>
+<td>SES 接收你寄件請求的伺服器位址</td>
+</tr>
+<tr>
+<td>SMTP Credentials</td>
+<td>SMTP 憑證</td>
+<td>用 SMTP 寄信時要用的帳號密碼，<strong>和 AWS API 金鑰不同</strong></td>
+</tr>
+<tr>
+<td>Bounce</td>
+<td>退信</td>
+<td>信寄不到（例如地址不存在）而被退回</td>
+</tr>
+<tr>
+<td>Complaint</td>
+<td>客訴（垃圾信檢舉）</td>
+<td>收件人按下「這是垃圾信」</td>
+</tr>
+<tr>
+<td>Sandbox</td>
+<td>沙箱模式</td>
+<td>新帳號的預設限制模式，只能寄給已驗證的地址（補充）</td>
+</tr>
+<tr>
+<td>Verified Identity</td>
+<td>已驗證身分</td>
+<td>你證明自己擁有的寄件網域或電子郵件地址（補充）</td>
+</tr>
+<tr>
+<td>DKIM / SPF / DMARC</td>
+<td>寄件者驗證機制</td>
+<td>證明信真的是你寄的、避免被當成偽造信的 DNS 設定（補充）</td>
+</tr>
+<tr>
+<td>SMTP Relay</td>
+<td>SMTP 中繼</td>
+<td>幫你轉送郵件的中間伺服器</td>
+</tr>
+<tr>
+<td>NAT Gateway</td>
+<td>NAT 閘道</td>
+<td>讓私有子網路的主機能連到網際網路的設備</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>及早處理退信</strong>：一定要盡早做好退信處理。如果 SES 發現你的<a href="http://docs.aws.amazon.com/ses/latest/DeveloperGuide/best-practices-bounces-complaints.html">退信太多</a>，可能會<strong>停止你的寄信權限</strong>。<ul>
+<li>（補充）常見做法：設定 SES 把退信和客訴通知送到 SNS，再由程式自動把有問題的地址從名單移除。</li>
+</ul>
+</li>
+<li><strong>SMTP 憑證不是 AWS API 金鑰</strong>：很多開發者會把 <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/using-credentials.html">SES 憑證</a>和 AWS API 金鑰搞混。用 SMTP 寄信時，要使用專門產生的 <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html">SMTP 憑證</a>。</li>
+<li>（補充）<strong>先驗證網域並設定 DKIM</strong>：用自己的網域寄信，並設定 DKIM、SPF、DMARC，能大幅降低被當成垃圾信的機率。</li>
+<li>（補充）<strong>新帳號要申請脫離沙箱</strong>：新帳號預設在沙箱模式，只能寄給已驗證的地址，而且有寄送量限制。要正式寄給一般使用者，需要向 AWS 申請「正式環境存取（production access）」。</li>
+<li>（補充）<strong>密碼不要寫進程式碼</strong>：SMTP 憑證屬於機密資訊，應該放在環境變數或 AWS Secrets Manager 之類的地方。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>SES 的 SMTP 端點在網際網路上</strong>：如果你的程式在「連不到網際網路」的地方（例如私有子網路，而且路由表沒有 NAT 閘道），就連不到 SES。<ul>
+<li>原文的解法：在<strong>能連網的子網路</strong>架一台 <strong>SMTP 中繼主機</strong>，讓程式把信寄到這台中繼主機，再由它<a href="http://docs.aws.amazon.com/ses/latest/DeveloperGuide/send-email-smtp-existing-server.html">轉寄給 SES</a>。</li>
+<li>⚠️ 如果你用的是<strong>代理伺服器（proxy）<strong>而不是 NAT，要先確認你的代理服務</strong>支援 SMTP</strong>。</li>
+<li>這個問題現在有更簡單的解法，見「這幾年的變化」。</li>
+</ul>
+</li>
+<li>（補充）⚠️ <strong>退信率、客訴率太高會被暫停</strong>：這是 SES 最常見的出事原因。不要寄給買來的名單或很久沒用的舊名單。</li>
+<li>（補充）🔸 <strong>有些網路環境會擋 25 號連接埠</strong>：包括 EC2 預設會限制 25 號連接埠的對外流量，連 SES SMTP 時可改用 587 或 465 等連接埠（請以官方文件為準）。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>私有子網路可以直接連 SES</strong>：原文說私有子網路要架 SMTP 中繼主機。現在 SES 的 SMTP 介面支援 <strong>VPC 端點（VPC Endpoint / PrivateLink）</strong>，私有子網路裡的程式可以不經網際網路直接連到 SES（請以官方文件確認支援的區域與介面）。</li>
+<li><strong>SMTP 憑證的產生方式更新</strong>：SMTP 憑證是從 IAM 使用者衍生出來的。AWS 已更新產生演算法，舊方式產生的 SMTP 憑證在部分區域無法使用，舊憑證可能需要重新產生（請以官方文件為準）。</li>
+<li><strong>SES API v2</strong>：AWS 推出了新版的 SES API（v2），新的功能多半只在 v2 提供。</li>
+<li><strong>寄送品質工具</strong>：新增了如 <strong>Virtual Deliverability Manager</strong>（2022 年推出）等工具，幫你分析送達率與信譽問題。</li>
+<li><strong>Mail Manager</strong>：2024 年推出，用來管理收信、轉寄、封存等郵件流程。</li>
+<li><strong>各大信箱的新規定</strong>：2024 年起，Gmail 和 Yahoo 對大量寄件者有更嚴格的要求，例如必須設定 SPF、DKIM、DMARC，行銷信要提供「一鍵退訂」，並控制垃圾信檢舉率。用 SES 寄大量郵件時一定要符合這些規定。</li>
+<li><strong>價格與免費額度</strong>：原文沒寫價格。SES 的價格與免費額度這幾年有調整過，請以<a href="https://aws.amazon.com/ses/pricing/">官方價目表</a>為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 程式用 SMTP 透過 SES 寄信時，帳號密碼應該填 AWS 的 Access Key 嗎？</summary>
+
+<p>不是。要填 <strong>SMTP 憑證</strong>，這是專門為 SMTP 寄信產生的帳號密碼，和一般的 AWS API 金鑰不同。這是很多開發者常搞混的地方。</p>
+</details>
+
+<details>
+<summary>Q2. 為什麼原文說「要及早處理退信」？</summary>
+
+<p>因為 SES 很重視寄件信譽。如果退信（地址不存在等）太多，SES 可能會限制或停止你的寄信權限。應該自動把退信的地址從名單中移除。</p>
+</details>
+
+<details>
+<summary>Q3. 你的程式放在沒有 NAT 閘道的私有子網路，寄不出信。原文提出什麼解法？現在還有什麼選擇？</summary>
+
+<p>原文的解法：在能連網的子網路架一台 SMTP 中繼主機，程式把信寄給它，再由它轉寄給 SES。現在也可以建立 SES 的 <strong>VPC 端點</strong>，讓私有子網路直接連到 SES，不必經過網際網路。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#ses">原文英文段落：SES</a></li>
+<li><a href="http://docs.aws.amazon.com/ses/latest/DeveloperGuide/best-practices-bounces-complaints.html">SES 開發者指南：退信與客訴最佳實務（官方）</a></li>
+<li><a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html">SES SMTP 憑證說明（官方）</a></li>
+<li><a href="https://aws.amazon.com/ses/faqs/">SES 常見問題（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="sns.html"><small>上一章</small>📣 SNS 通知推播</a>
+    <a class="pg next" href="kinesis.html"><small>下一章</small>🌊 Kinesis 串流資料</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECS 容器服務｜AWS 白話自學指南</title>
+<meta name="description" content="ECS 幫你把打包好的程式（Docker 容器）放到一群機器上執行、顧好它們，掛了自動重開、要多開幾份也很簡單。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="ecs">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="active">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第五站：容器與無伺服器</div>
+  <h1 class="page-title"><span class="ico">📦</span>ECS：AWS 自家的容器管理服務</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> ECS 幫你把打包好的程式（Docker 容器）放到一群機器上執行、顧好它們，掛了自動重開、要多開幾份也很簡單。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>先講「容器（Container）」：容器是一種把程式和它需要的所有東西（函式庫、設定）打包在一起的方式，最常見的工具是 Docker。打包好的東西叫「映像檔（Image）」，在哪台機器上跑都一樣，不會有「我電腦可以跑、伺服器不行」的問題。</p>
+<p>ECS（Elastic Container Service，原文時期叫 EC2 Container Service）是 AWS 在 2014 年底推出的服務，用來管理「一群容器」：決定每個容器放在哪台機器跑、要跑幾份、掛掉了要重開、新版本要怎麼替換。這種工作叫做「容器編排（Orchestration）」。</p>
+<p>原文也提到：</p>
+<ul>
+<li>你不一定要用 ECS。也可以自己在 EC2 上直接跑 Docker，或用 <a href="http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_docker.html">Elastic Beanstalk 搭配 Docker</a>（如果你已經在用 Beanstalk 的話）。</li>
+<li>用 Docker 會改變你在 EC2 或 Beanstalk 上部署程式的方式，但不會大幅改變你使用其他 AWS 服務的方式。</li>
+<li>ECS 在採用「微服務（microservices）」架構的公司特別受歡迎。</li>
+</ul>
+<p><strong>生活比喻：</strong> 容器像「標準化的貨櫃」，不管裡面裝什麼，起重機和貨船都能用同一套方式搬。ECS 就是「港口調度中心」：決定每個貨櫃放哪艘船（哪台機器）、要運幾個、壞了要補。ECR 則是「貨櫃倉庫」，放你打包好的映像檔。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>已經用 Docker 打包程式，想在 AWS 上穩定執行多個服務。</li>
+<li>想要和 AWS 其他服務（負載平衡、IAM 權限、CloudWatch 日誌）緊密整合。</li>
+<li>剛開始接觸容器，想要比 Kubernetes 簡單的選擇。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>想要跨雲端通用、團隊已熟悉 Kubernetes → 用 EKS。</li>
+<li>連機器都不想管 → ECS 搭配 Fargate（見 Fargate 章節）。</li>
+<li>只是一個簡單網站或 API，不想學容器編排 → 可考慮 Elastic Beanstalk、App Runner 或 Lambda。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Container</td>
+<td>容器</td>
+<td>打包好、可以獨立執行的程式</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>Docker</td>
+<td>最常見的容器工具</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>映像檔</td>
+<td>容器的「安裝包」，執行時變成容器</td>
+</tr>
+<tr>
+<td>Cluster</td>
+<td>叢集</td>
+<td>一群用來跑容器的機器（或 Fargate 資源）</td>
+</tr>
+<tr>
+<td>Task Definition</td>
+<td>工作定義</td>
+<td>一份說明書：要跑哪個映像檔、給多少 CPU / 記憶體、開哪些連接埠</td>
+</tr>
+<tr>
+<td>Task</td>
+<td>工作</td>
+<td>依照工作定義實際跑起來的一組容器</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>服務</td>
+<td>讓指定數量的工作一直維持在執行狀態，掛了自動補</td>
+</tr>
+<tr>
+<td>Container Agent</td>
+<td>容器代理程式</td>
+<td>裝在每台 EC2 上、負責和 ECS 溝通的小程式</td>
+</tr>
+<tr>
+<td>ECR</td>
+<td>容器映像檔倉庫</td>
+<td>AWS 代管的 Docker 映像檔儲存庫</td>
+</tr>
+<tr>
+<td>Log Driver</td>
+<td>日誌驅動程式</td>
+<td>決定容器的輸出紀錄要送到哪裡</td>
+</tr>
+<tr>
+<td>ALB</td>
+<td>應用程式負載平衡器</td>
+<td>把流量分配給多個容器，並檢查它們健不健康</td>
+</tr>
+</tbody></table>
+</div><h2 id="基本觀念補充-原文-basics"><a class="anchor" href="#基本觀念補充-原文-basics" aria-hidden="true">#</a>基本觀念補充（原文 Basics）</h2>
+<ul>
+<li><strong>ECR（容器映像檔倉庫）：</strong> <a href="https://aws.amazon.com/ecr/">ECR</a> 是 AWS 代管的 Docker 映像檔倉庫，比自己架倉庫簡單。原文時期它缺少一些功能：<ul>
+<li>不支援跨區域複製映像檔。如果要讓各區域的機器快速下載大型映像檔，得自己推一份到每個區域的倉庫。</li>
+<li>不支援自訂網域和憑證。</li>
+<li>（這兩點現況見「這幾年的變化」。）</li>
+</ul>
+</li>
+<li><strong>健康檢查與流量分配：</strong> 容器的健康狀態由負載平衡器（CLB 或 ALB）監控，負載平衡器也負責把流量導給容器。用 <strong>ALB</strong> 的話，不用煩惱「同一台機器上多個容器想用同一個連接埠」的衝突問題，因為 ALB 的目標群組可以直接和 ECS 服務連結。</li>
+<li><strong>入門文章：</strong> 原文推薦 J. Cole Morrison 的 <a href="http://start.jcolemorrison.com/the-hitchhikers-guide-to-aws-ecs-and-docker/">The Hitchhikers Guide to AWS ECS and Docker</a>，是很好的 ECS 概念入門（英文、年代較舊）。</li>
+</ul>
+<h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>日誌驅動程式（Log Drivers）：</strong> ECS 支援多種日誌輸出方式（awslogs、splunk、fluentd、syslog、json 等）。<ul>
+<li>想把日誌送到 CloudWatch，就用 <a href="http://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html"><code>awslogs</code></a>（記得先建立好日誌群組）。</li>
+<li>fluentd 這類驅動程式<a href="https://github.com/aws/amazon-ecs-agent/issues/535">預設沒開</a>。要在 EC2 機器的 <code>/etc/ecs/ecs.config</code> 加上下面這行來啟用：</li>
+</ul>
+</li>
+</ul>
+<pre><code>ECS_AVAILABLE_LOGGING_DRIVERS=&#39;[&quot;awslogs&quot;,&quot;fluentd&quot;]&#39;
+</code></pre>
+<ul>
+<li><strong>常見挑戰整理：</strong> 原文推薦 <a href="https://convox.com/blog/ecs-challenges">Convox 的這篇文章</a>（以及<a href="https://news.ycombinator.com/item?id=11598058">網友討論</a>），整理了 2016 年初 ECS 的常見問題。內容已舊，當作歷史參考即可。</li>
+<li><strong>調整磁碟清理頻率：</strong> 預設情況下，停止的容器 3 小時後才刪除、沒用到的映像檔每 30 分鐘清理一次。機器硬碟容易滿的話，可以在 <code>/etc/ecs/ecs.config</code> 加上以下設定縮短時間（<a href="https://aws.amazon.com/blogs/compute/optimizing-disk-usage-on-amazon-ecs/">詳細說明</a>）：</li>
+</ul>
+<pre><code>ECS_ENGINE_TASK_CLEANUP_WAIT_DURATION=10m
+ECS_IMAGE_CLEANUP_INTERVAL=10m
+</code></pre>
+<ul>
+<li>（補充）<strong>上面這些 <code>ecs.config</code> 設定只適用於「EC2 啟動類型」</strong>，也就是你自己管機器時。用 Fargate 就不用（也不能）改這些。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<p>原文沒有獨立的「陷阱與限制」段落（原文標示此章「尚未完成」），以下為補充：</p>
+<ul>
+<li>🔸 （補充）<strong>用 EC2 啟動類型時，機器還是要你管：</strong> 包含作業系統更新、容器代理程式更新、機器數量與規格。不想管就改用 Fargate。</li>
+<li>🔸 （補充）<strong>日誌群組要先建立：</strong> 用 <code>awslogs</code> 時，如果 CloudWatch 日誌群組不存在、或權限不足，容器可能啟動失敗。</li>
+<li>🔸 （補充）<strong>權限分兩種角色：</strong> 「工作執行角色（Task Execution Role）」讓 ECS 能下載映像檔、寫日誌；「工作角色（Task Role）」是你的程式呼叫其他 AWS 服務用的權限。兩者容易搞混。</li>
+</ul>
+<h2 id="替代方案與綁定"><a class="anchor" href="#替代方案與綁定" aria-hidden="true">#</a>替代方案與綁定</h2>
+<ul>
+<li><a href="https://kubernetes.io">Kubernetes</a>：功能完整的容器平台，各大雲端都有代管版本：<a href="https://cloud.google.com/kubernetes-engine">Google Cloud</a>、<a href="https://aws.amazon.com/eks/">AWS（EKS）</a>、<a href="https://azure.microsoft.com/en-us/services/kubernetes-service/">Azure</a>、<a href="https://www.digitalocean.com/products/kubernetes/">DigitalOcean</a>、<a href="https://www.redhat.com/en/technologies/cloud-computing/openshift">OpenShift</a>。</li>
+<li><a href="https://www.nomadproject.io/">Nomad</a>：HashiCorp 出的排程工具，和他們的 Consul、Vault 等產品整合緊密。</li>
+<li>ECS 是 AWS 專屬服務，工作定義等設定無法直接搬到其他平台；不過容器映像檔本身是通用的，可以拿到任何地方執行。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>改名：</strong> 原文寫 ECS 是「EC2 Container Service」，現在正式名稱是「Elastic Container Service」；ECR 也改稱「Elastic Container Registry」。</li>
+<li><strong>Fargate（2017）：</strong> 現在可以不用管任何 EC2 機器，直接跑容器。原文 ECS 段落主要描述的是 EC2 啟動類型。</li>
+<li><strong>ECR 補上了原文缺的功能：</strong> ECR 現在支援跨區域與跨帳號複製映像檔，也有「提取快取（pull through cache）」可以代理 Docker Hub 等外部倉庫，還有映像檔弱點掃描。（自訂網域的支援狀況請以官方文件為準。）</li>
+<li><strong>ECS 已是主流選擇：</strong> 原文說 ECS「還不是大家在 AWS 上用 Docker 的主要方式」，現在 ECS 與 EKS 都是非常普遍的做法，直接在 EC2 手動跑 Docker 反而少見。</li>
+<li><strong>FireLens：</strong> 現在 ECS 有內建的 FireLens，可以用 Fluent Bit / Fluentd 把日誌送到各種目的地，不必像原文那樣手動改 <code>ecs.config</code>。</li>
+<li><strong>容量提供者（Capacity Providers）：</strong> 可以讓 ECS 自動管理 EC2 機器數量，或混用 Fargate 與 Fargate Spot。</li>
+<li><strong>ECS Exec：</strong> 可以直接「進到」執行中的容器裡下指令除錯。</li>
+<li><strong>ECS Anywhere（2021）：</strong> 可以用 ECS 管理你自己機房的機器上的容器。</li>
+<li><strong>Service Connect：</strong> 讓服務彼此之間更容易互相找到並連線。</li>
+<li><strong>CLB 已是舊世代：</strong> 原文提到可用 CLB 做健康檢查，現在建議用 ALB 或 NLB。</li>
+<li><strong>更簡單的選擇：</strong> 只想丟一個容器就上線的人，現在也可以用 AWS App Runner。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. ECS 裡的「工作定義（Task Definition）」和「服務（Service）」有什麼差別？</summary>
+
+<p>工作定義是一份說明書，寫明要跑哪個映像檔、給多少 CPU 和記憶體、開哪些連接埠。服務則是負責「讓指定數量的工作一直在執行」，例如永遠保持 3 份，有一份掛了就自動補一份，並可以接上負載平衡器。</p>
+</details>
+
+<details>
+<summary>Q2. 想把容器的日誌送到 CloudWatch，該用哪個日誌驅動程式？要先準備什麼？</summary>
+
+<p>用 <code>awslogs</code> 日誌驅動程式，並且要先在 CloudWatch 建立好對應的日誌群組（也要確保有寫入日誌的權限），否則容器可能無法正常啟動。</p>
+</details>
+
+<details>
+<summary>Q3. 為什麼原文建議搭配 ALB，而不是自己處理連接埠？</summary>
+
+<p>因為同一台機器上可能跑好幾個容器，它們如果都想用同一個連接埠（例如 80）就會衝突。ALB 的目標群組可以直接和 ECS 服務連結，自動對應每個容器實際使用的連接埠，所以不用自己處理連接埠衝突；ALB 也會幫忙做健康檢查。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#ecs">原文英文段落：ECS</a></li>
+<li><a href="http://docs.aws.amazon.com/AmazonECS/latest/developerguide/">Amazon ECS 開發人員指南</a></li>
+<li><a href="https://aws.amazon.com/ecs/faqs/">Amazon ECS 常見問題（FAQ）</a></li>
+<li><a href="https://aws.amazon.com/ecr/">Amazon ECR 首頁</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="step-functions.html"><small>上一章</small>🔀 Step Functions 流程</a>
+    <a class="pg next" href="eks.html"><small>下一章</small>☸️ EKS (Kubernetes)</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#基本觀念補充-原文-basics">基本觀念補充（原文 Basics）</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#替代方案與綁定">替代方案與綁定</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

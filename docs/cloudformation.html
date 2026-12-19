@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudFormation 基礎設施即程式碼｜AWS 白話自學指南</title>
+<meta name="description" content="你把需要的 AWS 資源（伺服器、資料庫、網路…）寫在一份範本檔裡，CloudFormation 就照著範本一次幫你建好、改好或刪掉。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="cloudformation">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="active">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第七站：自動化與安全進階</div>
+  <h1 class="page-title"><span class="ico">🏗️</span>CloudFormation：用「設計圖檔案」自動建立整套 AWS 資源</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> 你把需要的 AWS 資源（伺服器、資料庫、網路…）寫在一份範本檔裡，CloudFormation 就照著範本一次幫你建好、改好或刪掉。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>在 AWS 主控台用滑鼠一個一個點出資源，第一次還好，但要在「測試環境」「正式環境」各建一套一模一樣的，或是三個月後要記得當初怎麼設定的，就很痛苦。</p>
+<p>CloudFormation 的做法是「<strong>基礎設施即程式碼（Infrastructure as Code, IaC）</strong>」：</p>
+<ol>
+<li>你用 JSON 或 YAML 寫一份<strong>範本（template）</strong>，描述要哪些資源、怎麼設定</li>
+<li>把範本交給 CloudFormation，它會建立一個<strong>堆疊（stack）</strong>，也就是這一組資源的集合</li>
+<li>之後要修改，就改範本再更新堆疊；要全部移除，刪掉堆疊就好</li>
+</ol>
+<p>CloudFormation 本身<strong>不另外收費</strong>，你只付它建立出來的資源費用。</p>
+<p><strong>生活比喻：</strong> CloudFormation 像「IKEA 組裝說明書 + 自動組裝機器人」。說明書（範本）寫清楚要哪些零件、怎麼組；機器人（CloudFormation）照著組出一整套家具（堆疊）。想在另一個房間（另一個帳號或區域）再組一套一模一樣的，拿同一份說明書就行。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>需要在多個環境（開發、測試、正式）或多個帳號、區域建立相同的架構</li>
+<li>想把基礎設施設定放進版本控制（例如 Git），隨時能回到過去的狀態</li>
+<li>團隊合作時，希望每個變更都看得到、審得到</li>
+<li>搭配 SAM 部署 Lambda、API Gateway 等無伺服器應用</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>只是自己隨手試用一下某個服務（用主控台點一點就好）</li>
+<li>要同時管理 AWS 以外的雲端：Terraform、Pulumi 等工具可跨平台</li>
+<li>偏好用一般程式語言（Python、TypeScript）寫基礎設施：可用 AWS CDK（底層仍產生 CloudFormation 範本）或 Pulumi</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Infrastructure as Code (IaC)</td>
+<td>基礎設施即程式碼</td>
+<td>用文字檔描述基礎設施，而不是手動點選</td>
+</tr>
+<tr>
+<td>Template</td>
+<td>範本</td>
+<td>JSON 或 YAML 檔，描述要建立哪些資源</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>堆疊</td>
+<td>依一份範本建立出來的一整組資源</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>資源</td>
+<td>範本中的一個 AWS 東西，例如一台 EC2、一個 S3 bucket</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>參數</td>
+<td>建立堆疊時才填的值，例如環境名稱、機器大小</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>輸出</td>
+<td>堆疊建好後對外公布的值，例如資料庫的位址</td>
+</tr>
+<tr>
+<td>Cross-stack reference</td>
+<td>跨堆疊參照</td>
+<td>一個堆疊引用另一個堆疊的輸出值</td>
+</tr>
+<tr>
+<td>Condition</td>
+<td>條件</td>
+<td>範本中的 if-else 判斷，例如正式環境才建某資源</td>
+</tr>
+<tr>
+<td>Custom resource</td>
+<td>自訂資源</td>
+<td>用 Lambda 執行任意程式，處理範本原生不支援的事</td>
+</tr>
+<tr>
+<td>Stack policy</td>
+<td>堆疊政策</td>
+<td>規定更新時哪些資源不准被改或被刪</td>
+</tr>
+<tr>
+<td>Termination protection</td>
+<td>終止保護</td>
+<td>開啟後堆疊不能被直接刪除</td>
+</tr>
+<tr>
+<td>DeletionPolicy</td>
+<td>刪除政策</td>
+<td>設定某資源在堆疊刪除時要保留下來</td>
+</tr>
+<tr>
+<td>StackSets</td>
+<td>堆疊集</td>
+<td>把同一個堆疊一次部署到多個帳號或多個區域</td>
+</tr>
+<tr>
+<td>Drift detection</td>
+<td>漂移偵測</td>
+<td>檢查有沒有人在 CloudFormation 以外手動改過資源</td>
+</tr>
+<tr>
+<td>SAM</td>
+<td>無伺服器應用程式模型</td>
+<td>CloudFormation 的簡化寫法，專門給 Lambda 等無伺服器應用</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>在不同帳號驗證堆疊：</strong> CloudFormation 最強的地方，就是能把同一個堆疊部署到不同帳號和區域。常見做法是依序部署到各個階段（開發 → 測試 → 正式），最後才上正式環境。</li>
+<li><strong>先跑 <code>validate-template</code>：</strong> 部署前先檢查語法，避免部署到一半才發現打錯字，浪費時間。</li>
+<li><strong>用自訂資源補足不支援的功能：</strong> CloudFormation 有時跟不上新服務或新功能。遇到範本無法定義的東西，可以用<a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.html">自訂資源（custom resources）</a>，在堆疊建立或更新時呼叫 Lambda 執行任意程式。</li>
+<li><strong>自訂資源很好用：</strong> 可以做健全性檢查、初始化 DynamoDB 資料表或 S3 bucket、清理舊的 CloudWatch 日誌等。用 JavaScript 寫自訂資源，可參考<a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-custom-resources-lambda-lookup-amiids.html">官方範例</a>。</li>
+<li><strong>視覺化設計工具：</strong> 原文提到 CloudFormation 有<a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/working-with-templates-cfn-designer-walkthrough-createbasicwebserver.html">範本設計工具（Designer）</a>，剛開始學語法時有幫助。（現已由新工具取代，見「這幾年的變化」。）</li>
+<li><strong>StackSets：</strong> 原文說可以用 <a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html">StackSets</a> 在單一範本中部署整個應用。補充說明：StackSets 更準確的用途是「把同一個堆疊一次部署到多個帳號、多個區域」。</li>
+<li><strong>無伺服器應用用 SAM：</strong> 開發 Lambda、API Gateway 應用時，可以用簡化格式 <a href="https://github.com/awslabs/serverless-application-model">SAM</a>。</li>
+<li>⚠️ <strong>設定嚴格的堆疊政策：</strong> 沒有<a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html">堆疊政策（stack policy）</a>時，一次更新就可能不小心刪掉正式環境的資源，造成嚴重停機。</li>
+<li>⚠️ <strong>所有堆疊都開啟終止保護：</strong> 開啟<a href="https://aws.amazon.com/about-aws/whats-new/2017/09/aws-cloudformation-provides-stack-termination-protection/">終止保護（termination protection）</a>，避免誤刪整個堆疊。</li>
+<li><strong>範本參考手冊必備：</strong> <a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-reference.html">範本參考文件</a>是查「什麼能寫、什麼不能寫」最重要的資料。</li>
+<li><strong>用 Python 產生範本：</strong> <a href="https://github.com/cloudtools/troposphere">Troposphere</a> 是 Python 函式庫，讓你用 Python 寫出 CloudFormation 範本，有內建錯誤檢查；搭配 <a href="https://github.com/cloudtools/awacs">awacs</a> 可以用 Python 產生 IAM 權限政策。</li>
+<li><strong>管理多個堆疊：</strong> <a href="http://stacker.readthedocs.io/en/latest/">stacker</a> 是 Python 工具，方便在多個環境中定義、設定並管理堆疊之間的相依關係。</li>
+<li><strong>把共用的層拆成可重複使用的範本：</strong> 如果多個堆疊有相似的層（例如都要一樣的網路設定），可以拆成獨立範本，再用 <a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-stack.html"><code>AWS::CloudFormation::Stack</code></a>（巢狀堆疊）引用。</li>
+<li>🔸 <strong>不要把可能變動的值寫死：</strong> 盡量用堆疊參數，並給預設值。</li>
+<li><strong>YAML 已直接支援：</strong> 2016 年以前只能用難讀難除錯的 JSON；現在已<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-formats.html">直接支援 YAML</a>，可讀性好很多。</li>
+<li><strong>用 Outputs 匯出重要的 ID：</strong> 在範本中定義 <a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html">Outputs</a>，把資源實際的名稱或 ID 公布出來。這些值可以用 <code>DescribeStacks</code> API 取得，也能透過<a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-crossstackref.html">跨堆疊參照</a>給其他堆疊使用。<ul>
+<li>注意：一旦有別的堆疊匯入了你的輸出值，CloudFormation 會記住這個相依關係。在所有匯入它的堆疊移除之前，你無法刪除提供輸出值的堆疊。</li>
+</ul>
+</li>
+<li><strong>狀態變化發 SNS 通知：</strong> 可以設定堆疊狀態改變時<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-add-tags.html">發送 SNS 通知</a>，建置失敗時能自動處理或寄信通知相關人員。</li>
+<li><strong>用條件寫多環境範本：</strong> CloudFormation 支援<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html">條件（conditions）</a>。常見做法是傳入一個<a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html">參數</a>例如 <code>env</code>，再用 if-else 依環境帶入不同的 VPC ID、安全群組 ID、AMI 名稱，讓同一份範本通用於各環境。</li>
+<li><strong>範本一定要版本控制：</strong> 在雲端上，「應用程式」等於「程式碼 + 它所在的基礎設施」。兩者都進版本控制，出問題時就能輕鬆回到已知正常的狀態。</li>
+<li><strong>避免把資源名稱寫死：</strong> 例如 DynamoDB 資料表名稱。同一帳號部署多個堆疊時，固定名稱會互相衝突。改用資源參照（讓 CloudFormation 自動命名）。</li>
+<li><strong>重要資源設 DeletionPolicy：</strong> 對絕對不能被刪的資源（例如存有重要資料、難以重建的 DynamoDB 資料表，或對外公開的 API Gateway），設定 <code>DeletionPolicy</code>，就算堆疊被刪也會保留這個資源。</li>
+</ul>
+<p>範例：在 YAML 範本中保留一個 DynamoDB 資料表</p>
+<pre><code>Resources:
+  MyTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    Properties:
+      # 其他設定省略
+</code></pre>
+<h3 id="替代方案與綁定程度"><a class="anchor" href="#替代方案與綁定程度" aria-hidden="true">#</a>替代方案與綁定程度</h3>
+<ul>
+<li>HashiCorp 的 <a href="https://www.terraform.io/">Terraform</a> 是第三方替代工具，除了 AWS 還支援 <a href="https://registry.terraform.io/providers/hashicorp/azurerm/latest">Azure</a>、<a href="https://www.terraform.io/docs/providers/openstack/">OpenStack</a> 等平台。</li>
+<li>🔸 原文提到某些 AWS 功能 Terraform 可能還不支援，這時可能要在 Terraform 中嵌入 CloudFormation 範本。</li>
+<li><a href="https://www.pulumi.com/">Pulumi</a> 讓團隊可以用一般程式語言，在任何雲端上定義基礎設施。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>狀態多、錯誤訊息差：</strong> 一個堆疊可能處於<a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-describing-stacks.html">很多種狀態</a>，錯誤回報通常不清楚，常需要「觀察 → 修改 → 重新部署」好幾輪才能寫出可用的範本。</li>
+<li>🔸 <strong>某些跨區域操作做不到：</strong> 例如<a href="https://github.com/serverless/serverless/issues/3676">跨區域的 SNS 訂閱</a>，必須靠自訂資源。</li>
+<li>🔸 <strong>手動資源和範本資源混在一起：</strong> 雖然有時無法避免，但最好讓所有資源都由 CloudFormation 管理，主控台只給唯讀權限。</li>
+<li>⚠️ <strong>在 CloudFormation 以外手動改資源，可能讓堆疊卡住：</strong> 堆疊可能卡在 <code>UPDATE_ROLLBACK_FAILED</code> 狀態。可以用 <a href="https://aws.amazon.com/blogs/devops/continue-rolling-back-an-update-for-aws-cloudformation-stacks-in-the-update_rollback_failed-state/">continue-update-rollback 指令</a>救回來（主控台或 CLI 都能執行）；如果這個指令也失敗，CLI 的 <a href="http://docs.aws.amazon.com/cli/latest/reference/cloudformation/continue-update-rollback.html"><code>--resources-to-skip</code></a> 參數可以跳過有問題的資源。也可以用<a href="https://aws.amazon.com/blogs/aws/new-cloudformation-drift-detection/">漂移偵測（Drift Detection）</a>找出有誰在外部改過資源。</li>
+<li>🔸 <strong>好用但複雜：</strong> CloudFormation 有不少痛點。很多公司改用其他方案；也有很多公司在用，但搭配了大量額外工具。</li>
+<li>🔸 <strong>可能很慢：</strong> 尤其是 CloudFront 發佈和 Route 53 紀錄之類的資源，建立或更新常要等很久。</li>
+<li>🔸 <strong>很難從現有資源反推範本（原文時期）：</strong> AWS 曾提供 <a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-cloudformer.html">CloudFormer</a> 工具，但非常難用，而且很久沒更新，不支援很多新服務，例如產生的 DynamoDB 資料表不會包含 TTL 和自動擴展設定。第三方工具 <a href="https://github.com/iann0036/former2">Former2</a> 支援的資源較多。（現在有官方新工具，見下節。）</li>
+<li>🔸 <strong>很多人乾脆不用：</strong> 因為上述限制，不少人改用自己維護的腳本（Boto、Bash、Ansible 等）或基於 Docker 的方案（例如 Convox）。</li>
+<li>🔸 <strong>大型堆疊會撞到 API 速率限制：</strong> 例如原文提到（2018-01）API Gateway 的 <code>CreateDeployment</code> 預設每分鐘只能呼叫 3 次、CloudWatch 的 <code>PutMetricAlarm</code> 每秒 3 次，中型堆疊就可能超過。解法之一是用 <code>DependsOn</code> 讓資源依序建立，避免同時大量呼叫。</li>
+<li>🔸 <strong>刪除不夠乾淨：</strong> 有些資源刪除堆疊後仍會留下痕跡。例如 Lambda 自動產生的 CloudWatch 日誌群組預設永不過期，堆疊刪掉了它還在（持續佔空間、可能產生費用）。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>CloudFormer 已不推薦使用：</strong> 原文說從現有資源產生範本很難；2024 年推出 <strong>IaC generator（基礎設施即程式碼產生器）</strong>，可以掃描帳號中現有的資源，產生 CloudFormation 範本。另外 2019 年起也支援 <strong>資源匯入（resource import）</strong>，可以把手動建立的資源納入堆疊管理。</li>
+<li><strong>Designer 被取代：</strong> 原文提到的視覺化 Designer，已由 <strong>AWS Infrastructure Composer</strong>（前身為 Application Composer）取代，細節請以 AWS 官方文件為準。</li>
+<li><strong>漂移偵測已是正式功能：</strong> 原文說是「新功能」的 Drift Detection（2018 年推出），現在已是標準功能。</li>
+<li><strong>CDK 普及：</strong> 2019 年 <strong>AWS CDK（Cloud Development Kit）</strong> 正式推出，可以用 TypeScript、Python、Java 等一般程式語言寫基礎設施，最後轉成 CloudFormation 範本部署。CDK 已大幅取代原文提到的 Troposphere、stacker 等工具的使用情境。</li>
+<li><strong>品質與規則檢查：</strong> 社群工具 <strong>cfn-lint</strong> 可以比 <code>validate-template</code> 抓到更多錯誤；2022 年推出 <strong>CloudFormation Hooks</strong>，可在資源建立前自動檢查是否符合公司規範。</li>
+<li><strong>變更預覽：</strong> 現在一般建議用**變更集（Change sets）**先預覽「這次更新會改到、取代或刪除哪些資源」，再決定是否執行。</li>
+<li><strong>Terraform 授權改變：</strong> 2023 年 HashiCorp 把 Terraform 改為 BSL 授權，社群因此分出開源的 <strong>OpenTofu</strong>。選工具時可以留意。</li>
+<li><strong>API 速率限制：</strong> 原文提到的 API Gateway、CloudWatch 速率限制數字是 2018 年的，現在可能已不同，請以 AWS 官方文件為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 什麼是「堆疊（stack）」？刪除一個堆疊會發生什麼事？</summary>
+
+<p>堆疊是依照一份 CloudFormation 範本建立出來的一整組 AWS 資源。刪除堆疊時，CloudFormation 會把它建立的資源一起刪除；除非某個資源設定了 <code>DeletionPolicy: Retain</code>，那個資源就會被保留。開啟終止保護則可以防止堆疊被直接刪除。</p>
+</details>
+
+<details>
+<summary>Q2. 有人在主控台手動修改了 CloudFormation 建立的資源，可能造成什麼問題？怎麼發現？</summary>
+
+<p>範本和實際狀態不一致，之後更新堆疊可能失敗，甚至卡在 <code>UPDATE_ROLLBACK_FAILED</code> 狀態。可以用「漂移偵測（Drift Detection）」找出被手動改過的資源；卡住時可用 continue-update-rollback 指令恢復。</p>
+</details>
+
+<details>
+<summary>Q3. 為什麼原文建議不要在範本中把資源名稱（例如 DynamoDB 資料表名稱）寫死？</summary>
+
+<p>因為同一個帳號裡部署多個堆疊（例如多個測試環境）時，固定名稱會互相衝突，導致部署失敗。讓 CloudFormation 自動命名，再用參照或 Outputs 取得實際名稱，比較不會出錯。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#cloudformation">原文英文段落：CloudFormation</a></li>
+<li><a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/">CloudFormation 使用者指南</a></li>
+<li><a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-reference.html">CloudFormation 範本參考</a></li>
+<li><a href="http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html">保護堆疊資源（Stack policy）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="mobile-hub.html"><small>上一章</small>🪦 Mobile Hub（已淘汰）</a>
+    <a class="pg next" href="opsworks.html"><small>下一章</small>🪦 OpsWorks（已停止）</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

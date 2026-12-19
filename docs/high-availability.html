@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高可用性設計｜AWS 白話自學指南</title>
+<meta name="description" content="高可用性（High Availability）就是設計系統時「不要把雞蛋放在同一個籃子裡」，讓某個機房或某台機器壞掉時，服務仍能繼續運作。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="high-availability">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="active">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第三站：網路與流量</div>
+  <h1 class="page-title"><span class="ico">🛡️</span>高可用性：讓服務壞一部分也不會停</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> 高可用性（High Availability）就是設計系統時「不要把雞蛋放在同一個籃子裡」，讓某個機房或某台機器壞掉時，服務仍能繼續運作。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>任何機器都會壞，任何機房都可能停電、斷網。高可用性的目標不是「永遠不壞」，而是「壞了也不影響使用者」，或至少影響越小越好。</p>
+<p>AWS 提供兩層「備援（Redundancy）」的單位：</p>
+<ul>
+<li><strong>區域（Region）</strong>：世界上不同地理位置的資料中心群，例如東京、新加坡、維吉尼亞北部。區域之間距離很遠，彼此獨立。</li>
+<li><strong>可用區域（Availability Zone, AZ）</strong>：同一個區域裡，有好幾個獨立的資料中心群（各自有電力、網路），彼此距離不遠，之間用高速網路連起來。例如東京區有 <code>ap-northeast-1a</code>、<code>1c</code>、<code>1d</code>。</li>
+</ul>
+<p><strong>生活比喻：</strong></p>
+<ul>
+<li><strong>可用區域</strong>像同一個城市裡的幾家分店：一家分店停電，客人可以去另一家，而且距離不遠。</li>
+<li><strong>區域</strong>像不同國家的分公司：就算整個城市出事，別國的分公司還能營運，但要同時經營好幾國，管理成本高很多。</li>
+</ul>
+<p>原文的看法：只要正確使用區域和可用區域，AWS 就能提供很高的可用性。有些公司會額外使用其他雲端廠商來分散「綁死在單一廠商」的商業風險，但就可靠度而言，AWS 跨區域的可靠度已經非常高。</p>
+<h2 id="什麼時候需要"><a class="anchor" href="#什麼時候需要" aria-hidden="true">#</a>什麼時候需要？</h2>
+<ul>
+<li>需要：<ul>
+<li>對外提供服務、停機會造成損失的正式系統。</li>
+<li>至少該做到「多可用區域」部署。</li>
+</ul>
+</li>
+<li>可以先不用：<ul>
+<li>個人學習、練習環境：單一可用區域就好，省錢也省事。</li>
+<li>一般新創或小型服務：通常<strong>不需要</strong>做到多區域，原文直說那對多數應用來說可能是殺雞用牛刀。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>High Availability (HA)</td>
+<td>高可用性</td>
+<td>系統在部分故障時仍能持續服務</td>
+</tr>
+<tr>
+<td>Redundancy</td>
+<td>備援 / 冗餘</td>
+<td>多準備一份，壞了有替補</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>區域</td>
+<td>一個地理位置的 AWS 資料中心群</td>
+</tr>
+<tr>
+<td>Availability Zone (AZ)</td>
+<td>可用區域</td>
+<td>區域內獨立的資料中心群</td>
+</tr>
+<tr>
+<td>AZ ID</td>
+<td>可用區域 ID</td>
+<td>例如 <code>apne1-az1</code>，在不同帳號間代表同一個實體位置</td>
+</tr>
+<tr>
+<td>Single Point of Failure (SPOF)</td>
+<td>單點故障</td>
+<td>只要它壞了，整個系統就停的元件</td>
+</tr>
+<tr>
+<td>Load Balancer</td>
+<td>負載平衡器</td>
+<td>把流量分給多台伺服器，壞掉的自動跳過</td>
+</tr>
+<tr>
+<td>Outage</td>
+<td>服務中斷</td>
+<td>服務停擺的事件</td>
+</tr>
+<tr>
+<td>Cross-AZ Traffic</td>
+<td>跨可用區域流量</td>
+<td>在不同可用區域之間傳輸的資料，<strong>要收費</strong></td>
+</tr>
+</tbody></table>
+</div><h2 id="多區域-強大但複雜"><a class="anchor" href="#多區域-強大但複雜" aria-hidden="true">#</a>多區域：強大但複雜</h2>
+<p><strong>多區域部署很複雜。</strong> 原文說，用多個區域基本上等於管理好幾套完全獨立的基礎架構。它適合最關鍵、需要最高備援等級的業務服務，但對一般的消費型新創來說，大規模跨區域備援常常是過度設計。</p>
+<p>想知道什麼時候才需要擴展到多區域，原文推薦 <a href="http://highscalability.com/blog/2016/1/11/a-beginners-guide-to-scaling-to-11-million-users-on-amazons.html">High Scalability 部落格這篇入門指南</a>。</p>
+<h2 id="多可用區域-高可用性的主要工具"><a class="anchor" href="#多可用區域-高可用性的主要工具" aria-hidden="true">#</a>多可用區域：高可用性的主要工具</h2>
+<p>原文強調：<strong>善用可用區域，是達成高可用性最主要的手段！</strong></p>
+<p><strong>典型架構：</strong> 在同一個區域裡，把系統部署在兩個以上的可用區域，前面放一個負載平衡器分配流量。</p>
+<p><strong>大多數故障只影響一個可用區域。</strong> 歷史上也曾發生同時影響多個可用區域的罕見事件（例如 <a href="http://aws.amazon.com/message/65648/">2011 年的 EBS 大當機</a>），但一般來說，多數客戶的停機都是因為某些設施只放在單一可用區域。</p>
+<p>所以設計時要注意：</p>
+<ul>
+<li><strong>關鍵設施至少放在兩到三個可用區域。</strong> 如果已經有其他備份機制（例如快照存 S3），複製到三個以上通常不划算。</li>
+<li><strong>第二、第三個可用區域效果很明顯，第四個以上效益遞減。</strong> 除非是為了容量或 Spot 價格等其他原因，否則 4 個以上的可用區域不一定值得增加的成本和複雜度。</li>
+<li><strong>平均分散到各可用區域。</strong> 例如 6 台伺服器，分成 3 個可用區域各 2 台，這樣一個可用區域出事只會少三分之一容量。</li>
+<li><strong>如果有無法避免的單點故障，把它們全部放在同一個可用區域。</strong> 這聽起來違反直覺，但原文的理由是：如果 3 個單點故障分散在 3 個可用區域，任何一個可用區域出事都會讓系統停擺；全放在同一個，就只有那一個可用區域出事才會受影響。</li>
+<li>💸 <strong>注意跨可用區域流量費用。</strong> 資料在可用區域之間傳輸是要收費的，流量很大的架構可能會在帳單上嚇一跳。</li>
+</ul>
+<p><strong>正確使用負載平衡器。</strong> 原文說，很多服務中斷是因為沒用負載平衡器，或者設定錯誤、誤解它的運作方式。請參考本站的負載平衡器章節。</p>
+<p><strong>EBS 與執行個體儲存（Instance Store）。</strong> 早年 EBS 的可用性紀錄比執行個體本機儲存差，所以有人偏好本機儲存加上足夠的備援。但 EBS 已經改善很多，2015 年後的新型執行個體大多只支援 EBS，這種做法已經逐漸過時。</p>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<p>⚠️ <strong>可用區域的名稱在每個帳號不同。</strong> 你帳號的 <code>us-west-1a</code>，和別人帳號的 <code>us-west-1a</code>，<strong>不一定是同一個實體機房</strong>——AWS 會為每個帳號隨機對應字母。如果你有好幾個 AWS 帳號，要對齊實體位置時，請使用<strong>可用區域 ID（AZ ID）</strong>，它在各帳號之間是一致的。</p>
+<p>⚠️💸 <strong>跨可用區域流量不是免費的。</strong> 規模一大，費用會很可觀。可以的話，盡量讓流量留在同一個可用區域內（例如讓前端伺服器優先連同一可用區域的後端）。這和「分散到多個可用區域」之間需要取捨。</p>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>區域和可用區域變多了：</strong> 原文時期的區域數量比現在少很多；現在 AWS 在全球有超過 30 個區域，台灣也有 AWS 區域（亞太台北，<code>ap-east-2</code>，2025 年開放）。另外還有更靠近使用者的 <strong>Local Zones</strong>、<strong>Wavelength</strong> 等延伸設施。確切數量請以 AWS 官方網站為準。</li>
+<li><strong>AZ ID 已普遍使用：</strong> 原文提到的可用區域 ID 現在在主控台、各種服務中都能直接看到。</li>
+<li><strong>新的高可用性工具：</strong> AWS 推出了 <strong>Resilience Hub</strong>（評估架構韌性）、<strong>Fault Injection Service</strong>（故意製造故障來演練）、<strong>Route 53 Application Recovery Controller</strong>（跨區域切換）等服務。</li>
+<li><strong>Well-Architected 框架的「可靠性」支柱：</strong> AWS 官方把高可用性的最佳實務整理在 Well-Architected Framework 中，是現在學習這個主題最推薦的官方資料。</li>
+<li><strong>原文提到的 CLB 已是舊世代：</strong> 新架構請使用 ALB（應用程式負載平衡器）或 NLB（網路負載平衡器）。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 一般網站要做到高可用性，最基本、最推薦的做法是什麼？</summary>
+
+<p>在同一個區域內，把伺服器平均分散到至少兩個（最好三個）可用區域，前面放負載平衡器。大部分故障只影響一個可用區域，這樣就能繼續服務。</p>
+</details>
+
+<details>
+<summary>Q2. 你和同事各有一個 AWS 帳號，都把伺服器放在 `ap-northeast-1a`，你們的伺服器一定在同一個實體機房嗎？</summary>
+
+<p>不一定。可用區域的字母在每個帳號是隨機對應的。要確認是不是同一個實體位置，要比對「可用區域 ID（AZ ID）」，例如 <code>apne1-az1</code>。</p>
+</details>
+
+<details>
+<summary>Q3. 為什麼原文建議把無法避免的單點故障「全部放在同一個可用區域」？</summary>
+
+<p>因為如果分散在不同可用區域，任何一個可用區域出事都會打掉其中一個單點故障，讓系統停擺；集中在同一個，只有那個可用區域出事才會受影響，整體停擺的機率反而比較低。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#high-availability">原文英文段落：High Availability</a></li>
+<li><a href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html">區域與可用區域說明（AWS 官方文件）</a></li>
+<li><a href="https://aws.amazon.com/architecture/well-architected/">AWS Well-Architected Framework（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="directconnect.html"><small>上一章</small>🔌 Direct Connect 專線</a>
+    <a class="pg next" href="rds.html"><small>下一章</small>🗄️ RDS 關聯式資料庫</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候需要">什麼時候需要？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#多區域-強大但複雜">多區域：強大但複雜</a></li><li><a href="#多可用區域-高可用性的主要工具">多可用區域：高可用性的主要工具</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

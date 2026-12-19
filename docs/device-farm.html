@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Farm 手機測試｜AWS 白話自學指南</title>
+<meta name="description" content="Device Farm 讓你在 AWS 機房裡的「真實手機和平板」上測試 App，不用自己買一大堆裝置。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="device-farm">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="active">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第六站：訊息、分析與其他服務</div>
+  <h1 class="page-title"><span class="ico">📱</span>Device Farm：用真實手機測試你的 App</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Device Farm 讓你在 AWS 機房裡的「真實手機和平板」上測試 App，不用自己買一大堆裝置。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>開發手機 App 最頭痛的事之一：市面上手機型號太多了，不同品牌、螢幕尺寸、系統版本，App 的表現可能都不一樣。自己全部買來測試，又貴又佔空間。</p>
+<p><strong>Device Farm</strong> 是 AWS 的手機 App 測試服務：</p>
+<ul>
+<li>在<strong>真實裝置</strong>上測試（不是模擬器）。</li>
+<li>支援 <strong>iOS</strong> 和 <strong>Android</strong> 裝置（原文提到也包含 Amazon 的 Kindle Fire），以及<strong>行動版網頁</strong>。</li>
+<li>支援<strong>遠端操作裝置</strong>，你可以在瀏覽器裡「遠端操控」一支真手機，互動式地測試或除錯。</li>
+</ul>
+<h3 id="生活比喻"><a class="anchor" href="#生活比喻" aria-hidden="true">#</a>生活比喻</h3>
+<p>Device Farm 像一間「手機租借測試中心」：櫃子裡擺滿各種廠牌型號的手機。你把 App 和測試腳本交給櫃台，他們幫你裝到指定的幾十支手機上跑測試，最後給你一份報告（截圖、影片、紀錄檔、哪裡當機）。你也可以按分鐘租一支手機，自己遠端操作看看。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>要確認 App 在很多不同型號、系統版本上都能正常運作。</li>
+<li>有自動化測試腳本，想在每次改程式後自動在真機上跑一輪。</li>
+<li>某位使用者回報「在某型號手機上會當機」，你手邊沒有那支手機，想遠端測試看看。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>需要測試<strong>和 SIM 卡有關的功能</strong>（打電話、簡訊、電信網路行為）：Device Farm 的裝置沒有 SIM 卡。</li>
+<li>主要市場使用<strong>中國品牌手機</strong>（華為、魅族、聯想等）：原文提到 Device Farm 大多沒有這些品牌的裝置。</li>
+<li>只是早期開發、一般介面檢查：電腦上的模擬器就夠用，也免費。（補充）</li>
+<li>其他雲端真機測試服務，例如 Firebase Test Lab、BrowserStack 等，也可以比較。（補充）</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Real Device</td>
+<td>真實裝置</td>
+<td>真的手機或平板，不是模擬器</td>
+</tr>
+<tr>
+<td>Device Pool</td>
+<td>裝置集區</td>
+<td>你挑選的一組要拿來測試的裝置清單</td>
+</tr>
+<tr>
+<td>Test Run</td>
+<td>測試執行</td>
+<td>一次在一組裝置上跑完測試的過程</td>
+</tr>
+<tr>
+<td>Remote Access</td>
+<td>遠端存取</td>
+<td>透過瀏覽器即時操作一支真實裝置</td>
+</tr>
+<tr>
+<td>Device Minute</td>
+<td>裝置分鐘</td>
+<td>計費單位：一支裝置使用一分鐘</td>
+</tr>
+<tr>
+<td>Unmetered Plan</td>
+<td>不計量方案</td>
+<td>付固定月費，在一定範圍內不限使用時間</td>
+</tr>
+<tr>
+<td>Test Framework</td>
+<td>測試框架</td>
+<td>寫自動化測試用的工具，例如 Appium、Espresso、XCTest</td>
+</tr>
+<tr>
+<td>Mobile Web</td>
+<td>行動版網頁</td>
+<td>在手機瀏覽器上打開的網站</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>看官方部落格的範例</strong>：<a href="https://aws.amazon.com/blogs/mobile/">AWS Mobile 部落格</a>有多篇 Device Farm 的測試範例可以參考。</li>
+<li><strong>先用免費試用評估</strong>：Device Farm 提供免費試用，可以先試試看是否符合需求（試用內容請以官方價目表為準）。</li>
+<li><strong>選對計費方式</strong>：Device Farm 有兩種計費模式：<ul>
+<li><strong>按裝置分鐘計費</strong>：用量少、或很難預估用量時適合。</li>
+<li><strong>不計量方案（固定月費）</strong>：從一開始就預期會大量使用時適合。</li>
+</ul>
+</li>
+<li><strong>減少排隊等裝置的時間</strong>：熱門裝置常常要排隊。原文建議：建立好幾個「裝置集區」，每個集區放不同的裝置，每次執行測試時隨機挑一個「目前沒人在用」的集區。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>⚠️ <strong>裝置沒有 SIM 卡</strong>：所以無法測試和 SIM 卡相關的功能。</li>
+<li>🔸 <strong>不是所有測試框架都支援</strong>：Device Farm 支援大部分熱門的程式語言和測試框架，但不是全部。目前支援清單請看<a href="http://docs.aws.amazon.com/devicefarm/latest/developerguide/test-types-overview.html">這個頁面</a>。</li>
+<li>🔸 <strong>API 和 CLI 比較底層</strong>：Device Farm 的 API 和命令列工具（CLI）功能很基本，常常需要自己再寫工具或腳本包裝。</li>
+<li>🔸 <strong>官方工具與外掛沒有涵蓋所有情境</strong>：AWS 提供一些工具和外掛（例如給 CI 用的），但不一定涵蓋你的平台或需求，可能要自己開發。</li>
+<li>⚠️ <strong>大多沒有中國品牌的 Android 手機</strong>：原文提到一般來說沒有華為、魅族、聯想等品牌。實際有哪些裝置請看<a href="https://aws.amazon.com/device-farm/device-list/">裝置清單</a>。</li>
+<li>🔸 <strong>熱門裝置要排隊</strong>：裝置的可用性不平均，越新、越熱門的機型需求越高，等待時間就越長；相對舊的機型通常比較好排。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>可以測試桌面瀏覽器</strong>：原文只談手機。2020 年起 Device Farm 也支援用 Selenium 在雲端的桌面瀏覽器（例如 Chrome、Firefox、Edge）上測試網頁。</li>
+<li><strong>支援的測試框架有調整</strong>：原文時代支援的一些舊框架（例如 Calabash、UI Automation）已不再支援；目前主流是 Appium、Espresso、XCTest / XCUITest 等。實際清單請以官方文件為準。</li>
+<li><strong>私人裝置</strong>：可以向 AWS 申請「私人裝置（Private Devices）」，專門給你的帳號使用，不用跟別人排隊（費用較高，請以官方說明為準）。</li>
+<li><strong>服務區域</strong>：Device Farm 一直只在少數區域提供（主要是美西奧勒岡 us-west-2），使用時要記得切換區域。（請以官方文件為準。）</li>
+<li><strong>價格</strong>：原文提到的兩種計費模式（按裝置分鐘、不計量方案）概念仍在，但實際價格與試用額度可能已調整，請以<a href="https://aws.amazon.com/device-farm/pricing/">官方價目表</a>為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 你要測試 App 的「收到簡訊驗證碼後自動填入」功能，適合用 Device Farm 嗎？</summary>
+
+<p>不適合。Device Farm 的裝置<strong>沒有 SIM 卡</strong>，無法收簡訊，所以無法測試和 SIM 卡相關的功能。</p>
+</details>
+
+<details>
+<summary>Q2. 每次跑測試都要等很久才排到裝置，原文建議怎麼改善？</summary>
+
+<p>建立好幾個裝置集區，每個集區放不同的裝置，每次執行時隨機挑一個「目前沒在使用」的集區。另外也可以考慮多用一些相對舊、需求較低的機型。</p>
+</details>
+
+<details>
+<summary>Q3. 一個小團隊偶爾才測試一次，用量很難預估，應該選哪種計費方式？</summary>
+
+<p>選<strong>按裝置分鐘計費</strong>。不計量方案是固定月費，適合從一開始就確定會大量使用的情況；用量少又不固定時，按分鐘付比較划算。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#device-farm">原文英文段落：Device Farm</a></li>
+<li><a href="http://docs.aws.amazon.com/devicefarm/latest/developerguide/">Device Farm 開發者指南（官方）</a></li>
+<li><a href="https://aws.amazon.com/device-farm/faq/">Device Farm 常見問題（官方）</a></li>
+<li><a href="https://aws.amazon.com/device-farm/pricing/">Device Farm 價格（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="iot.html"><small>上一章</small>📡 IoT 物聯網</a>
+    <a class="pg next" href="mobile-hub.html"><small>下一章</small>🪦 Mobile Hub（已淘汰）</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

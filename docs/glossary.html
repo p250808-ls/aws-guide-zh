@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名詞表｜AWS 白話自學指南</title>
+<meta name="description" content="用白話中文學 AWS，改寫自 The Open Guide to AWS">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+<h1 class="page-title"><span class="ico">📖</span>名詞表</h1>
+<p>收錄各章「核心名詞」共 488 個。輸入中文或英文即可篩選。</p>
+<input id="gl-filter" class="gl-filter" type="search" placeholder="篩選名詞…">
+<div class="table-wrap"><table class="gl"><thead><tr><th>英文</th><th>中文</th><th>白話解釋</th><th>出處</th></tr></thead><tbody>
+<tr><td><b>A record</b></td><td>A 紀錄</td><td>名稱對應到 IPv4 位址</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Access Key</b></td><td>存取金鑰</td><td>程式或命令列登入 AWS 用的一組 ID + 密鑰</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Access point</b></td><td>存取點</td><td>給不同應用程式的專屬入口，可限定目錄和使用者身分</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>ACL</b></td><td>存取控制清單</td><td>舊式的權限設定，可套在 bucket 或單一物件上</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Activity</b></td><td>活動</td><td>一種任務，由你自己在別處（例如自己的伺服器）實作，Step Functions 等它回報結果</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>Alarm</b></td><td>警報</td><td>指標超過門檻時觸發的通知或動作</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>ALB</b></td><td>應用程式負載平衡器</td><td>把流量分配給多個容器，並檢查它們健不健康</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Alias record</b></td><td>別名紀錄（Route 53 專屬）</td><td>直接指向 AWS 資源（如負載平衡器），由 Route 53 在伺服器端解析</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Allocate</b></td><td>配置</td><td>向 AWS 申請一個 Elastic IP</td><td><a href="elastic-ip.html">Elastic IP</a></td></tr>
+<tr><td><b>Allow / Block / Count</b></td><td>放行 / 擋下 / 只計數</td><td>規則命中時的動作；Count 只記錄不擋，適合先觀察</td><td><a href="waf.html">WAF 網頁防火牆</a></td></tr>
+<tr><td><b>Amazon States Language</b></td><td>狀態機語言</td><td>用 JSON 描述狀態機的格式</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>AMI</b></td><td>機器映像檔</td><td>開機用的「系統範本」</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>AMI</b></td><td>機器映像檔</td><td>開 EC2 用的系統範本</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>AMI Copy</b></td><td>AMI 複製</td><td>把 AMI 複製到其他區域</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>Analysis</b></td><td>分析</td><td>你編輯圖表的工作區</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>ANALYZE</b></td><td>更新統計資訊</td><td>讓查詢最佳化器知道資料長什麼樣子</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>API</b></td><td>應用程式介面</td><td>程式跟 AWS 溝通的「窗口」，所有操作最後都會變成 API 呼叫</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>API</b></td><td>應用程式介面</td><td>程式之間溝通的約定，通常是一組網址加上規則</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Application</b></td><td>應用程式</td><td>EB 裡的一個專案容器，底下可以有多個環境</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>Archive</b></td><td>封存 / 封存檔</td><td>長期保存、很少取用的資料</td><td><a href="glacier.html">Glacier 封存</a></td></tr>
+<tr><td><b>ARN (Amazon Resource Name)</b></td><td>Amazon 資源名稱</td><td>每個資源的「身分證字號」，以 <code>arn:</code> 開頭，常用在 IAM 權限設定</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>Associate</b></td><td>關聯 / 綁定</td><td>把 Elastic IP 綁到某台 EC2 或網路介面</td><td><a href="elastic-ip.html">Elastic IP</a></td></tr>
+<tr><td><b>At least once</b></td><td>至少一次</td><td>每筆資料保證被處理，但可能被處理不只一次</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Attribute</b></td><td>屬性</td><td>項目裡的欄位</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Aurora Cluster</b></td><td>Aurora 叢集</td><td>一台寫入主機加上多台讀取複本，共用同一份儲存空間</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Author / Reader</b></td><td>作者 / 讀者</td><td>作者可以建立和編輯，讀者只能看；計費方式不同</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>Authorizer</b></td><td>授權器</td><td>檢查請求者有沒有權限的機制，例如 Cognito 或自訂 Lambda</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Auto Discovery</b></td><td>自動探索</td><td>Memcached 用戶端自動得知叢集裡有哪些節點的功能</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>Auto Scaling Group (ASG)</b></td><td>自動擴展群組</td><td>一組由 Auto Scaling 管理的 EC2 機器</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Automated Backup</b></td><td>自動備份</td><td>RDS 每天自動備份，並保留交易紀錄</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Availability</b></td><td>可用性</td><td>服務「現在能不能存取」的機率</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Availability Zone (AZ)</b></td><td>可用區域</td><td>同一個區域裡、實體上分開的機房群；一個出事不影響另一個</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>Availability Zone (AZ)</b></td><td>可用區域</td><td>一個區域裡彼此獨立的機房</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Availability Zone (AZ)</b></td><td>可用區域</td><td>一個區域裡彼此獨立的資料中心群</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Availability Zone (AZ)</b></td><td>可用區域</td><td>區域內獨立的資料中心群</td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>AWS Amplify</b></td><td>AWS Amplify</td><td>Mobile Hub 的接班人，幫網頁 / 手機 App 建後端與部署</td><td><a href="mobile-hub.html">Mobile Hub（已淘汰）</a></td></tr>
+<tr><td><b>AWS CLI</b></td><td>AWS 命令列介面</td><td>在終端機用 <code>aws</code> 指令操作 AWS 的工具</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>AWS Management Console</b></td><td>AWS 管理主控台</td><td>用瀏覽器操作 AWS 的網頁介面</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>AWS Marketplace</b></td><td>AWS 市集</td><td>買賣 AMI 和軟體的商店</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>AZ ID</b></td><td>可用區域 ID</td><td>例如 <code>apne1-az1</code>，在不同帳號間代表同一個實體位置</td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>Backend</b></td><td>後端</td><td>App 背後負責登入、存資料、商業邏輯的部分</td><td><a href="mobile-hub.html">Mobile Hub（已淘汰）</a></td></tr>
+<tr><td><b>Bake</b></td><td>烘焙</td><td>把軟體和設定預先「做進」AMI 裡</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>Bastion host</b></td><td>跳板機</td><td>唯一允許從外面 SSH 進來的機器，再從它連到內部機器</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>BI (Business Intelligence)</b></td><td>商業智慧</td><td>把公司資料整理成報表、圖表，幫助做決策</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>Block storage</b></td><td>區塊儲存</td><td>以「硬碟」形式提供的儲存空間，作業系統自己管檔案系統</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>Boto3</b></td><td>Python 版 AWS SDK</td><td>用 Python 操作 AWS 的官方套件</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>Bounce</b></td><td>退信</td><td>信寄不到（例如地址不存在）而被退回</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>Break-even point</b></td><td>損益平衡點</td><td>搬過去的手續費被省下的儲存費賺回來的時間點</td><td><a href="glacier.html">Glacier 封存</a></td></tr>
+<tr><td><b>Bucket</b></td><td>儲存貯體</td><td>裝檔案的最上層容器，名字全球唯一</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Bucket Policy</b></td><td>儲存貯體政策</td><td>套用在整個 bucket 的權限規則</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Burst credit</b></td><td>爆量額度</td><td>平常累積、需要時拿來換取更高速度的點數</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>Burstable Instance</b></td><td>可爆發執行個體</td><td>T 系列，平常累積 CPU 點數，忙時消耗</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>BYOIP</b></td><td>自帶 IP</td><td>Bring Your Own IP，把自己公司擁有的 IP 範圍搬進 AWS 使用</td><td><a href="elastic-ip.html">Elastic IP</a></td></tr>
+<tr><td><b>CA (Certificate Authority)</b></td><td>憑證授權單位</td><td>發行憑證的單位，可以是 AWS 或你自己的</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Cache</b></td><td>快取</td><td>先存一份副本，下次直接給，不用再跟源站要</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>Cache</b></td><td>快取</td><td>把常用資料暫存在快速的地方，減少重複查詢或計算</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>Cache Behavior</b></td><td>快取行為</td><td>依網址路徑設定不同規則，例如 <code>/images/*</code> 快取一天、<code>/api/*</code> 不快取</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>CDN (Content Delivery Network)</b></td><td>內容傳遞網路</td><td>在世界各地放「分店」，讓使用者就近拿資料</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>Certificate</b></td><td>憑證</td><td>裝置的「身分證」，用來證明自己是誰</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Certification</b></td><td>認證</td><td>AWS 官方的能力證明考試</td><td><a href="learning.html">學習與認證</a></td></tr>
+<tr><td><b>Chaos Engineering</b></td><td>混沌工程</td><td>故意製造故障來測試系統是否夠堅強</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Choice</b></td><td>選擇</td><td>分支判斷的步驟，依資料決定走哪條路</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>CIDR block</b></td><td>CIDR 位址區塊</td><td>一段 IP 範圍的寫法，例如 <code>10.0.0.0/16</code></td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>CIDR block</b></td><td>CIDR 區塊</td><td>一段連續的 IP 範圍，例如 <code>203.0.113.0/24</code></td><td><a href="elastic-ip.html">Elastic IP</a></td></tr>
+<tr><td><b>CLI</b></td><td>命令列工具</td><td>在終端機打指令操作的工具</td><td><a href="mobile-hub.html">Mobile Hub（已淘汰）</a></td></tr>
+<tr><td><b>Cloud Practitioner</b></td><td>雲端從業人員</td><td>最入門的基礎級認證</td><td><a href="learning.html">學習與認證</a></td></tr>
+<tr><td><b>cloud-init</b></td><td>cloud-init</td><td>Linux 機器第一次開機時自動做設定的程式</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>CloudFormation</b></td><td>CloudFormation</td><td>用設定檔建立 AWS 資源的服務，Mobile Hub 背後就是用它</td><td><a href="mobile-hub.html">Mobile Hub（已淘汰）</a></td></tr>
+<tr><td><b>CloudTrail</b></td><td>操作紀錄</td><td>記錄「誰在什麼時候對 AWS 做了什麼」</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>CloudTrail</b></td><td>CloudTrail（操作紀錄服務）</td><td>記錄 AWS API 呼叫的服務，可用來稽核金鑰使用</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>Cluster</b></td><td>叢集</td><td>多個節點組成的一組快取</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>Cluster</b></td><td>叢集</td><td>一群用來跑容器的機器（或 Fargate 資源）</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Cluster</b></td><td>叢集</td><td>一組一起工作的 Redshift 機器</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Cluster</b></td><td>叢集</td><td>一群一起工作的 EC2 主機</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Cluster Autoscaler</b></td><td>叢集自動擴展器</td><td>依照 Pod 需求自動增減節點</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>CNAME</b></td><td>別名指向紀錄</td><td>名稱對應到「另一個名稱」</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Cognito</b></td><td>Cognito（使用者身分服務）</td><td>AWS 的會員登入服務，可直接接到 API Gateway 做驗證</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Cognito</b></td><td>Cognito</td><td>AWS 的使用者登入與身分驗證服務</td><td><a href="mobile-hub.html">Mobile Hub（已淘汰）</a></td></tr>
+<tr><td><b>Cold start</b></td><td>冷啟動</td><td>沒有現成的執行環境可用，要從頭準備，所以第一次會比較慢</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>Colocation / Data Center</b></td><td>主機代管機房 / 資料中心</td><td>放你公司伺服器的機房</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>Columnar Storage</b></td><td>欄式儲存</td><td>資料按「欄」存放，只讀需要的欄位，分析很快</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Complaint</b></td><td>客訴（垃圾信檢舉）</td><td>收件人按下「這是垃圾信」</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>Compute Environment</b></td><td>運算環境</td><td>實際跑工作的機器群</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>Compute Node</b></td><td>運算節點</td><td>負責存資料、做計算的「員工」</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Concurrency</b></td><td>並行數</td><td>同一時間有幾個函式副本在跑</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>Condition</b></td><td>條件</td><td>範本中的 if-else 判斷，例如正式環境才建某資源</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Configuration Management</b></td><td>設定管理</td><td>用工具統一管理多台伺服器的軟體與設定</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Consistency</b></td><td>一致性</td><td>寫入後，其他人多快能讀到新資料</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Consumer</b></td><td>消費者</td><td>從佇列拿訊息出來處理的程式</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>Consumer</b></td><td>消費者</td><td>從串流讀取資料的程式</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Container</b></td><td>容器</td><td>把程式和它需要的所有東西打包在一起，到哪裡都能一樣地執行</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Container</b></td><td>容器</td><td>打包好、可以獨立執行的程式</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Container Agent</b></td><td>容器代理程式</td><td>裝在每台 EC2 上、負責和 ECS 溝通的小程式</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Control Plane / Master</b></td><td>控制平面</td><td>叢集的大腦，EKS 幫你代管</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>COPY</b></td><td>載入指令</td><td>從 S3 等來源大量匯入資料的指令，比一筆一筆 INSERT 快很多</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Core Node</b></td><td>核心節點</td><td>負責運算，也負責存資料（HDFS）</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Cost Allocation Tag</b></td><td>成本分配標籤</td><td>啟用後可以依標籤拆分帳單</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>Cross-AZ Traffic</b></td><td>跨可用區域流量</td><td>在不同可用區域之間傳輸的資料，<strong>要收費</strong></td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>Cross-stack reference</b></td><td>跨堆疊參照</td><td>一個堆疊引用另一個堆疊的輸出值</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Cross-zone load balancing</b></td><td>跨區域負載平衡</td><td>允許把請求送到其他可用區域的機器</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Custom Metric</b></td><td>自訂指標</td><td>你自己用 API 送上來的指標</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Custom resource</b></td><td>自訂資源</td><td>用 Lambda 執行任意程式，處理範本原生不支援的事</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Dashboard</b></td><td>儀表板</td><td>把多個圖表放在一起的畫面</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Dashboard</b></td><td>儀表板</td><td>發布出去給別人看的唯讀版本</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>Data key</b></td><td>資料金鑰</td><td>由主金鑰產生、交給你在自己程式裡加密大量資料的小鑰匙</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>Data source</b></td><td>資料來源</td><td>資料從哪裡來，例如 S3、Athena、RDS</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>Data Warehouse</b></td><td>資料倉儲</td><td>專門存放、分析大量歷史資料的資料庫</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Dataset</b></td><td>資料集</td><td>從資料來源整理出來、準備拿來畫圖的資料</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>DB Instance</b></td><td>資料庫執行個體</td><td>一台跑資料庫的「機器」，RDS 的基本單位</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Dead Letter Queue (DLQ)</b></td><td>死信佇列</td><td>處理失敗的事件會被丟到這裡（例如 SQS），方便之後檢查或重跑</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>Dead Letter Queue (DLQ)</b></td><td>死信佇列</td><td>一直處理失敗的訊息被移到這裡，方便事後檢查</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>Dedicated Connection</b></td><td>專屬連線</td><td>整條實體線路是你獨享的</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>Deep Archive</b></td><td>深度封存</td><td>最便宜、取回最慢的一層</td><td><a href="glacier.html">Glacier 封存</a></td></tr>
+<tr><td><b>DelaySeconds</b></td><td>延遲秒數</td><td>訊息放進去後，延遲多久才可以被拿（最多 15 分鐘）</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>DeletionPolicy</b></td><td>刪除政策</td><td>設定某資源在堆疊刪除時要保留下來</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Delivery Policy</b></td><td>傳送政策</td><td>送 HTTP/S 失敗時要怎麼重試（例如逐步拉長間隔）</td><td><a href="sns.html">SNS 通知推播</a></td></tr>
+<tr><td><b>Delivery Stream</b></td><td>傳送串流</td><td>Firehose 中，負責把資料送到目的地的設定</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Deployment</b></td><td>部署</td><td>把你改好的 API 設定「正式發布」到某個階段</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Deployment policy</b></td><td>部署策略</td><td>新版本怎麼換上去：一次全部、分批、或另開一組再切換</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>Desired Capacity</b></td><td>期望容量</td><td>目前想要維持的機器數量</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Developer</b></td><td>開發人員</td><td>考你怎麼用 AWS 寫程式、部署應用程式</td><td><a href="learning.html">學習與認證</a></td></tr>
+<tr><td><b>Device / Thing</b></td><td>裝置 / 物件</td><td>連上 AWS IoT 的設備或軟體</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Device Gateway / Message Broker</b></td><td>裝置閘道 / 訊息代理</td><td>所有裝置傳訊息的「總機」</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Device Minute</b></td><td>裝置分鐘</td><td>計費單位：一支裝置使用一分鐘</td><td><a href="device-farm.html">Device Farm 手機測試</a></td></tr>
+<tr><td><b>Device Pool</b></td><td>裝置集區</td><td>你挑選的一組要拿來測試的裝置清單</td><td><a href="device-farm.html">Device Farm 手機測試</a></td></tr>
+<tr><td><b>Device Shadow</b></td><td>裝置影子</td><td>用 JSON 文件記錄裝置的「目前狀態」和「期望狀態」</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>DevOps Engineer</b></td><td>DevOps 工程師</td><td>專業級，考自動化部署與維運</td><td><a href="learning.html">學習與認證</a></td></tr>
+<tr><td><b>Dimension</b></td><td>維度</td><td>指標的分類標籤，例如「哪一台機器」</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Direct Connect (DX)</b></td><td>專線連線</td><td>從你的網路到 AWS 的私人實體線路</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>Direct Connect Location</b></td><td>Direct Connect 據點</td><td>AWS 和合作機房接線的地方，你的線要拉到這裡</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>Distribution</b></td><td>分配（發佈）</td><td>你在 CloudFront 建立的一組設定，等於「一個 CDN 服務入口」，會拿到一個 <code>xxxx.cloudfront.net</code> 網址</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>Distribution Key / Style</b></td><td>分配鍵 / 分配方式</td><td>決定一筆資料要放到哪個節點</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>DKIM / SPF / DMARC</b></td><td>寄件者驗證機制</td><td>證明信真的是你寄的、避免被當成偽造信的 DNS 設定（補充）</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>DNS</b></td><td>網域名稱系統</td><td>把名稱翻成 IP 的網路電話簿</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>DNS Validation</b></td><td>DNS 驗證</td><td>在網域的 DNS 設定裡加一筆指定紀錄，證明網域是你的（推薦）</td><td><a href="certificate-manager.html">Certificate Manager 憑證</a></td></tr>
+<tr><td><b>Docker</b></td><td>Docker</td><td>最常見的容器工具</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Docker</b></td><td>Docker</td><td>最常見的容器工具</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Domain</b></td><td>網域</td><td>例如 <code>example.com</code> 這個你買下的名字</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Domain Validated (DV)</b></td><td>網域驗證型憑證</td><td>只驗證「你擁有這個網域」，不驗證公司身分。ACM 發的就是這種</td><td><a href="certificate-manager.html">Certificate Manager 憑證</a></td></tr>
+<tr><td><b>Drift detection</b></td><td>漂移偵測</td><td>檢查有沒有人在 CloudFormation 以外手動改過資源</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Durability</b></td><td>耐久性</td><td>資料「不會遺失」的機率</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>DynamoDB Streams</b></td><td>變更串流</td><td>依序記錄資料表的每一筆變更</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>EB CLI</b></td><td>EB 命令列工具</td><td>在自己電腦上用指令（<code>eb ...</code>）操作 EB 的工具</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>ebextensions</b></td><td>EB 擴充設定</td><td>放在程式碼裡 <code>.ebextensions</code> 資料夾的設定檔，用來客製化環境</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>EBS</b></td><td>彈性區塊儲存</td><td>掛在 EC2 上的網路硬碟，關機資料還在</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>EBS-backed</b></td><td>EBS 支援</td><td>根磁碟是 EBS 的 AMI，開機快、可停機</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>EBS-optimized instance</b></td><td>EBS 最佳化執行個體</td><td>有專用頻寬連到 EBS 的 EC2，讀寫比較穩</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>EC2 Launch Type</b></td><td>EC2 啟動類型</td><td>跑在你自己管理的 EC2 機器上</td><td><a href="fargate.html">Fargate</a></td></tr>
+<tr><td><b>ECR</b></td><td>容器映像檔倉庫</td><td>AWS 代管的 Docker 映像檔儲存庫</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>ECR</b></td><td>容器映像檔倉庫</td><td>存放 Docker 映像檔的 AWS 服務</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>Edge Location</b></td><td>節點位置</td><td>分布更廣的小據點，用來讓 CloudFront 等服務離使用者更近、更快</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>Edge Location</b></td><td>節點（邊緣據點）</td><td>散布在全球、負責快取與回應使用者的機房</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>Edge location</b></td><td>邊緣節點</td><td>AWS 分布在世界各地的據點，讓使用者就近連線</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Egress-Only Internet Gateway</b></td><td>僅輸出網際網路閘道</td><td>IPv6 版的「只出不進」閘道</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Elastic IP</b></td><td>彈性 IP</td><td>固定不變的公開 IP 位址</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Elastic IP (EIP)</b></td><td>彈性 IP</td><td>帳號名下的固定公有 IPv4 位址</td><td><a href="elastic-ip.html">Elastic IP</a></td></tr>
+<tr><td><b>Email Validation</b></td><td>Email 驗證</td><td>AWS 寄信到網域相關信箱，你點連結確認（較麻煩）</td><td><a href="certificate-manager.html">Certificate Manager 憑證</a></td></tr>
+<tr><td><b>Encrypt / Decrypt API</b></td><td>加密 / 解密 API</td><td>把資料交給 KMS 直接加密或解密</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>Endpoint</b></td><td>端點</td><td>每個服務在每個區域的 API 網址，程式要透過它跟 AWS 溝通</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>Endpoint</b></td><td>連線端點</td><td>連資料庫用的網址（DNS 名稱）</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Endpoint</b></td><td>連線端點</td><td>程式連線快取用的網址</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>Engine</b></td><td>資料庫引擎</td><td>你選的資料庫軟體種類，如 MySQL、PostgreSQL</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Engine</b></td><td>引擎</td><td>選用的快取軟體：Memcached、Redis（現在還有 Valkey）</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>ENI (Elastic Network Interface)</b></td><td>彈性網路介面</td><td>虛擬網卡，Lambda 要進入你的 VPC 時會用到</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>Envelope encryption</b></td><td>信封加密</td><td>用資料金鑰加密資料，再用主金鑰加密資料金鑰，像把鑰匙裝進上鎖的信封</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>Environment</b></td><td>環境</td><td>一套實際在跑的資源，例如「測試環境」「正式環境」</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>Ephemeral Storage</b></td><td>暫存儲存空間</td><td>工作執行時用的硬碟空間，工作停了就消失</td><td><a href="fargate.html">Fargate</a></td></tr>
+<tr><td><b>Execution</b></td><td>執行</td><td>狀態機跑一次就叫一次執行，有自己的輸入資料</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>Exponential Backoff</b></td><td>指數退避</td><td>失敗後重試，每次等待時間加倍（例如 1 秒、2 秒、4 秒…），避免一直猛敲</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>Fan-out</b></td><td>扇出</td><td>一則訊息同時複製給很多接收者</td><td><a href="sns.html">SNS 通知推播</a></td></tr>
+<tr><td><b>Fargate Launch Type</b></td><td>Fargate 啟動類型</td><td>不用管機器，AWS 幫你跑</td><td><a href="fargate.html">Fargate</a></td></tr>
+<tr><td><b>Feature</b></td><td>功能模組</td><td>Mobile Hub 中可勾選的一塊功能，例如登入、資料庫</td><td><a href="mobile-hub.html">Mobile Hub（已淘汰）</a></td></tr>
+<tr><td><b>FIFO Queue</b></td><td>先進先出佇列</td><td>保證順序、只處理一次</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>File system</b></td><td>檔案系統</td><td>一個 EFS 就是一個共用磁碟</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>Function</b></td><td>函式</td><td>你上傳的那段程式，加上它的設定（記憶體、逾時時間等）</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>GenerateDataKey API</b></td><td>產生資料金鑰 API</td><td>向 KMS 要一把新的資料金鑰（同時拿到明文版和加密版）</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>Global Tables</b></td><td>全域資料表</td><td>資料自動同步到多個區域</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Glue Data Catalog</b></td><td>Glue 資料目錄</td><td>記錄資料表欄位結構的地方，Athena 會用到</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>Greengrass</b></td><td>Greengrass</td><td>讓 AWS 的運算能力延伸到本地裝置的軟體</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Group</b></td><td>群組</td><td>一組使用者，共用相同權限</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>GSI / LSI</b></td><td>全域 / 本機次要索引</td><td>兩種次要索引，GSI 較常用、較彈性</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Hadoop</b></td><td>Hadoop</td><td>開源的大數據分散處理框架</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>HBase</b></td><td>HBase</td><td>建立在 Hadoop 上的大型資料庫</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>HDFS</b></td><td>Hadoop 分散式檔案系統</td><td>把檔案分散存在叢集各台機器上</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Health check</b></td><td>健康檢查</td><td>定期戳一下後端，看它是否正常</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Health Check</b></td><td>健康檢查</td><td>判斷機器是否正常運作</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Health check</b></td><td>健康檢查</td><td>EB 定期檢查機器和程式是否正常</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>High Availability (HA)</b></td><td>高可用性</td><td>系統在部分故障時仍能持續服務</td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>Hosted Connection</b></td><td>託管連線</td><td>由合作夥伴分一段頻寬給你，可選較小的速度（補充）</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>Hosted zone</b></td><td>代管區域</td><td>某個網域所有 DNS 紀錄的集合，像一本小電話簿</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Hot Partition</b></td><td>熱分割區</td><td>流量集中在少數鍵上，導致某塊分割區過載</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>HVM / PV</b></td><td>硬體虛擬化／半虛擬化</td><td>兩種虛擬化技術，現在只用 HVM</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>IaaS / PaaS / SaaS</b></td><td>基礎設施 / 平台 / 軟體即服務</td><td>雲端服務的三種層次，越往後你要管的越少</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>IAM</b></td><td>身分與存取管理</td><td>AWS 的門禁系統，管帳號和權限</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>IAM</b></td><td>身分與存取管理</td><td>AWS 的權限系統，EKS 用它做登入驗證</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>IAM policy</b></td><td>IAM 政策</td><td>附在使用者或角色上的權限規則</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>IAM User</b></td><td>IAM 使用者</td><td>一個人或一個程式的身分</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Idempotent</b></td><td>冪等</td><td>同一件事用同樣的輸入做很多次，結果都一樣，不會重複扣款之類</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>Image</b></td><td>映像檔</td><td>容器的「安裝包」，執行時變成容器</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Immutable Infrastructure</b></td><td>不可變基礎設施</td><td>伺服器建好後就不再修改；要更新就整台換新的</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Import</b></td><td>匯入</td><td>把在別處買的憑證放進 ACM 管理</td><td><a href="certificate-manager.html">Certificate Manager 憑證</a></td></tr>
+<tr><td><b>In-memory</b></td><td>記憶體內</td><td>資料放在 RAM，不是硬碟，所以非常快</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>Infrastructure as Code (IaC)</b></td><td>基礎設施即程式碼</td><td>用文字檔描述基礎設施，像管理程式一樣管理它</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>Infrastructure as Code (IaC)</b></td><td>基礎設施即程式碼</td><td>用文字檔描述基礎設施，而不是手動點選</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Instance</b></td><td>執行個體</td><td>一台虛擬伺服器</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Instance Metadata</b></td><td>執行個體中繼資料</td><td>EC2 內部可查詢自己資訊（含角色臨時金鑰）的服務</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Instance Metadata Service</b></td><td>執行個體中繼資料服務</td><td>EC2 機器內部可以查詢「我是誰、我在哪個可用區域」的服務</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Instance Store</b></td><td>執行個體儲存</td><td>機器本身的本機硬碟，停機資料就消失</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Instance store-backed</b></td><td>執行個體儲存支援</td><td>根磁碟是本機暫存碟的 AMI，舊式做法</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>Instance Type</b></td><td>執行個體類型</td><td>機型規格，例如 <code>t3.micro</code>、<code>m5.large</code></td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Integration</b></td><td>整合</td><td>API Gateway 背後要把請求轉給誰，例如 Lambda 或某個 HTTP 網址</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Internet Gateway</b></td><td>網際網路閘道</td><td>VPC 通往網際網路的大門</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Invalidation</b></td><td>失效（清除快取）</td><td>強制讓節點丟掉舊副本，下次重新跟源站拿</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>Invocation</b></td><td>呼叫 / 執行一次</td><td>函式被執行一次就叫一次 invocation，也是計費單位之一</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>IOPS</b></td><td>每秒讀寫次數</td><td>Input/Output Operations Per Second，硬碟每秒能處理幾次讀寫，越高越快</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>IoT (Internet of Things)</b></td><td>物聯網</td><td>把各種實體裝置接上網路</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Item</b></td><td>項目</td><td>一筆資料，類似表格的一列</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Job</b></td><td>工作</td><td>一個要執行的任務，例如「轉檔這部影片」</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>Job Definition</b></td><td>工作定義</td><td>工作的「說明書」：用哪個 Docker 映像檔、要幾顆 vCPU、多少記憶體、環境變數、重試策略、IAM 角色等</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>Job Queue</b></td><td>工作佇列</td><td>工作排隊的地方，每個佇列有優先順序，至少連到一個運算環境</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>KCL (Kinesis Client Library)</b></td><td>Kinesis 用戶端函式庫</td><td>幫你寫消費者程式的工具包</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Key</b></td><td>鍵</td><td>物件的完整名字，例如 <code>photos/cat.jpg</code></td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Key Pair</b></td><td>金鑰對</td><td>用 SSH 登入 Linux 機器的鑰匙</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Key policy</b></td><td>金鑰政策</td><td>附在金鑰上的權限規則，決定誰能管理、誰能使用</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>Key rotation</b></td><td>金鑰輪替</td><td>定期更換金鑰的密碼學內容，降低長期使用的風險</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>KMS key（舊稱 CMK, Customer Master Key）</b></td><td>KMS 金鑰 / 主金鑰</td><td>放在 KMS 裡、永遠不離開 KMS 的主鑰匙</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>kubeconfig</b></td><td>kubeconfig 設定檔</td><td>告訴 kubectl 要連哪個叢集、用什麼身分</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>kubectl</b></td><td>kubectl</td><td>操作 Kubernetes 的命令列工具</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>Kubernetes（K8s）</b></td><td>Kubernetes</td><td>開源的容器編排平台</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>Latency-based routing</b></td><td>延遲型路由</td><td>把使用者導向延遲最低的 AWS 區域</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Launch Configuration</b></td><td>啟動組態</td><td>舊版的啟動設定，已不建議使用</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Launch Template</b></td><td>啟動範本</td><td>告訴 ASG 新機器要用哪個 AMI、機型、設定</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Launch Type</b></td><td>啟動類型</td><td>容器跑在哪種後端：Fargate 或 EC2</td><td><a href="fargate.html">Fargate</a></td></tr>
+<tr><td><b>Layer 4 / Layer 7</b></td><td>第 4 層 / 第 7 層</td><td>4 層只看 IP 和連接埠；7 層看得懂 HTTP 網址與標頭</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Leader Node</b></td><td>領導節點</td><td>負責接收查詢、分派工作的「主管」</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Least Privilege</b></td><td>最小權限原則</td><td>只給剛好夠用的權限</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Lifecycle Policy</b></td><td>生命週期政策</td><td>自動把舊檔案搬到便宜的儲存類別或刪除</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Lifecycle rule</b></td><td>生命週期規則</td><td>設定「放幾天後自動轉成較便宜的儲存類別」</td><td><a href="glacier.html">Glacier 封存</a></td></tr>
+<tr><td><b>Listener</b></td><td>監聽器</td><td>負載平衡器在某個連接埠（如 443）上「聽」請求的設定</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Load balancer</b></td><td>負載平衡器</td><td>把請求分給多台伺服器的總機</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Load Balancer</b></td><td>負載平衡器</td><td>把流量分配給多台機器（CLB/ALB/NLB）</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Load Balancer</b></td><td>負載平衡器</td><td>把流量分給多台伺服器，壞掉的自動跳過</td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>Lock-in</b></td><td>綁定</td><td>太依賴某家廠商的專屬服務，以後很難搬走</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>Log Driver</b></td><td>日誌驅動程式</td><td>決定容器的輸出紀錄要送到哪裡</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Log Group</b></td><td>日誌群組</td><td>一組相關日誌的集合，例如某個應用程式的所有日誌</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Log Management</b></td><td>日誌管理</td><td>把各伺服器的日誌集中收集、搜尋、保存</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Log Stream</b></td><td>日誌串流</td><td>日誌群組中，來自單一來源的一串日誌</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Maintenance Window</b></td><td>維護時段</td><td>你指定 AWS 可以進行修補、升級的時段</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Managed Environment</b></td><td>受管運算環境</td><td>AWS 幫你開關、管理機器（推薦）</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>Managed platform updates</b></td><td>受管平台更新</td><td>讓 EB 在指定的維護時段自動更新作業系統與平台</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>Managed Policy</b></td><td>受管政策</td><td>AWS 預先寫好的政策，可直接套用</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Managed Rules</b></td><td>受管規則</td><td>AWS 或資安廠商幫你寫好、會持續更新的規則包</td><td><a href="waf.html">WAF 網頁防火牆</a></td></tr>
+<tr><td><b>MapReduce</b></td><td>MapReduce</td><td>把工作拆小（Map）再彙總（Reduce）的處理方式</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Message</b></td><td>訊息</td><td>佇列裡的一筆資料（一張紙條）</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>Message Attributes</b></td><td>訊息屬性</td><td>附在訊息上的額外欄位，每則訊息最多 10 個</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>Metadata</b></td><td>中繼資料</td><td>附加在物件上的說明資訊</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Metadata</b></td><td>中繼資料</td><td>檔案的「資料的資料」：大小、擁有者、修改時間等</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>Method</b></td><td>方法</td><td>對資源做什麼動作，例如 GET（讀取）、POST（新增）</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Metric</b></td><td>指標</td><td>一個會隨時間變化的數字，例如 CPU 使用率</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Metrics</b></td><td>指標</td><td>數字型的監控資料，例如 CPU 使用率、每秒請求數</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>MFA</b></td><td>多因素驗證</td><td>密碼之外再加一層驗證碼</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Microservices</b></td><td>微服務</td><td>把一個大系統拆成很多小服務各自部署</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Min / Max Size</b></td><td>最小／最大數量</td><td>機器數量的下限和上限</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Mobile Hub</b></td><td>行動中心</td><td>已停止的舊服務，幫 App 組裝 AWS 後端</td><td><a href="mobile-hub.html">Mobile Hub（已淘汰）</a></td></tr>
+<tr><td><b>Mobile Web</b></td><td>行動版網頁</td><td>在手機瀏覽器上打開的網站</td><td><a href="device-farm.html">Device Farm 手機測試</a></td></tr>
+<tr><td><b>Mount</b></td><td>掛載</td><td>把遠端的磁碟接成本機的一個資料夾</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>Mount target</b></td><td>掛載目標</td><td>EFS 在某個子網路裡的連線入口，每個 AZ 建一個</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>MQTT</b></td><td>MQTT 協定</td><td>物聯網最常用的輕量通訊協定，適合網路不穩、裝置效能低的情況</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Multi-AZ</b></td><td>多可用區域部署</td><td>在另一個可用區域放一台同步的備援機，主機壞了自動切換</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Multipart Upload</b></td><td>分段上傳</td><td>把大檔案切成多段平行上傳</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Name server</b></td><td>名稱伺服器</td><td>實際回答 DNS 查詢的伺服器</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Namespace</b></td><td>命名空間</td><td>指標的大分類，例如 <code>AWS/EC2</code></td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>NAT Gateway</b></td><td>NAT 閘道</td><td>讓私有子網路的機器「只能主動連出去」上網，外面連不進來</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>NAT Gateway</b></td><td>NAT 閘道</td><td>讓私有子網路的主機能連到網際網路的設備</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>Network ACL</b></td><td>網路存取控制清單</td><td>綁在子網路上的另一層防火牆規則</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Network Policy</b></td><td>網路政策</td><td>規定哪些 Pod 可以互相連線</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>NFS</b></td><td>網路檔案系統</td><td>Network File System，Linux 常用的網路共用資料夾協定</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>Node</b></td><td>節點</td><td>一台快取機器</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>Node</b></td><td>節點</td><td>實際跑容器的機器（通常是 EC2）</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>Node Type</b></td><td>節點類型</td><td>機器規格，決定記憶體大小與效能</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>NS record</b></td><td>名稱伺服器紀錄</td><td>指出「這個網域由哪幾台 DNS 伺服器負責回答」</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>NTP</b></td><td>網路時間協定</td><td>讓伺服器時鐘自動校正的機制</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Object</b></td><td>物件</td><td>一個檔案</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>On-Demand / Spot / Reserved</b></td><td>隨需／Spot／預留</td><td>三種計價方式</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>OpenAPI / Swagger</b></td><td>OpenAPI 規格</td><td>一種描述 API 的標準格式，可用工具自動產生程式碼或文件</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Option Group</b></td><td>選項群組</td><td>額外功能的開關（例如某些引擎的外掛功能）</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Origin</b></td><td>源站</td><td>真正存放原始內容的地方，例如 S3 或你的網站伺服器</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>Outage</b></td><td>服務中斷</td><td>服務停擺的事件</td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>Output</b></td><td>輸出</td><td>堆疊建好後對外公布的值，例如資料庫的位址</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>PaaS</b></td><td>平台即服務</td><td>你只管程式，底下的伺服器平台由服務商處理</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>Packer</b></td><td>Packer</td><td>自動建立 AMI 的開源工具</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>Parallel</b></td><td>平行</td><td>同時執行好幾條分支</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>Parameter</b></td><td>參數</td><td>建立堆疊時才填的值，例如環境名稱、機器大小</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Parameter Group</b></td><td>參數群組</td><td>資料庫設定值的集合（像設定檔），RDS 不讓你直接改設定檔，要透過它</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Parameter Group</b></td><td>參數群組</td><td>一組資料庫設定值</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Partition</b></td><td>分割區</td><td>DynamoDB 在背後把資料切成很多塊分散存放</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Partition Key</b></td><td>分區鍵</td><td>決定資料要進哪個分片，同一個鍵會進同一個分片（補充）</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Partition Key（Hash Key）</b></td><td>分割區索引鍵</td><td>主鍵的第一部分，決定資料存在哪個分割區</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Partner</b></td><td>合作夥伴</td><td>已經跟 AWS 接好線的電信或機房業者，透過他們申請比較快</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>Peering</b></td><td>對接 / 互連</td><td>把兩個網路接起來，讓彼此可以互相連線</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>Performance mode</b></td><td>效能模式</td><td>General Purpose 或 Max I/O</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>Pets vs Cattle</b></td><td>寵物 vs 牛</td><td>伺服器應該可以隨時替換，而不是細心照顧的唯一個體</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Platform</b></td><td>平台</td><td>語言與執行環境的組合，例如「Python 3.x on Amazon Linux」</td><td><a href="elastic-beanstalk.html">Elastic Beanstalk</a></td></tr>
+<tr><td><b>Pod</b></td><td>Pod</td><td>Kubernetes 最小的執行單位，裡面有一個或多個容器</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>Point-In-Time Restore（PITR）</b></td><td>時間點還原</td><td>把資料庫還原到過去某一秒的狀態</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Policy</b></td><td>政策</td><td>用 JSON 寫的權限規則</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Policy</b></td><td>政策</td><td>JSON 格式的授權規則，決定裝置能對哪些主題發佈或訂閱</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Pre-warming</b></td><td>預熱</td><td>事先讓負載平衡器擴大規模，以應付即將到來的大流量</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Prefix</b></td><td>前綴</td><td>key 的開頭部分，看起來像資料夾，例如 <code>photos/</code></td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Presigned URL</b></td><td>預先簽章網址</td><td>有時效的臨時下載/上傳連結（補充）</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Primary (Master) Node</b></td><td>主節點</td><td>負責分派、協調工作的機器</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Primary Key</b></td><td>主鍵</td><td>用來找到每筆資料的唯一編號</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>PrivateLink</b></td><td>PrivateLink（私有連線）</td><td>VPC 端點背後的技術，可私下連到 AWS 服務或別人提供的服務</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Producer</b></td><td>生產者</td><td>把訊息放進佇列的程式</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>Producer</b></td><td>生產者</td><td>把資料放進串流的程式或裝置</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Protocol</b></td><td>協定</td><td>訂閱者接收的方式：Email、SMS、SQS、HTTP/S、Lambda 等</td><td><a href="sns.html">SNS 通知推播</a></td></tr>
+<tr><td><b>Provisioned Concurrency</b></td><td>預置並行</td><td>花錢讓 AWS 先幫你準備好一定數量的暖環境，消除冷啟動</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>Provisioned IOPS</b></td><td>預先配置的 IOPS</td><td>付錢「保證」某個 IOPS 水準</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>Provisioned IOPS</b></td><td>佈建 IOPS</td><td>花錢保證硬碟每秒讀寫次數，效能更穩定</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Proxy Protocol</b></td><td>代理協定</td><td>在 TCP 層傳遞使用者真實 IP 的方法</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Pub/Sub</b></td><td>發佈 / 訂閱</td><td>傳送方對某個主題發訊息，訂閱該主題的人都收得到</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Public / Private AMI</b></td><td>公開／私人 AMI</td><td>所有人可用，或只有自己可用</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>Public / Private hosted zone</b></td><td>公有 / 私有代管區域</td><td>公有的全世界都查得到；私有的只有指定 VPC 內查得到</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Public / Private subnet</b></td><td>公有 / 私有子網路</td><td>有路由通往網際網路閘道的是公有，沒有的是私有</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Public IP</b></td><td>公有 IP</td><td>網際網路上看得到的 IP</td><td><a href="elastic-ip.html">Elastic IP</a></td></tr>
+<tr><td><b>Publisher</b></td><td>發布者</td><td>把訊息送到主題的程式或服務</td><td><a href="sns.html">SNS 通知推播</a></td></tr>
+<tr><td><b>Pull Model</b></td><td>拉取模式</td><td>消費者主動去佇列拿訊息，而不是佇列推給它</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>Push Model</b></td><td>推送模式</td><td>SNS 主動把訊息送給訂閱者</td><td><a href="sns.html">SNS 通知推播</a></td></tr>
+<tr><td><b>QoS (Quality of Service)</b></td><td>服務品質等級</td><td>MQTT 中「保證送達」的等級：0、1、2</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Query String</b></td><td>查詢字串</td><td>網址中 <code>?</code> 後面的部分，例如 <code>style.css?v=2</code></td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>Queue</b></td><td>佇列</td><td>訊息排隊的地方</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>RAID</b></td><td>磁碟陣列</td><td>把多顆硬碟組合起來，提高速度或安全性</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>Rate-based Rule</b></td><td>頻率限制規則</td><td>同一個 IP 在一段時間內請求太多次就擋</td><td><a href="waf.html">WAF 網頁防火牆</a></td></tr>
+<tr><td><b>re:Invent / Summit</b></td><td>AWS 大型活動</td><td>AWS 每年的大型研討會與各地的高峰會</td><td><a href="learning.html">學習與認證</a></td></tr>
+<tr><td><b>Read Replica</b></td><td>讀取複本</td><td>一份唯讀的資料庫副本，用來分擔「讀」的查詢</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Real Device</b></td><td>真實裝置</td><td>真的手機或平板，不是模擬器</td><td><a href="device-farm.html">Device Farm 手機測試</a></td></tr>
+<tr><td><b>Record</b></td><td>紀錄</td><td>電話簿裡的一行，例如「www 對應到某 IP」</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Record</b></td><td>資料紀錄</td><td>放進串流的一筆資料</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Redundancy</b></td><td>備援 / 冗餘</td><td>多準備一份，壞了有替補</td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>Region</b></td><td>區域</td><td>AWS 在世界各地的一個地理位置（例如東京、新加坡），彼此獨立</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>Region</b></td><td>區域</td><td>AWS 在世界各地的資料中心群，例如東京、新加坡</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Region</b></td><td>區域</td><td>一個地理位置的 AWS 資料中心群</td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>Region</b></td><td>區域</td><td>AWS 的地理區域，KMS 金鑰預設只能在建立它的區域使用</td><td><a href="kms.html">KMS 金鑰管理</a></td></tr>
+<tr><td><b>Region</b></td><td>區域</td><td>AWS 在世界各地的資料中心群，例如 us-east-1（維吉尼亞北部）</td><td><a href="certificate-manager.html">Certificate Manager 憑證</a></td></tr>
+<tr><td><b>Registry</b></td><td>登錄檔（名冊）</td><td>記錄所有裝置資料的地方</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Release</b></td><td>釋放</td><td>把 Elastic IP 還給 AWS，之後就不是你的了</td><td><a href="elastic-ip.html">Elastic IP</a></td></tr>
+<tr><td><b>Release</b></td><td>發行版本</td><td>EMR 的版本號，決定裡面各軟體的版本</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Remote Access</b></td><td>遠端存取</td><td>透過瀏覽器即時操作一支真實裝置</td><td><a href="device-farm.html">Device Farm 手機測試</a></td></tr>
+<tr><td><b>Renewal</b></td><td>續約</td><td>憑證到期前換發新的</td><td><a href="certificate-manager.html">Certificate Manager 憑證</a></td></tr>
+<tr><td><b>ReplaceUnhealthy</b></td><td>替換不健康機器</td><td>ASG 自動替換故障機器的功能</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Replication</b></td><td>複寫</td><td>Redis 可以有主節點與複本節點，提高可用性</td><td><a href="elasticache.html">ElastiCache 快取</a></td></tr>
+<tr><td><b>Resolution</b></td><td>解析度</td><td>資料點的時間間隔，例如 1 分鐘一筆</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Resource</b></td><td>資源</td><td>API 裡的一個路徑，例如 <code>/users</code></td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Resource</b></td><td>資源</td><td>範本中的一個 AWS 東西，例如一台 EC2、一個 S3 bucket</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>REST / RPC</b></td><td>REST 風格 / RPC 風格</td><td>兩種設計 API 的方式：REST 以「資源」為中心，RPC 以「動作」為中心</td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Retention Period</b></td><td>保留期間</td><td>資料在串流裡可以保存多久（補充）</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Retrieval</b></td><td>取回</td><td>把封存的資料「解凍」出來，才能下載</td><td><a href="glacier.html">Glacier 封存</a></td></tr>
+<tr><td><b>Retrieval tier</b></td><td>取回速度等級</td><td>Expedited（加急）、Standard（標準）、Bulk（大量）三種，越快越貴</td><td><a href="glacier.html">Glacier 封存</a></td></tr>
+<tr><td><b>Role</b></td><td>角色</td><td>可以被「暫時扮演」的身分，常給 EC2、Lambda 用</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Root User</b></td><td>根使用者</td><td>註冊 AWS 時的那個 email 帳號，權限無限大，平常不要用</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Route 53 alias</b></td><td>Route 53 別名紀錄</td><td>讓網域直接指向 AWS 資源（如負載平衡器），不用寫死 IP</td><td><a href="elastic-ip.html">Elastic IP</a></td></tr>
+<tr><td><b>Route table</b></td><td>路由表</td><td>決定封包要往哪裡送的規則表</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Routing policy</b></td><td>路由政策</td><td>決定回答哪個結果的規則，例如延遲型、地理型、容錯移轉</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>Rule</b></td><td>規則</td><td>類似 SQL 的語法，篩選訊息並轉送到其他 AWS 服務</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Rule</b></td><td>規則</td><td>一條判斷條件，例如「來源 IP 在黑名單中」</td><td><a href="waf.html">WAF 網頁防火牆</a></td></tr>
+<tr><td><b>Rule Group</b></td><td>規則群組</td><td>好幾條規則打包在一起，可以重複使用</td><td><a href="waf.html">WAF 網頁防火牆</a></td></tr>
+<tr><td><b>Runtime</b></td><td>執行環境語言</td><td>你的程式用什麼語言跑，例如 Python、Node.js、Java</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>SAM</b></td><td>無伺服器應用程式模型</td><td>CloudFormation 的簡化寫法，專門給 Lambda 等無伺服器應用</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>SAM (Serverless Application Model)</b></td><td>無伺服器應用程式模型</td><td>AWS 推出的簡化版 CloudFormation 寫法，專門用來部署無伺服器應用</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>Sandbox</b></td><td>沙箱模式</td><td>新帳號的預設限制模式，只能寄給已驗證的地址（補充）</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>Scale Out / Scale In</b></td><td>擴展／縮減</td><td>增加機器／減少機器</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Scaling Policy</b></td><td>擴展政策</td><td>什麼情況下要加或減機器的規則</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>SDK</b></td><td>軟體開發套件</td><td>各種程式語言的官方函式庫，幫你包裝好 API 呼叫</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>SDK</b></td><td>開發套件</td><td>讓 App 程式方便呼叫 AWS 服務的程式庫</td><td><a href="mobile-hub.html">Mobile Hub（已淘汰）</a></td></tr>
+<tr><td><b>Secondary Index</b></td><td>次要索引</td><td>讓你用主鍵以外的欄位來查資料</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Security Group</b></td><td>安全群組</td><td>EC2 的防火牆規則</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Security group</b></td><td>安全群組</td><td>綁在機器上的虛擬防火牆，預設全部拒絕，只放行你允許的</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Sequence Number</b></td><td>序號</td><td>每筆資料進入時拿到的唯一編號，用來排序</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Serverless</b></td><td>無伺服器</td><td>不用自己管伺服器的服務模式</td><td><a href="fargate.html">Fargate</a></td></tr>
+<tr><td><b>Service</b></td><td>服務</td><td>讓指定數量的工作一直維持在執行狀態，掛了自動補</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Service</b></td><td>服務</td><td>給一組 Pod 一個固定的連線入口</td><td><a href="eks.html">EKS (Kubernetes)</a></td></tr>
+<tr><td><b>Service Limit / Quota</b></td><td>服務限制 / 配額</td><td>每個帳號能用的資源上限，避免意外花大錢</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>Service role</b></td><td>服務角色</td><td>QuickSight 用來存取你其他 AWS 資源的 IAM 角色</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>Shard</b></td><td>分片</td><td>串流的「車道」，車道越多容量越大</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>Shared Responsibility Model</b></td><td>共同責任模型</td><td>資安責任一部分歸 AWS（機房、硬體），一部分歸你（設定、資料、帳號）</td><td><a href="general.html">AWS 總覽</a></td></tr>
+<tr><td><b>Single Point of Failure (SPOF)</b></td><td>單點故障</td><td>只要它壞了，整個系統就停的元件</td><td><a href="high-availability.html">高可用性設計</a></td></tr>
+<tr><td><b>Site-to-Site VPN</b></td><td>站對站 VPN</td><td>透過網際網路建立的加密通道，Direct Connect 的便宜替代或備援方案</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>SLA</b></td><td>服務水準協議</td><td>AWS 承諾的可用時間，達不到會補償</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>Slice</b></td><td>切片</td><td>運算節點內再細分的工作單位</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>SMTP</b></td><td>簡單郵件傳輸協定</td><td>寄電子郵件的標準方式</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>SMTP Credentials</b></td><td>SMTP 憑證</td><td>用 SMTP 寄信時要用的帳號密碼，<strong>和 AWS API 金鑰不同</strong></td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>SMTP Endpoint</b></td><td>SMTP 端點</td><td>SES 接收你寄件請求的伺服器位址</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>SMTP Relay</b></td><td>SMTP 中繼</td><td>幫你轉送郵件的中間伺服器</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>Snapshot</b></td><td>快照</td><td>某個時間點的硬碟備份，存在 S3</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>Snapshot</b></td><td>快照</td><td>硬碟某一刻的備份，自訂 AMI 就是用快照做的</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>Snapshot</b></td><td>快照</td><td>手動拍下的一份完整備份</td><td><a href="rds.html">RDS 關聯式資料庫</a></td></tr>
+<tr><td><b>Snapshot</b></td><td>快照</td><td>整個叢集某個時間點的備份</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>SNI</b></td><td>伺服器名稱指示</td><td>Server Name Indication，讓同一個 IP 依網域提供不同憑證</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>SNI (Server Name Indication)</b></td><td>伺服器名稱指示</td><td>HTTPS 的一個擴充功能，讓多個網站共用同一個 IP 也能各自使用憑證</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>SNS</b></td><td>簡單通知服務</td><td>用來寄 email、簡訊等通知</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Solutions Architect</b></td><td>解決方案架構師</td><td>考你怎麼「設計」系統架構，最熱門的認證路線</td><td><a href="learning.html">學習與認證</a></td></tr>
+<tr><td><b>Sort Key</b></td><td>排序鍵</td><td>決定資料在磁碟上的排列順序，影響查詢速度</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Sort Key（Range Key）</b></td><td>排序索引鍵</td><td>主鍵的第二部分（可選），同一個分割區鍵下的資料依它排序</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Spark</b></td><td>Spark</td><td>速度更快的開源大數據處理引擎</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Specialty</b></td><td>專門認證</td><td>針對資安、網路等單一領域</td><td><a href="learning.html">學習與認證</a></td></tr>
+<tr><td><b>SPICE</b></td><td>SPICE 記憶體引擎</td><td>QuickSight 內建的高速記憶體資料儲存，把資料載入後查詢更快</td><td><a href="quicksight.html">QuickSight 報表</a></td></tr>
+<tr><td><b>Spot Instance</b></td><td>Spot 執行個體</td><td>AWS 的閒置機器，很便宜但可能隨時被收回</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>Spot Instance</b></td><td>Spot 執行個體</td><td>用 AWS 閒置資源、價格便宜很多，但隨時可能被收回的主機</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>SQL Injection</b></td><td>SQL 注入</td><td>在輸入欄位偷塞資料庫指令的攻擊</td><td><a href="waf.html">WAF 網頁防火牆</a></td></tr>
+<tr><td><b>SSL/TLS Certificate</b></td><td>SSL/TLS 憑證</td><td>證明網站身分、讓連線加密的電子文件</td><td><a href="certificate-manager.html">Certificate Manager 憑證</a></td></tr>
+<tr><td><b>SSL/TLS termination</b></td><td>SSL 卸載</td><td>由負載平衡器解開 HTTPS 加密，後端只處理一般 HTTP</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Stack</b></td><td>堆疊</td><td>依一份範本建立出來的一整組資源</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Stack policy</b></td><td>堆疊政策</td><td>規定更新時哪些資源不准被改或被刪</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>StackSets</b></td><td>堆疊集</td><td>把同一個堆疊一次部署到多個帳號或多個區域</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Stage</b></td><td>階段</td><td>API 的一個部署環境，例如 <code>dev</code>、<code>prod</code></td><td><a href="api-gateway.html">API Gateway</a></td></tr>
+<tr><td><b>Standard Queue</b></td><td>標準佇列</td><td>至少送達一次、不保證順序，吞吐量很高</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>State</b></td><td>狀態</td><td>程式執行中需要保存的資料，例如使用者上傳的檔案、交易紀錄</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>State</b></td><td>狀態 / 步驟</td><td>流程圖上的一個方塊</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>State machine</b></td><td>狀態機</td><td>整張流程圖，定義了有哪些步驟、怎麼串接</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>State transition</b></td><td>狀態轉換</td><td>從一個步驟走到下一個步驟，標準流程以此計費</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>Stateless</b></td><td>無狀態</td><td>機器本身不保存重要資料，可隨時替換</td><td><a href="auto-scaling.html">Auto Scaling 自動擴展</a></td></tr>
+<tr><td><b>Step</b></td><td>步驟</td><td>提交給 EMR 叢集的一個工作</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Storage Class</b></td><td>儲存類別</td><td>不同價格與存取速度的方案，例如標準、不常存取</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Storage class</b></td><td>儲存類別</td><td>S3 物件的「存放等級」，決定價格與取用速度</td><td><a href="glacier.html">Glacier 封存</a></td></tr>
+<tr><td><b>Stream</b></td><td>串流</td><td>一條持續流動的資料輸送帶</td><td><a href="kinesis.html">Kinesis 串流資料</a></td></tr>
+<tr><td><b>STS</b></td><td>安全權杖服務</td><td>發放臨時金鑰的服務</td><td><a href="security-iam.html">IAM 安全與權限</a></td></tr>
+<tr><td><b>Subnet</b></td><td>子網路</td><td>VPC 裡切出的一小段網路，只屬於一個可用區域</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Subscriber</b></td><td>訂閱者</td><td>接收主題訊息的對象</td><td><a href="sns.html">SNS 通知推播</a></td></tr>
+<tr><td><b>Subscription</b></td><td>訂閱</td><td>把日誌即時轉送到 Lambda 等服務</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Subscription</b></td><td>訂閱</td><td>「誰」用「什麼方式」收某個主題的設定</td><td><a href="sns.html">SNS 通知推播</a></td></tr>
+<tr><td><b>SysOps Administrator</b></td><td>系統維運管理員</td><td>考你怎麼「維運」系統：監控、備份、排錯</td><td><a href="learning.html">學習與認證</a></td></tr>
+<tr><td><b>Table</b></td><td>資料表</td><td>存放資料的地方</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Tag</b></td><td>標籤</td><td>貼在資源上的「鍵＝值」小標籤，例如 <code>env=prod</code></td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>Tag</b></td><td>標籤</td><td>貼在資源上的標記，例如版本號</td><td><a href="ami.html">AMI 機器映像檔</a></td></tr>
+<tr><td><b>Target group</b></td><td>目標群組</td><td>ALB/NLB 把請求送去的一組後端（EC2、IP、容器、Lambda）</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>Task</b></td><td>任務</td><td>真正「做事」的步驟，常常是呼叫一個 Lambda</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>Task</b></td><td>工作</td><td>依照工作定義實際跑起來的一組容器</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Task</b></td><td>工作</td><td>ECS 裡一組一起執行的容器</td><td><a href="fargate.html">Fargate</a></td></tr>
+<tr><td><b>Task Definition</b></td><td>工作定義</td><td>一份說明書：要跑哪個映像檔、給多少 CPU / 記憶體、開哪些連接埠</td><td><a href="ecs.html">ECS 容器服務</a></td></tr>
+<tr><td><b>Task Node</b></td><td>任務節點</td><td>只負責運算、不存資料，適合用 Spot 執行個體來省錢</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Template</b></td><td>範本</td><td>JSON 或 YAML 檔，描述要建立哪些資源</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Termination Protection</b></td><td>終止保護</td><td>防止誤刪重要機器的開關</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>Termination protection</b></td><td>終止保護</td><td>開啟後堆疊不能被直接刪除</td><td><a href="cloudformation.html">CloudFormation 基礎設施即程式碼</a></td></tr>
+<tr><td><b>Test Framework</b></td><td>測試框架</td><td>寫自動化測試用的工具，例如 Appium、Espresso、XCTest</td><td><a href="device-farm.html">Device Farm 手機測試</a></td></tr>
+<tr><td><b>Test Run</b></td><td>測試執行</td><td>一次在一組裝置上跑完測試的過程</td><td><a href="device-farm.html">Device Farm 手機測試</a></td></tr>
+<tr><td><b>Thing Type</b></td><td>物件類型</td><td>一組可共用的裝置描述與設定範本</td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Threshold</b></td><td>門檻</td><td>警報的紅線數值</td><td><a href="cloudwatch.html">CloudWatch 監控</a></td></tr>
+<tr><td><b>Throttling</b></td><td>節流</td><td>你呼叫太頻繁，AWS 暫時拒絕你的請求</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>Throughput</b></td><td>傳輸量</td><td>每秒能搬多少資料，例如 MiB/s</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>Throughput</b></td><td>傳輸量</td><td>每秒能讀寫多少資料</td><td><a href="efs.html">EFS 共享檔案系統</a></td></tr>
+<tr><td><b>Throughput（RCU / WCU）</b></td><td>吞吐量（讀取 / 寫入容量單位）</td><td>每秒能處理多少讀寫，影響費用</td><td><a href="dynamodb.html">DynamoDB</a></td></tr>
+<tr><td><b>Topic</b></td><td>主題</td><td>訊息的發送頻道，像一個群組</td><td><a href="sns.html">SNS 通知推播</a></td></tr>
+<tr><td><b>Topic</b></td><td>主題</td><td>訊息的「頻道名稱」，例如 <code>home/livingroom/temp</code></td><td><a href="iot.html">IoT 物聯網</a></td></tr>
+<tr><td><b>Trigger / Event source</b></td><td>觸發來源</td><td>讓函式開始執行的事件，例如 S3 上傳、API 呼叫</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>TTL</b></td><td>存活時間</td><td>DNS 答案可以被快取多久</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+<tr><td><b>TTL (Time To Live)</b></td><td>存活時間</td><td>快取副本可以放多久，過期後要回源站確認</td><td><a href="cloudfront.html">CloudFront 內容傳遞</a></td></tr>
+<tr><td><b>Twelve-Factor App</b></td><td>十二要素應用程式</td><td>Heroku 提出的 12 條部署應用程式的最佳實務</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>Unmanaged Environment</b></td><td>非受管運算環境</td><td>機器由你自己管理</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>Unmetered Plan</b></td><td>不計量方案</td><td>付固定月費，在一定範圍內不限使用時間</td><td><a href="device-farm.html">Device Farm 手機測試</a></td></tr>
+<tr><td><b>User Data</b></td><td>使用者資料</td><td>開機時自動執行的設定腳本</td><td><a href="ec2.html">EC2 虛擬機器</a></td></tr>
+<tr><td><b>UTC</b></td><td>世界協調時間</td><td>全球統一的標準時間，不受夏令時間影響</td><td><a href="managing-servers.html">管理伺服器與應用</a></td></tr>
+<tr><td><b>VACUUM</b></td><td>整理空間</td><td>刪除或更新資料後，回收空間並重新排序</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>Vault</b></td><td>保管庫</td><td>舊版獨立 Glacier 服務存放封存檔的地方</td><td><a href="glacier.html">Glacier 封存</a></td></tr>
+<tr><td><b>vCPU</b></td><td>虛擬 CPU</td><td>分配給工作的運算能力單位</td><td><a href="fargate.html">Fargate</a></td></tr>
+<tr><td><b>vCPU</b></td><td>虛擬 CPU</td><td>雲端機器的 CPU 單位</td><td><a href="batch.html">Batch 批次運算</a></td></tr>
+<tr><td><b>Verified Identity</b></td><td>已驗證身分</td><td>你證明自己擁有的寄件網域或電子郵件地址（補充）</td><td><a href="ses.html">SES 寄信服務</a></td></tr>
+<tr><td><b>Version / Alias</b></td><td>版本 / 別名</td><td>版本是某一刻程式的快照；別名是指向某版本的「標籤」，例如 <code>prod</code></td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>Versioning</b></td><td>版本控制</td><td>保留同一個檔案的歷史版本</td><td><a href="s3.html">S3 物件儲存</a></td></tr>
+<tr><td><b>Virtual Interface (VIF)</b></td><td>虛擬介面</td><td>在專線上切出的「邏輯通道」，例如一條通往 VPC、一條通往 S3 等公開服務（補充）</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>Visibility Timeout</b></td><td>可見性逾時</td><td>訊息被拿走後，暫時對其他消費者「隱形」的時間</td><td><a href="sqs.html">SQS 訊息佇列</a></td></tr>
+<tr><td><b>Volume</b></td><td>磁碟區</td><td>一顆 EBS 硬碟</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>Volume type</b></td><td>磁碟區類型</td><td>硬碟種類，例如 gp2、gp3、io1、io2、st1、sc1</td><td><a href="ebs.html">EBS 區塊儲存</a></td></tr>
+<tr><td><b>VPC</b></td><td>虛擬私有雲</td><td>你在 AWS 上專屬的虛擬網路</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>VPC</b></td><td>虛擬私有雲</td><td>你在 AWS 上的私人網路</td><td><a href="directconnect.html">Direct Connect 專線</a></td></tr>
+<tr><td><b>VPC Endpoint</b></td><td>VPC 端點</td><td>讓 VPC 內的資源不經網際網路，直接連到 AWS 服務</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>VPC Flow Logs</b></td><td>VPC 流量日誌</td><td>記錄 VPC 內網路流量的日誌</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>VPC Peering</b></td><td>VPC 對等連線</td><td>讓兩個 VPC 互相連通</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>VPN</b></td><td>虛擬私人網路</td><td>透過加密通道，從外部安全地連進私有網路</td><td><a href="vpc.html">VPC 網路與安全群組</a></td></tr>
+<tr><td><b>Wait</b></td><td>等待</td><td>暫停一段時間或等到某個時間點</td><td><a href="step-functions.html">Step Functions 流程</a></td></tr>
+<tr><td><b>Waiter</b></td><td>等待器</td><td>Boto3 的功能，幫你「等到某件事完成」再繼續，例如等機器開好</td><td><a href="managing-aws.html">管理 AWS 的工具</a></td></tr>
+<tr><td><b>Warm container</b></td><td>暖容器</td><td>剛用過、還保留著的執行環境，再次呼叫會很快</td><td><a href="lambda.html">Lambda 無伺服器函式</a></td></tr>
+<tr><td><b>Web ACL</b></td><td>Web 存取控制清單</td><td>一整組規則的集合，掛在 CloudFront 或 ALB 上</td><td><a href="waf.html">WAF 網頁防火牆</a></td></tr>
+<tr><td><b>Wildcard Certificate</b></td><td>萬用字元憑證</td><td>像 <code>*.example.com</code> 這樣，一張憑證涵蓋同一層的所有子網域</td><td><a href="certificate-manager.html">Certificate Manager 憑證</a></td></tr>
+<tr><td><b>WLM (Workload Management)</b></td><td>工作負載管理</td><td>設定不同查詢的排隊與資源分配規則</td><td><a href="redshift.html">Redshift 資料倉儲</a></td></tr>
+<tr><td><b>X-Forwarded-For</b></td><td>轉送來源標頭</td><td>負載平衡器在 HTTP 標頭裡告訴後端「真正的使用者 IP」</td><td><a href="load-balancers.html">負載平衡器</a></td></tr>
+<tr><td><b>XSS</b></td><td>跨站腳本攻擊</td><td>在網頁中塞入惡意腳本的攻擊</td><td><a href="waf.html">WAF 網頁防火牆</a></td></tr>
+<tr><td><b>YARN</b></td><td>YARN</td><td>Hadoop 的資源管理員，決定哪個工作用哪些機器</td><td><a href="emr.html">EMR 大數據</a></td></tr>
+<tr><td><b>Zone file</b></td><td>區域檔</td><td>DNS 紀錄的標準匯出格式</td><td><a href="route53.html">Route 53 網域名稱</a></td></tr>
+</tbody></table></div></main>
+  <aside class="toc empty"></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

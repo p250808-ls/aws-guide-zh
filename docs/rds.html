@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDS 關聯式資料庫｜AWS 白話自學指南</title>
+<meta name="description" content="RDS 讓你在 AWS 上「租一台別人幫你顧好的資料庫」，安裝、備份、修補、故障切換都由 AWS 處理，你只管用。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="rds">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="active">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第四站：資料庫與儲存</div>
+  <h1 class="page-title"><span class="ico">🗄️</span>RDS：AWS 代管的關聯式資料庫</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> RDS 讓你在 AWS 上「租一台別人幫你顧好的資料庫」，安裝、備份、修補、故障切換都由 AWS 處理，你只管用。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>RDS（Relational Database Service，關聯式資料庫服務）是 AWS 的「代管資料庫」。所謂關聯式資料庫，就是用表格（資料表）存資料、用 SQL 語言查詢的那一種，例如 MySQL、PostgreSQL、SQL Server、Oracle。</p>
+<p>如果你自己在一台 EC2 虛擬機器上裝資料庫，你要自己負責：安裝軟體、設定備份、更新版本、機器壞了要救、硬碟滿了要加。RDS 把這些「顧機器」的工作都包了，你只要在網頁上點幾下，就有一個能連線的資料庫。</p>
+<p><strong>生活比喻：</strong> 自己架資料庫像是「自己養一台車」——加油、保養、換輪胎都要自己來。RDS 像是「長租車」——你只管開，保養、故障換車都由租車公司處理。代價是：車子不能隨便改裝（有些進階設定和權限 RDS 不讓你動）。</p>
+<p>RDS 支援的資料庫引擎（Database Engine）：</p>
+<ul>
+<li><a href="https://aws.amazon.com/rds/mysql/">MySQL</a></li>
+<li><a href="https://aws.amazon.com/rds/mariadb/">MariaDB</a>（MySQL 的社群分支）</li>
+<li><a href="https://aws.amazon.com/rds/postgresql/">PostgreSQL</a></li>
+<li><a href="https://aws.amazon.com/rds/sqlserver/">Microsoft SQL Server</a></li>
+<li><a href="https://aws.amazon.com/rds/oracle/">Oracle</a></li>
+<li><a href="https://aws.amazon.com/rds/aurora/">Aurora</a>：AWS 自己開發的資料庫，分成「相容 MySQL」和「相容 PostgreSQL」兩種</li>
+</ul>
+<p>RDS 內建<a href="http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html">高可用與故障切換（Multi-AZ）</a>：在另一個可用區域放一台備援資料庫，主機掛了會自動切過去。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>網站、App 需要一個傳統 SQL 資料庫（會員資料、訂單、文章……）。</li>
+<li>你不想自己處理備份、修補、故障切換。</li>
+<li>你想要「按幾下就有讀取複本（Read Replica）」來分擔查詢量。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>需要資料庫主機的 root 權限、要裝 RDS 不支援的擴充套件 → 自己在 EC2 上架，或看看 RDS Custom（見「這幾年的變化」）。</li>
+<li>資料是「鍵值對（Key-Value）」、要求極高擴充性 → 考慮 DynamoDB。</li>
+<li>只是要暫存運算結果、加速讀取 → 考慮 ElastiCache。</li>
+<li>想要代管的 MongoDB 或 Cassandra → 原文建議第三方服務；現在 AWS 也有自家的相容服務（見「這幾年的變化」）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DB Instance</td>
+<td>資料庫執行個體</td>
+<td>一台跑資料庫的「機器」，RDS 的基本單位</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>資料庫引擎</td>
+<td>你選的資料庫軟體種類，如 MySQL、PostgreSQL</td>
+</tr>
+<tr>
+<td>Multi-AZ</td>
+<td>多可用區域部署</td>
+<td>在另一個可用區域放一台同步的備援機，主機壞了自動切換</td>
+</tr>
+<tr>
+<td>Read Replica</td>
+<td>讀取複本</td>
+<td>一份唯讀的資料庫副本，用來分擔「讀」的查詢</td>
+</tr>
+<tr>
+<td>Parameter Group</td>
+<td>參數群組</td>
+<td>資料庫設定值的集合（像設定檔），RDS 不讓你直接改設定檔，要透過它</td>
+</tr>
+<tr>
+<td>Option Group</td>
+<td>選項群組</td>
+<td>額外功能的開關（例如某些引擎的外掛功能）</td>
+</tr>
+<tr>
+<td>Automated Backup</td>
+<td>自動備份</td>
+<td>RDS 每天自動備份，並保留交易紀錄</td>
+</tr>
+<tr>
+<td>Point-In-Time Restore（PITR）</td>
+<td>時間點還原</td>
+<td>把資料庫還原到過去某一秒的狀態</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>快照</td>
+<td>手動拍下的一份完整備份</td>
+</tr>
+<tr>
+<td>Maintenance Window</td>
+<td>維護時段</td>
+<td>你指定 AWS 可以進行修補、升級的時段</td>
+</tr>
+<tr>
+<td>Endpoint</td>
+<td>連線端點</td>
+<td>連資料庫用的網址（DNS 名稱）</td>
+</tr>
+<tr>
+<td>Provisioned IOPS</td>
+<td>佈建 IOPS</td>
+<td>花錢保證硬碟每秒讀寫次數，效能更穩定</td>
+</tr>
+<tr>
+<td>Aurora Cluster</td>
+<td>Aurora 叢集</td>
+<td>一台寫入主機加上多台讀取複本，共用同一份儲存空間</td>
+</tr>
+</tbody></table>
+</div><h2 id="先看全貌-各引擎怎麼選"><a class="anchor" href="#先看全貌-各引擎怎麼選" aria-hidden="true">#</a>先看全貌：各引擎怎麼選？</h2>
+<p>下表是快速比較（依一般經驗整理，細節以 AWS 官方文件為準）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>授權費</th>
+<th>適合誰</th>
+<th>一句話特色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MySQL</td>
+<td>開源，免授權費</td>
+<td>大多數網站、WordPress、各種框架</td>
+<td>最普及，教學資源最多</td>
+</tr>
+<tr>
+<td>MariaDB</td>
+<td>開源，免授權費</td>
+<td>喜歡 MySQL、想用社群版本的人</td>
+<td>MySQL 的社群分支，語法幾乎相同</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>開源，免授權費</td>
+<td>需要進階 SQL 功能、地理資料、JSON 的應用</td>
+<td>功能最完整的開源資料庫之一</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>微軟商用授權（含在價格或自備）</td>
+<td>原本就用微軟技術（.NET）的公司</td>
+<td>搬家上雲最順</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>Oracle 商用授權</td>
+<td>原本就用 Oracle 的企業</td>
+<td>授權複雜、價格高</td>
+</tr>
+<tr>
+<td>Aurora（MySQL / PostgreSQL 相容）</td>
+<td>AWS 專有，免另付授權</td>
+<td>需要高可用、高並行、讀取量大的服務</td>
+<td>共用儲存層，複本快、切換快</td>
+</tr>
+</tbody></table>
+</div><p><strong>新手建議：</strong> 自學或小專案，先從 RDS MySQL 或 RDS PostgreSQL 開始，選最小的機型（或免費方案內的機型），不開 Multi-AZ，練習建立、連線、備份與還原。熟悉後再試 Aurora。</p>
+<h2 id="rds-和-自己在-ec2-上架資料庫-比一比-補充"><a class="anchor" href="#rds-和-自己在-ec2-上架資料庫-比一比-補充" aria-hidden="true">#</a>RDS 和「自己在 EC2 上架資料庫」比一比（補充）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>RDS</th>
+<th>自己在 EC2 上架</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>安裝與版本升級</td>
+<td>AWS 處理（你選時間）</td>
+<td>自己來</td>
+</tr>
+<tr>
+<td>自動備份與時間點還原</td>
+<td>內建</td>
+<td>自己寫腳本</td>
+</tr>
+<tr>
+<td>故障切換</td>
+<td>開 Multi-AZ 就有</td>
+<td>自己設計</td>
+</tr>
+<tr>
+<td>root / 超級使用者權限</td>
+<td>沒有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>登入主機</td>
+<td>不行</td>
+<td>可以</td>
+</tr>
+<tr>
+<td>可裝的擴充套件</td>
+<td>只能用 AWS 支援清單內的</td>
+<td>想裝什麼都行</td>
+</tr>
+<tr>
+<td>價格</td>
+<td>同規格通常比 EC2 貴一些</td>
+<td>機器較便宜，但要花人力</td>
+</tr>
+</tbody></table>
+</div><p><strong>結論：</strong> 除非你真的需要 RDS 不給的權限或功能，否則自學和一般專案都建議用 RDS，省下的維運時間通常比差價值錢。</p>
+<h2 id="建立-rds-時的檢查清單-補充"><a class="anchor" href="#建立-rds-時的檢查清單-補充" aria-hidden="true">#</a>建立 RDS 時的檢查清單（補充）</h2>
+<p>建立資料庫前，可以逐項確認：</p>
+<ol>
+<li><strong>放在哪個 VPC 和子網路？</strong> 資料庫應該放在「私有子網路」，不要讓整個網路都能連到。</li>
+<li><strong>要不要公開存取（Publicly Accessible）？</strong> 正式環境幾乎都選「否」，只讓應用程式的伺服器連線。</li>
+<li><strong>安全群組（Security Group）怎麼設？</strong> 只開放資料庫的連接埠（例如 MySQL 3306、PostgreSQL 5432）給需要的來源。</li>
+<li><strong>用自訂的參數群組。</strong>（見下方「實用技巧」）</li>
+<li><strong>備份保留幾天？</strong> 自動備份保留天數決定你能還原到多久以前。</li>
+<li><strong>要不要 Multi-AZ？</strong> 正式環境建議開；練習用可以不開，省一半左右的錢。</li>
+<li><strong>開啟儲存加密。</strong> 建立後才想加密會很麻煩（通常要透過快照複製再還原）。</li>
+<li><strong>主帳號密碼放哪？</strong> 不要寫在程式碼裡，可以交給 AWS Secrets Manager 管理。</li>
+<li><strong>維護時段與備份時段</strong> 設在離峰時間。</li>
+</ol>
+<h2 id="實用技巧-rds-共通"><a class="anchor" href="#實用技巧-rds-共通" aria-hidden="true">#</a>實用技巧（RDS 共通）</h2>
+<ul>
+<li><strong>要用 MongoDB、Cassandra 等非關聯式資料庫？</strong> RDS 不支援。原文建議可考慮第三方代管服務，例如 <a href="https://www.instaclustr.com/">InstaClustr</a>（原文另提到的 Compose 已停止服務）。</li>
+<li><strong>🔹一開始就建立自己的參數群組與選項群組：</strong> 預設的<a href="http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.html">參數群組</a>不能修改。如果你用預設群組，之後想改任何設定就得先換群組（通常要重新開機）。所以建立資料庫時就先建一個自己的，日後才能隨時調整。</li>
+<li><strong>時區預設是 UTC：</strong> RDS 執行個體預設使用世界標準時間（UTC）。如果需要台灣時間，可以<a href="https://aws.amazon.com/premiumsupport/knowledge-center/rds-change-time-zone/">改時區</a>。不過很多人會建議資料庫維持 UTC、在程式端轉換時區，比較不會出錯。</li>
+<li><strong>不用時關機省錢：</strong> 開發或測試用的資料庫，下班時間可以停掉。可以用 AWS 的 <a href="https://aws.amazon.com/solutions/implementations/instance-scheduler/">Instance Scheduler</a> 方案設定自動開關機排程。<ul>
+<li>（補充）注意：RDS 停止後最多 7 天會被 AWS 自動重新啟動，長期不用的資料庫應該拍快照後刪除，而不是一直停著。</li>
+</ul>
+</li>
+</ul>
+<h2 id="常見陷阱與限制-rds-共通"><a class="anchor" href="#常見陷阱與限制-rds-共通" aria-hidden="true">#</a>常見陷阱與限制（RDS 共通）</h2>
+<ul>
+<li>⏱ <strong>效能受硬碟限制：</strong> RDS 底下用的是 EBS 磁碟（一般用途 SSD 或佈建 IOPS SSD），所以資料庫的讀寫速度會受 EBS 效能限制。</li>
+<li>🔸 <strong>不是每個功能都有：</strong> 先確認你需要的資料庫功能 RDS 有支援。例如用 PostgreSQL 時，要查<a href="http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html#SQLServer.Concepts.General.FeatureSupport">支援的功能與擴充套件清單</a>。如果需要的功能不支援，就只能自己架。</li>
+<li>🔸 <strong>故障切換靠 DNS：</strong> Multi-AZ 切換時，其實是把「連線網址」改指向備援機。你的程式要能正確處理 DNS 變更。特別是 Java，它預設會把 DNS 結果<a href="http://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/java-dg-jvm-ttl.html">快取很久</a>，導致切換後還連到舊的機器。</li>
+<li>🔸 <strong>搬資料進 RDS 時注意維護時段：</strong> 匯入資料時，如果剛好碰到自動備份在跑，匯入可能會慢很多。先看好維護時段與備份時段再安排。</li>
+<li>🔸 <strong>容量上限（原文數字，已過時）：</strong> 原文寫一般引擎上限 6TB、SQL Server 4TB、Aurora 64TB。這些數字現在都已提高，見「這幾年的變化」。</li>
+</ul>
+<hr>
+<h3 id="rds-mysql-與-mariadb"><a class="anchor" href="#rds-mysql-與-mariadb" aria-hidden="true">#</a>RDS MySQL 與 MariaDB</h3>
+<p><strong>基本：</strong> 原文寫 RDS 提供 MySQL 5.5、5.6、5.7（原文誤寫 5.8，實際下一版是 8.0）以及 MariaDB 10.0–10.3。這些版本現在大多已過時，見「這幾年的變化」。</p>
+<p><strong>MySQL 與 MariaDB 的技巧：</strong></p>
+<ul>
+<li><strong>可以讀取二進位日誌（binary log）：</strong> RDS MySQL 允許你存取 <a href="http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.Concepts.MySQL.html#USER_LogAccess.MySQL.BinaryFormat">binlog</a>，可用來做資料同步、變更追蹤。</li>
+<li><strong>Multi-AZ 的備份不影響主機：</strong> Multi-AZ 的 MySQL 會在不同可用區域之間同步複製資料，而自動備份是<a href="https://www.percona.com/live/mysql-conference-2014/sessions/rds-mysql-tips-patterns-and-common-pitfalls">從備援機上執行</a>，減少主機在備份時突然變慢。</li>
+<li>🔸 <strong>Performance Schema 預設是關的：</strong> MySQL 自己的效能監控功能 <a href="http://dev.mysql.com/doc/refman/en/performance-schema.html">Performance Schema</a> 在 RDS 上預設關閉。要開的話得改參數群組並重新開機。</li>
+<li>🔸 <strong>MySQL、MariaDB、Aurora 怎麼選？</strong> 如果要開新專案、又喜歡 MySQL 風格：<ul>
+<li><strong>Aurora</strong>：可用性更高，是 AWS 主推的新一代方案。但某些工作負載下，它<a href="http://blog.takipi.com/benchmarking-aurora-vs-mysql-is-amazons-new-db-really-5x-faster/">不一定比 MySQL 快很多</a>。</li>
+<li><strong>MariaDB</strong>：MySQL 的<a href="https://en.wikipedia.org/wiki/MariaDB">社群分支</a>，原文認為在很多用途上<a href="http://cloudacademy.com/blog/mariadb-vs-mysql-aws-rds/">可能比 MySQL 更有優勢</a>。</li>
+</ul>
+</li>
+</ul>
+<p><strong>MySQL 與 MariaDB 的陷阱與限制：</strong></p>
+<ul>
+<li>🔸 <strong>沒有 SUPER 權限：</strong> 你拿不到 MySQL 最高權限。需要 SUPER 權限的操作（例如啟動或停止複寫），要改用 RDS 提供的<a href="http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.MySQL.SQLRef.html">預存程序（stored procedures）</a>。</li>
+<li>🔸 <strong>複寫到 RDS 以外的 MySQL 不穩：</strong> 可以把資料複寫到非 RDS 的 MySQL，但<a href="https://www.percona.com/live/mysql-conference-2014/sessions/rds-mysql-tips-patterns-and-common-pitfalls">發生可用區域故障切換時，這條複寫會斷掉</a>。</li>
+<li>🔸 <strong>主機切換後，複本要重建：</strong> 不能手動在複本上執行 <code>CHANGE MASTER</code>，所以主機故障切換後，所有讀取複本都得重建。（補充：這是原文當時的狀況，新版本的行為請以官方文件為準。）</li>
+<li>🔸 <strong>設定只能透過參數群組：</strong> 大部分全域設定只能用<a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.html">參數群組</a>改。有些較新小版本才加入的變數（例如 MySQL 5.6.24 的 <code>avoid_temporal_upgrade</code>），在 RDS 的 5.6 參數群組裡沒有，要升到 5.7 才能用。</li>
+<li>🔸 <strong>MyISAM 資料表不支援時間點還原與快照還原：</strong> RDS 的這些功能只對 InnoDB 可靠。如果還在用 MyISAM，備份前要先鎖定並寫入（lock and flush）每張表，才能保證資料一致。（補充：新專案一律用 InnoDB 就好。）</li>
+</ul>
+<hr>
+<h3 id="rds-postgresql"><a class="anchor" href="#rds-postgresql" aria-hidden="true">#</a>RDS PostgreSQL</h3>
+<p><strong>基本：</strong> 原文寫 RDS 提供 PostgreSQL 9.3–10。現在支援的版本已新很多，見「這幾年的變化」。</p>
+<p><strong>PostgreSQL 的技巧：</strong></p>
+<ul>
+<li><strong>支援邏輯複寫（Logical Replication）：</strong> 可以<a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html#PostgreSQL.Concepts.General.version104">同時當發布端和訂閱端</a>，方便把資料同步到別的資料庫。</li>
+<li><strong>擴充套件很多：</strong> 支援相當多原生的 <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html#PostgreSQL.Concepts.General.FeatureSupport.Extensions">PostgreSQL 擴充套件（extensions）</a>。</li>
+<li><strong>PostgreSQL 10 起支援原生分割（native partitioning）</strong> 以及大多數主要功能與調校參數。</li>
+<li><strong>支援 SSL 加密連線。</strong></li>
+<li><strong>支援 Multi-AZ 與時間點還原。</strong></li>
+</ul>
+<p><strong>PostgreSQL 的陷阱與限制：</strong></p>
+<ul>
+<li>🔸 <strong>沒有 superuser：</strong> 你拿不到真正的超級使用者。RDS 提供一個 <code>rds_superuser</code> 角色，能做大部分事情，但仍有些限制。</li>
+<li>🔸 <strong>新功能會晚一點：</strong> 一些開源 PostgreSQL 的新版本或新功能，RDS 會比較晚才支援。</li>
+<li>🔸 <strong>預設硬碟是一般用途 SSD：</strong> 需要更好效能就要改用佈建 IOPS SSD（要另外付費）。</li>
+<li>🔸 <strong>無法當 RDS 以外的複本來源（除非用邏輯複寫）：</strong> 想把 RDS 複寫到外部的 PostgreSQL，只能用邏輯複寫。</li>
+<li>🔸 <strong>有些設定不能改：</strong> 能改的設定大多也只能透過參數群組。</li>
+<li>🔸 <strong>效能問題比較難查：</strong> 因為你無法登入資料庫所在的主機。</li>
+<li>🔸 <strong>先確認需要的<a href="https://www.postgresql.org/docs/current/static/view-pg-available-extensions.html">擴充套件</a>有沒有：</strong> 沒有的話只能想辦法繞過，或改在 EC2 上自己架。</li>
+<li>🔸 <strong>很多維護工具需要命令列：</strong> 許多 PostgreSQL 的工具預期你能登入主機的命令列。解法通常是另外開一台 EC2 當「工作機」，從那台去連資料庫執行。</li>
+</ul>
+<hr>
+<h3 id="rds-sql-server"><a class="anchor" href="#rds-sql-server" aria-hidden="true">#</a>RDS SQL Server</h3>
+<p><strong>基本：</strong> 原文寫 RDS 提供 <a href="https://aws.amazon.com/rds/sqlserver/">SQL Server 2008 R2 到 2017</a>，包含 Express、Web、Standard、Enterprise 各版本。現在舊版本已陸續淘汰，新增了較新的版本（例如 2019、2022），實際清單請以 AWS 官方文件為準。</p>
+<p><strong>SQL Server 的技巧：</strong></p>
+<ul>
+<li><strong>可以用 S3 做原生備份與還原：</strong> RDS SQL Server 支援把 <code>.bak</code> 備份檔<a href="https://www.brentozar.com/archive/2016/07/holy-cow-amazon-rds-sql-server-just-changed-everything/">存到 S3 或從 S3 還原</a>。這讓它可以當作公司內部 SQL Server 的<a href="https://aws.amazon.com/blogs/aws/amazon-rds-for-sql-server-support-for-native-backuprestore-to-amazon-s3/">災難復原（DR）方案</a>，也方便搬家上雲。</li>
+</ul>
+<p><strong>SQL Server 的陷阱與限制：</strong></p>
+<ul>
+<li>🔸 <strong>權限只有 db_owner：</strong> 每個資料庫你只會拿到 <code>db_owner</code> 權限，不是整台伺服器的管理員。</li>
+<li>🔸 <strong>（原文）既有資料庫不能擴充儲存空間：</strong> 原文說空間不夠時，只能還原到一台更大的新執行個體。現在已經可以直接擴充，見「這幾年的變化」。</li>
+<li>🔸 <strong>容量上下限：</strong> 原文寫非 Express 版上限 16TB；最小儲存空間 Web 和 Express 版 20GB、Standard 和 Enterprise 版 200GB。（實際數字請以 AWS 官方文件為準。）</li>
+<li>🔸 <strong>每台執行個體可放的資料庫數量有限：</strong> 原文寫最多 <a href="http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html">30 個資料庫</a>。這個上限後來已提高，且依執行個體大小而定，請以官方文件為準。</li>
+</ul>
+<hr>
+<h3 id="aurora-總覽"><a class="anchor" href="#aurora-總覽" aria-hidden="true">#</a>Aurora 總覽</h3>
+<p>Aurora 是 AWS 自己開發、只在雲端提供的資料庫。它的特色是：</p>
+<ul>
+<li><strong>分散式、容錯：</strong> 資料不是放在單一硬碟，而是分散在 AWS 特製的儲存層。</li>
+<li><strong>會自我修復的儲存空間（self-healing storage）。</strong></li>
+<li><strong>儲存空間自動長大：</strong> 不用事先決定要多大的硬碟。原文寫上限 64TB，現在已提高。</li>
+<li>有兩種版本：<strong>相容 MySQL</strong> 和 <strong>相容 PostgreSQL</strong>。你的程式用原本的 MySQL / PostgreSQL 連線方式就能連。</li>
+</ul>
+<p><strong>比喻：</strong> 一般 RDS 像「一台車配一個油箱」，主機和硬碟綁在一起；Aurora 像「很多台車共用一座加油站」，所有機器共用同一個儲存層，所以加開讀取複本很快、複本幾乎不會落後。</p>
+<hr>
+<h3 id="aurora-mysql"><a class="anchor" href="#aurora-mysql" aria-hidden="true">#</a>Aurora MySQL</h3>
+<p><strong>基本：</strong></p>
+<ul>
+<li>Aurora MySQL 是 AWS 自己改造的 MySQL，目標是「同時處理很多查詢時依然順暢」。</li>
+<li>注意：<strong>單一查詢不見得變快</strong>。Aurora 的強項是在高同時連線、大量查詢並行時，仍能維持效能，比同等級的 MySQL / MariaDB 撐得住更多查詢。</li>
+<li><a href="http://www.slideshare.net/AmazonWebServices/amazon-aurora-amazons-new-relational-database-engine">主要特色</a>：<ul>
+<li>用「日誌結構（log-structured）」的儲存方式取代 B-tree，提升寫入效能。</li>
+<li>緩衝池（buffer pool）放在資料庫程序之外，所以資料庫重開機後快取不會清空，重開後不會變慢很久。</li>
+<li>底層是特製的 SSD 陣列，<strong>自動在 3 個可用區域保存 6 份資料</strong>。</li>
+<li>讀取複本和寫入主機<strong>共用同一個儲存層</strong>：複本延遲很小、主機不需要寫 binlog 來複寫、主機切換到複本時可以做到不遺失資料。主機加上這些共用儲存的複本，合稱 <strong>Aurora 叢集（Aurora cluster）</strong>。</li>
+<li>讀取複本可以跨區域，原文寫最多跨 <a href="https://aws.amazon.com/about-aws/whats-new/2018/09/amazon-aurora-databases-support-up-to-five-cross-region-read-replicas/">5 個區域</a>。</li>
+</ul>
+</li>
+</ul>
+<p><strong>Aurora MySQL 的技巧：</strong></p>
+<ul>
+<li><strong>連線池開大、查詢盡量並行：</strong> 想發揮 Aurora 的高並行能力，程式的資料庫連線池要設大一點，盡量同時送出多個查詢。官方測試中，某些交易型（OLTP）工作負載在<a href="http://www.slideshare.net/AmazonWebServices/amazon-aurora-amazons-new-relational-database-engine/31">高達 5,000 條連線</a>時效能仍持續提升。</li>
+<li><strong>多核心效果好：</strong> <a href="https://www.percona.com/blog/2016/05/26/aws-aurora-benchmarking-part-2/">Aurora 在多 CPU 上擴充性佳</a>，要最佳效能可能需要較大的執行個體類型。</li>
+<li><strong>搬家到 Aurora 的方法（由簡單到複雜）：</strong><ol>
+<li>最簡單：從 MySQL 5.6 / 5.7 的 RDS 快照直接還原成 Aurora。</li>
+<li>次簡單：從 MariaDB 等 MySQL 相容資料庫匯出（dump）再匯入。</li>
+<li>想<a href="https://aws.amazon.com/blogs/aws/amazon-aurora-update-spatial-indexing-and-zero-downtime-patching/">停機時間短</a>：把 Aurora 設成你現有資料庫的複本，同步好後再切換。</li>
+<li>以上都不行：用 AWS 的付費資料搬移服務（Database Migration Service, DMS）。</li>
+</ol>
+</li>
+<li><strong>可以從 Aurora 複寫出去：</strong> 可以<a href="http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Aurora.Overview.Replication.MySQLReplication.html">從 Aurora 叢集複寫到 MySQL 或另一個 Aurora 叢集</a>，但要開啟 binlog，效能也不如 Aurora 原生複寫。</li>
+<li><strong>讀取複本就是備援：</strong> Aurora 的讀取複本<a href="http://stackoverflow.com/a/32428651/129052">等同 Multi-AZ 備援</a>，可以設定成不遺失資料的切換目標。所以在 Aurora 上，另外開「Multi-AZ」的必要性比一般 RDS 小。</li>
+</ul>
+<p><strong>Aurora MySQL 的陷阱與限制：</strong></p>
+<ul>
+<li>🔸 <strong>Aurora 1.x 是以 MySQL 5.6 為基礎：</strong> 只挑了部分新功能，缺少大部分 5.7 功能和部分線上 DDL 功能。（現已停止支援。）</li>
+<li>🔸 <strong>Aurora 2.x 是以 <a href="https://aws.amazon.com/about-aws/whats-new/2018/02/amazon-aurora-is-compatible-with-mysql-5-7/">MySQL 5.7</a> 為基礎。</strong>（標準支援也已結束，見下方。）</li>
+<li>🔸 <strong>（原文）不支援 GTID 交易：</strong> 原文說 1.x、2.x 都不支援 GTID。後來的版本已有支援，請以官方文件為準。</li>
+<li>🔸 <strong>叢集容量上限：</strong> 原文寫 64TB，現已提高。</li>
+</ul>
+<hr>
+<h3 id="aurora-postgresql"><a class="anchor" href="#aurora-postgresql" aria-hidden="true">#</a>Aurora PostgreSQL</h3>
+<p><strong>基本：</strong></p>
+<ul>
+<li>AWS 自己改造的 PostgreSQL，目標是高並行又好用。原文時期是以 PostgreSQL 9.6 為基礎。</li>
+<li>在類似硬體上吞吐量較高（官方宣稱最高約 3 倍）。</li>
+<li>儲存空間每次自動增加 10GB，原文寫最多到 64TB。</li>
+<li>低延遲的讀取複本，和主機共用儲存層，複本延遲大幅降低。</li>
+<li>支援時間點還原。</li>
+<li>快照速度快。</li>
+</ul>
+<p><strong>Aurora PostgreSQL 的技巧：</strong></p>
+<ul>
+<li><strong>要設好連線池：</strong> Aurora PostgreSQL 設計上預期要處理大量連線，所以程式端的連線池要配合調整。（補充：PostgreSQL 每條連線都比較「重」，常見做法是搭配 RDS Proxy 或 PgBouncer 這類連線池工具。）</li>
+<li><strong>（原文）因為基於 9.6，缺少宣告式分割和邏輯複寫：</strong> 這已是舊資訊，新版 Aurora PostgreSQL 已支援。</li>
+</ul>
+<p><strong>Aurora PostgreSQL 的陷阱與限制：</strong></p>
+<ul>
+<li>🔸 <strong>版本跟進比一般 RDS 慢：</strong> 原文說如果需要最新版 PostgreSQL 的功能，一般 RDS PostgreSQL 可能是較好的選擇。（補充：這個落差這幾年已經縮小，但仍建議選之前確認版本。）</li>
+<li>🔸 <strong>修補和除錯獨立於開源 PostgreSQL：</strong> Aurora 是 AWS 自己的分支，錯誤修正的時程由 AWS 決定，不一定和開源社群同步。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<p>原文大約寫於 2017–2019 年，RDS 這幾年變化很大：</p>
+<ul>
+<li><strong>容量上限大幅提高：</strong> 原文說一般引擎 6TB、SQL Server 4TB、Aurora 64TB。現在 MySQL、MariaDB、PostgreSQL、Oracle 等在 RDS 上最大可到 64 TiB；Aurora 叢集上限也已提高到 128 TiB 以上。確切數字請以 AWS 官方文件為準。</li>
+<li><strong>儲存空間可以自動擴充：</strong> 現在 RDS 有「儲存自動擴充（Storage Autoscaling）」，空間快滿時自動加大。SQL Server 也已經可以直接擴充儲存，不必像原文說的重建新執行個體。</li>
+<li><strong>新硬碟類型 gp3：</strong> 現在多了 gp3 一般用途 SSD，可以分開設定容量與效能，通常比舊的 gp2 划算。</li>
+<li><strong>版本大幅更新：</strong><ul>
+<li>原文說 MySQL 5.5–5.7，現在主流是 MySQL 8.0 以上；MySQL 5.7 已結束標準支援。</li>
+<li>Aurora MySQL 1（5.6）已停止服務，Aurora MySQL 2（5.7）已結束標準支援，現在主流是 Aurora MySQL 3（相容 MySQL 8.0）。</li>
+<li>Aurora PostgreSQL 已支援新很多的 PostgreSQL 主版本，也支援邏輯複寫，原文「缺少邏輯複寫」已不成立。</li>
+</ul>
+</li>
+<li><strong>延伸支援（Extended Support）要收費：</strong> 從 2024 年起，如果你的資料庫主版本已過標準支援期限還繼續用，AWS 會自動轉為「延伸支援」並<strong>額外收費</strong>。舊版本要記得升級。</li>
+<li><strong>RDS Proxy（2020 推出）：</strong> AWS 代管的資料庫連線池，可以減少連線數爆量，也讓故障切換更快、更平順。原文提到「DNS 切換」的問題，用 RDS Proxy 可以減輕。</li>
+<li><strong>藍綠部署（Blue/Green Deployments）：</strong> 可以先建一份「綠色」副本做升級或改設定，確認沒問題再一鍵切換，降低升級風險。</li>
+<li><strong>新的 Multi-AZ 形式：</strong> 除了原本「一主一備」，現在 MySQL 和 PostgreSQL 還有「Multi-AZ DB 叢集」，兩台備援機也可以拿來讀。</li>
+<li><strong>Aurora Serverless v2：</strong> Aurora 可以依負載自動調整運算資源，不必事先決定機器大小，適合流量起伏大的情境。</li>
+<li><strong>Aurora I/O-Optimized（2023）：</strong> 新的計價方式，讀寫量大時不用另外按 I/O 次數付費，總成本可能更低。</li>
+<li><strong>RDS Custom：</strong> 針對 Oracle 和 SQL Server，讓你能登入底層主機做客製化，部分解決原文「無法存取主機」的問題。</li>
+<li><strong>新增 Db2 引擎：</strong> RDS 現在也支援 IBM Db2。</li>
+<li><strong>Graviton（ARM）機型：</strong> RDS 和 Aurora 都可以選 AWS 自家 ARM 處理器的機型，通常 CPU 價格表現較好。</li>
+<li><strong>非關聯式的代管替代：</strong> 原文建議 MongoDB / Cassandra 用第三方服務（其中 Compose 已停止服務）。現在 AWS 有 <a href="https://aws.amazon.com/documentdb/">Amazon DocumentDB</a>（相容 MongoDB）和 <a href="https://aws.amazon.com/keyspaces/">Amazon Keyspaces</a>（相容 Cassandra）。</li>
+<li><strong>監控工具更完整：</strong> 現在有 Performance Insights、增強型監控（Enhanced Monitoring）等，查效能問題比原文時期容易。（AWS 正把這些整合進 CloudWatch Database Insights，細節請以官方文件為準。）</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 建立 RDS 資料庫時，為什麼建議一開始就建立「自己的參數群組」？</summary>
+
+<p>因為預設參數群組不能修改。如果一開始用預設的，之後想改任何資料庫設定，就得先換成自訂群組（通常還要重新開機）。一開始就用自己的群組，日後調整設定比較方便。</p>
+</details>
+
+<details>
+<summary>Q2. Multi-AZ 故障切換是怎麼運作的？程式需要注意什麼？</summary>
+
+<p>RDS 會把連線網址（DNS 名稱）改指向另一個可用區域的備援機。所以程式不能把 DNS 結果快取太久（例如 Java 預設會快取很久），否則切換後還會連到壞掉的舊主機。可以縮短 DNS 快取時間，或使用 RDS Proxy 來減輕這個問題。</p>
+</details>
+
+<details>
+<summary>Q3. Aurora 的讀取複本跟一般 RDS 的讀取複本有什麼不同？</summary>
+
+<p>Aurora 的讀取複本和寫入主機「共用同一個儲存層」（資料自動在 3 個可用區域存 6 份），不用靠傳送日誌來複寫，所以延遲很小，而且可以當作不遺失資料的故障切換目標。一般 RDS 的讀取複本則是各自有硬碟、靠複寫同步，會有延遲。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#rds">原文英文段落：RDS</a></li>
+<li><a href="https://github.com/open-guides/og-aws#rds-aurora-mysql">原文英文段落：RDS Aurora MySQL</a></li>
+<li><a href="http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/">Amazon RDS 使用者指南</a></li>
+<li><a href="https://aws.amazon.com/rds/faqs/">Amazon RDS 常見問題（FAQ）</a></li>
+<li><a href="https://aws.amazon.com/rds/pricing/">Amazon RDS 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="high-availability.html"><small>上一章</small>🛡️ 高可用性設計</a>
+    <a class="pg next" href="dynamodb.html"><small>下一章</small>⚡ DynamoDB</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#先看全貌-各引擎怎麼選">先看全貌：各引擎怎麼選？</a></li><li><a href="#rds-和-自己在-ec2-上架資料庫-比一比-補充">RDS 和「自己在 EC2 上架資料庫」比一比（補充）</a></li><li><a href="#建立-rds-時的檢查清單-補充">建立 RDS 時的檢查清單（補充）</a></li><li><a href="#實用技巧-rds-共通">實用技巧（RDS 共通）</a></li><li><a href="#常見陷阱與限制-rds-共通">常見陷阱與限制（RDS 共通）</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

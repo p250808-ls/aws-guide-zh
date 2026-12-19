@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAF 網頁防火牆｜AWS 白話自學指南</title>
+<meta name="description" content="AWS WAF（Web Application Firewall，網頁應用程式防火牆）會檢查每一個進到網站的請求，依你設定的規則決定放行或擋下。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="waf">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="active">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第七站：自動化與安全進階</div>
+  <h1 class="page-title"><span class="ico">🧱</span>WAF：擋在網站前面的網路防火牆</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> AWS WAF（Web Application Firewall，網頁應用程式防火牆）會檢查每一個進到網站的請求，依你設定的規則決定放行或擋下。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>網站每天都會收到大量請求，其中有些是正常使用者，有些則是壞人在嘗試攻擊，例如：</p>
+<ul>
+<li><strong>SQL 注入（SQL Injection）</strong>：在表單裡偷塞資料庫指令，想偷資料或刪資料。</li>
+<li><strong>跨站腳本攻擊（XSS, Cross-Site Scripting）</strong>：塞入惡意的 JavaScript，讓其他使用者中招。</li>
+<li>機器人大量灌請求、爬資料、暴力試密碼。</li>
+</ul>
+<p>WAF 就是放在網站入口的「檢查站」。每個請求進來時，WAF 會比對你設定的規則（例如「網址裡有可疑的 SQL 語法就擋」「這個 IP 一分鐘超過 1000 次就擋」），符合條件的就擋下或放行。</p>
+<p><strong>生活比喻：</strong> WAF 像大樓門口的保全。保全手上有一份「可疑人物特徵清單」，每個進門的人都會被看一眼，符合可疑特徵的就請他離開，其他人照常進出。</p>
+<p>原文提到的重點：</p>
+<ul>
+<li>WAF 搭配 <strong>CloudFront</strong> 和 <strong>ALB（Application Load Balancer，應用程式負載平衡器）</strong> 使用。</li>
+<li>支援 HTTP 和 HTTPS 請求。</li>
+<li>支援 IPv4 和 IPv6。</li>
+<li>強項是用「特徵比對」偵測 SQL 注入、XSS 這類常見攻擊。</li>
+</ul>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>對外公開、有登入或表單功能的網站或 API。</li>
+<li>想擋掉特定國家、特定 IP，或限制請求頻率。</li>
+<li>需要符合資安規範（很多稽核要求要有 WAF）。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>想擋大流量的 DDoS 攻擊：基本防護由 AWS Shield Standard 自動提供（免費），進階的用 Shield Advanced；WAF 主要處理的是「應用層」的惡意請求。</li>
+<li>只是要限制哪些電腦能連到伺服器的某個連接埠：用 VPC 的安全群組（Security Group）就好，不需要 WAF。</li>
+<li>純自學、沒有對外服務的練習環境：WAF 按規則數和請求數收費，不需要時不要開。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Web ACL</td>
+<td>Web 存取控制清單</td>
+<td>一整組規則的集合，掛在 CloudFront 或 ALB 上</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>規則</td>
+<td>一條判斷條件，例如「來源 IP 在黑名單中」</td>
+</tr>
+<tr>
+<td>Rule Group</td>
+<td>規則群組</td>
+<td>好幾條規則打包在一起，可以重複使用</td>
+</tr>
+<tr>
+<td>Managed Rules</td>
+<td>受管規則</td>
+<td>AWS 或資安廠商幫你寫好、會持續更新的規則包</td>
+</tr>
+<tr>
+<td>Rate-based Rule</td>
+<td>頻率限制規則</td>
+<td>同一個 IP 在一段時間內請求太多次就擋</td>
+</tr>
+<tr>
+<td>Allow / Block / Count</td>
+<td>放行 / 擋下 / 只計數</td>
+<td>規則命中時的動作；Count 只記錄不擋，適合先觀察</td>
+</tr>
+<tr>
+<td>SQL Injection</td>
+<td>SQL 注入</td>
+<td>在輸入欄位偷塞資料庫指令的攻擊</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>跨站腳本攻擊</td>
+<td>在網頁中塞入惡意腳本的攻擊</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<p><strong>用 CloudTrail 查 WAF 的設定變更紀錄。</strong> 誰在什麼時候改了 WAF 規則，可以透過 CloudTrail 的 API 呼叫紀錄查到。原文說這要在 CloudTrail 主控台開啟。</p>
+<p><strong>可以記錄所有被檢查的請求。</strong> 2018 年起 WAF 支援<a href="https://aws.amazon.com/about-aws/whats-new/2018/08/aws-waf-launches-new-comprehensive-logging-functionality/">完整請求日誌</a>，可以看到每個請求被哪條規則命中、結果是放行還是擋下。排查「為什麼正常使用者被擋」時非常有用。</p>
+<p><strong>新規則先用 Count 模式觀察。</strong>（補充）規則一上線就設成 Block，很容易誤擋正常使用者。先設成 Count 跑幾天，看日誌確認沒有誤判，再改成 Block。</p>
+<p><strong>先從受管規則開始。</strong>（補充）自己寫規則需要資安知識。AWS 提供現成的受管規則包（例如常見攻擊防護、已知惡意 IP 清單），新手直接套用最省事。</p>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<p>🔸 <strong>區域支援有限（原文時期）。</strong> 原文寫到 2019 年 5 月時，WAF 只能用在 CloudFront 和 12 個商業區域。這個限制現在已大幅放寬，見下方「這幾年的變化」。</p>
+<p>🔸 <strong>WAF 不是萬靈丹。</strong>（補充）WAF 只能擋「看得出特徵」的攻擊。程式本身的漏洞（例如權限檢查寫錯）還是要從程式修正。</p>
+<p>🔸 <strong>費用會隨規則和流量增加。</strong>（補充）WAF 依 Web ACL 數量、規則數量和請求數量計費，部分進階受管規則（如機器人防護）另外收費。詳細請看 <a href="https://aws.amazon.com/waf/pricing">WAF 價格頁</a>。</p>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>WAF Classic 已被新版取代：</strong> 原文描述的是舊版 WAF（現在叫 WAF Classic）。2019 年底 AWS 推出新版 AWS WAF（常被稱為 WAFv2），規則寫法和管理方式都改了；WAF Classic 已經停止支援（2025 年），現在請一律使用新版。</li>
+<li><strong>支援的服務變多：</strong> 原文說只搭配 CloudFront 和 ALB；現在還可以掛在 API Gateway、AppSync、Cognito 使用者集區、App Runner 等服務上（完整清單請以官方文件為準）。</li>
+<li><strong>區域限制已大幅放寬：</strong> 原文說只有 12 個區域；現在 WAF 在絕大多數商業區域都可使用。</li>
+<li><strong>受管規則和進階防護：</strong> 新版 WAF 提供 AWS 受管規則（AWS Managed Rules）、AWS Marketplace 上的廠商規則，還有付費的機器人防護（Bot Control）、帳號盜用防護等功能。</li>
+<li><strong>日誌更彈性：</strong> 原文說可以記錄完整日誌；現在可以直接送到 CloudWatch Logs、S3 或 Kinesis Data Firehose。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. WAF 最擅長擋哪一類攻擊？</summary>
+
+<p>應用層、看得出特徵的攻擊，例如 SQL 注入、XSS、異常頻繁的請求。大規模的網路層 DDoS 主要由 AWS Shield 負責。</p>
+</details>
+
+<details>
+<summary>Q2. 新寫好一條規則，為什麼建議先設成 Count 而不是直接 Block？</summary>
+
+<p>Count 只記錄、不擋人。先觀察一段時間，從日誌確認這條規則不會誤擋正常使用者，再改成 Block，才不會一上線就害真正的客人連不進來。</p>
+</details>
+
+<details>
+<summary>Q3. 原文說 WAF 只搭配 CloudFront 和 ALB，現在還是這樣嗎？</summary>
+
+<p>不是。新版 AWS WAF 還能保護 API Gateway、AppSync、Cognito 使用者集區、App Runner 等服務，而且幾乎所有商業區域都能使用。原文描述的舊版（WAF Classic）已停止支援。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#waf">原文英文段落：WAF</a></li>
+<li><a href="https://aws.amazon.com/waf/">AWS WAF 首頁（官方）</a></li>
+<li><a href="https://aws.amazon.com/waf/faq/">AWS WAF 常見問題（官方）</a></li>
+<li><a href="https://aws.amazon.com/waf/pricing">AWS WAF 價格（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="certificate-manager.html"><small>上一章</small>📜 Certificate Manager 憑證</a>
+    <a class="pg next" href="further-reading.html"><small>下一章</small>📚 延伸閱讀與授權</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

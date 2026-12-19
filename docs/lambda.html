@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lambda 無伺服器函式｜AWS 白話自學指南</title>
+<meta name="description" content="你只要上傳一段程式（函式），有事件發生時 AWS 就幫你執行它，執行多久算多少錢，伺服器完全不用你管。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="lambda">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="active">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第五站：容器與無伺服器</div>
+  <h1 class="page-title"><span class="ico">λ</span>Lambda：不用管伺服器的「按次計費」程式執行服務</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> 你只要上傳一段程式（函式），有事件發生時 AWS 就幫你執行它，執行多久算多少錢，伺服器完全不用你管。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>Lambda 是 AWS 的「無伺服器（Serverless）運算」服務。你把一段程式碼寫成一個「函式（function）」上傳上去，並設定「什麼事情發生時要執行它」，例如：</p>
+<ul>
+<li>有人上傳檔案到 S3</li>
+<li>有人呼叫你的網址（透過 API Gateway）</li>
+<li>收到一則 SNS 通知</li>
+<li>每天早上 8 點（排程）</li>
+</ul>
+<p>事件發生時，AWS 會自動找一台機器、把你的程式放進一個隔離的執行環境（原文稱為「容器（container）」）裡跑，跑完就結束。你不需要開機、關機、裝系統、打更新，也不用擔心流量暴增要加機器。</p>
+<p><strong>生活比喻：</strong> Lambda 像「外送平台上的臨時工」。你不用養一個全職員工（一直開著的伺服器），而是有訂單（事件）進來時才叫人來做，做幾分鐘就付幾分鐘的錢。訂單一次來 1000 張，平台就自動派 1000 個人。</p>
+<p>Lambda 是 AWS 上「無伺服器架構」的核心，常和 API Gateway、DynamoDB、S3、Step Functions 一起使用。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>事件觸發的小任務：圖片上傳後自動產生縮圖、資料進來後做轉換</li>
+<li>簡單的網站後端 API（搭配 API Gateway）</li>
+<li>定時排程工作（類似 Linux 的 cron）</li>
+<li>流量忽高忽低、大部分時間閒置的服務（閒置時幾乎不花錢）</li>
+<li>把各個 AWS 服務「黏」在一起的小程式</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>需要長時間連續執行的工作（Lambda 單次執行有時間上限），可考慮 ECS、Fargate 或 EC2</li>
+<li>對延遲非常敏感、不能忍受偶爾變慢的服務（見下方「冷啟動」）</li>
+<li>需要大量本機硬碟、特殊硬體（如 GPU）的工作</li>
+<li>流量穩定且很大的服務，長期下來用 EC2 或容器可能更便宜</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Function</td>
+<td>函式</td>
+<td>你上傳的那段程式，加上它的設定（記憶體、逾時時間等）</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>執行環境語言</td>
+<td>你的程式用什麼語言跑，例如 Python、Node.js、Java</td>
+</tr>
+<tr>
+<td>Trigger / Event source</td>
+<td>觸發來源</td>
+<td>讓函式開始執行的事件，例如 S3 上傳、API 呼叫</td>
+</tr>
+<tr>
+<td>Invocation</td>
+<td>呼叫 / 執行一次</td>
+<td>函式被執行一次就叫一次 invocation，也是計費單位之一</td>
+</tr>
+<tr>
+<td>Cold start</td>
+<td>冷啟動</td>
+<td>沒有現成的執行環境可用，要從頭準備，所以第一次會比較慢</td>
+</tr>
+<tr>
+<td>Warm container</td>
+<td>暖容器</td>
+<td>剛用過、還保留著的執行環境，再次呼叫會很快</td>
+</tr>
+<tr>
+<td>Provisioned Concurrency</td>
+<td>預置並行</td>
+<td>花錢讓 AWS 先幫你準備好一定數量的暖環境，消除冷啟動</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>並行數</td>
+<td>同一時間有幾個函式副本在跑</td>
+</tr>
+<tr>
+<td>Dead Letter Queue (DLQ)</td>
+<td>死信佇列</td>
+<td>處理失敗的事件會被丟到這裡（例如 SQS），方便之後檢查或重跑</td>
+</tr>
+<tr>
+<td>Version / Alias</td>
+<td>版本 / 別名</td>
+<td>版本是某一刻程式的快照；別名是指向某版本的「標籤」，例如 <code>prod</code></td>
+</tr>
+<tr>
+<td>ENI (Elastic Network Interface)</td>
+<td>彈性網路介面</td>
+<td>虛擬網卡，Lambda 要進入你的 VPC 時會用到</td>
+</tr>
+<tr>
+<td>SAM (Serverless Application Model)</td>
+<td>無伺服器應用程式模型</td>
+<td>AWS 推出的簡化版 CloudFormation 寫法，專門用來部署無伺服器應用</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>記憶體設定也決定 CPU：</strong> 建立函式時你只能選「記憶體大小」，但 AWS 會依記憶體大小按比例分配 CPU。所以程式跑太慢時，調高記憶體常常會變快，有時總費用反而更低（因為跑的時間變短）。參考：<a href="https://aws.amazon.com/lambda/faqs/">Lambda FAQ</a></li>
+<li><strong>善用暖容器做快取：</strong> AWS 不保證一定會重複使用執行環境，但通常短時間內連續呼叫會重用同一個。所以可以把「初始化」的工作（例如建立資料庫連線、讀設定檔）放在函式主體外面，下次呼叫就不用重做。</li>
+<li><strong>了解冷啟動：</strong> 一段時間沒被呼叫的函式，下次執行要從頭載入程式，這叫冷啟動，會多花一些時間。原文提到 2018–2019 年間冷啟動已大幅改善，簡單函式大約 200–500 毫秒，依語言不同而異。參考：<a href="https://levelup.gitconnected.com/aws-lambda-cold-start-language-comparisons-2019-edition-%EF%B8%8F-1946d32a0244">冷啟動語言比較文章</a></li>
+<li><strong>VPC 內的 Lambda 冷啟動已改善：</strong> 以前放在 VPC 裡的函式冷啟動可能要約 15 秒，AWS 改善網路架構後已降到 1 秒以內。參考：<a href="https://aws.amazon.com/blogs/compute/announcing-improved-vpc-networking-for-aws-lambda-functions/">AWS 官方公告</a></li>
+<li><strong>減少冷啟動的方法：</strong><ul>
+<li>使用「預置並行（Provisioned Concurrency）」，2019 年推出，是消除冷啟動最有效的方法（要額外付費）。參考：<a href="https://aws.amazon.com/blogs/aws/new-provisioned-concurrency-for-lambda-functions/">官方介紹</a></li>
+<li>定時呼叫函式讓它保持「暖」的狀態</li>
+<li>選用啟動較輕快的語言，例如 Node.js，而非 Java</li>
+</ul>
+</li>
+<li><strong>日誌自動進 CloudWatch：</strong> Lambda 內建和 CloudWatch 整合，你在程式裡印出的訊息會自動送到 CloudWatch Logs。</li>
+<li><strong>用 X-Ray 找問題：</strong> Lambda 可以一鍵開啟 AWS X-Ray 追蹤，會畫出「呼叫關係圖」，讓你看到函式呼叫了哪些服務、哪一段最慢。特別適合排查「呼叫其他 AWS 服務出錯」的問題。參考：<a href="http://docs.aws.amazon.com/lambda/latest/dg/lambda-x-ray.html#lambda-service-map">X-Ray 服務地圖</a></li>
+<li><strong>當作排程器使用：</strong> 用定時的 CloudWatch Events（現在叫 EventBridge）規則，可以讓 Lambda 像 cron 一樣定期執行。參考：<a href="http://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">排程運算式</a></li>
+<li><strong>失敗事件丟進死信佇列：</strong> 處理失敗的事件可以送到 SQS 死信佇列，事後再查原因。參考：<a href="http://docs.aws.amazon.com/lambda/latest/dg/dlq.html">DLQ 說明</a></li>
+<li><strong>延伸了解無伺服器：</strong><ul>
+<li><a href="http://martinfowler.com/articles/serverless.html">Mike Roberts 在 martinfowler.com 的無伺服器文章</a></li>
+<li><a href="https://github.com/awslabs/serverless-application-model">AWS SAM</a>：建在 CloudFormation 上的簡化寫法，方便定義與部署 Lambda 應用</li>
+<li><a href="https://github.com/serverless/serverless">Serverless Framework</a>：最受歡迎的第三方無伺服器開發框架之一</li>
+<li><a href="https://github.com/anaibol/awesome-serverless#frameworks">其他好用框架清單</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="替代方案與綁定程度"><a class="anchor" href="#替代方案與綁定程度" aria-hidden="true">#</a>替代方案與綁定程度</h3>
+<p>其他雲端也有類似服務：<a href="https://cloud.google.com/functions/">Google Cloud Functions</a>、<a href="https://azure.microsoft.com/en-us/services/functions/">Azure Functions</a>、IBM OpenWhisk。如果你本來就在用 Kubernetes，也可以考慮開源的 <a href="https://github.com/openfaas/faas">OpenFaaS</a>。</p>
+<h3 id="範例程式"><a class="anchor" href="#範例程式" aria-hidden="true">#</a>範例程式</h3>
+<p>原文列了幾個官方範例，想看實際寫法可參考：</p>
+<ul>
+<li><a href="https://github.com/awslabs/aws-lambda-fanout">Fan-out</a>：用 Lambda 把 Kinesis 的資料「一份複製成多份」送到 SQS、IoT 等多個服務</li>
+<li><a href="https://github.com/awslabs/lambda-ecs-worker-pattern">Lambda ECS Worker Pattern</a>：Lambda 從 S3 撿資料、丟進佇列，再交給 ECS 做重度處理</li>
+<li><a href="https://github.com/awslabs/api-gateway-secure-pet-store">Secure Pet Store</a>：Java 範例，結合 Lambda、API Gateway 與 Cognito 登入</li>
+<li><a href="https://github.com/unixorn/aws-lambda-list">aws-lambda-list</a>：社群整理的 Lambda 資源清單（未必都測試過，自行判斷）</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>測試不容易：</strong> 不論在本機或雲端，測試 Lambda 都比一般程式麻煩。官方工具 SAM Local（現在整合進 SAM CLI）可以在本機模擬執行。</li>
+<li>🔸 <strong>函式一多就難管理：</strong> 幾十、幾百個函式的部署與管理流程，原文寫作時工具還不成熟。</li>
+<li>🔸 <strong>版本與別名的流程很痛苦：</strong> 官方的<a href="https://docs.aws.amazon.com/lambda/latest/dg/versioning-aliases.html">版本與別名</a>機制不好用。原文建議的替代做法：每個環境（開發、測試、正式）用不同 AWS 帳號，每個帳號只放最新版本，回復與更新交給外部部署工具處理。</li>
+<li>🔸 <strong>S3 觸發設定衝突：</strong> 新增或移除 S3 觸發時可能出現「Configuration is ambiguously defined…overlapping suffixes」錯誤。這時可以到 S3 bucket 的「Properties → Events」手動刪除舊的 Lambda 事件設定。</li>
+<li>🔸 <strong>部署檔案太大：</strong> 尤其是 Java，套件很容易變得很大。可以用 <a href="https://www.guardsquare.com/en/proguard">ProGuard</a> 瘦身，或在執行時才把相依套件載入 <code>/tmp</code>。</li>
+<li>🔸 <strong>DynamoDB 觸發的怪錯誤：</strong> 出現「internal Lambda error. Please contact Lambda customer support.」通常只是過去 48 小時內 DynamoDB Stream 沒有資料。若持續發生，刪掉觸發器再重建可能有幫助。</li>
+<li>🔸 <strong>進 VPC 的代價：</strong> 如果函式要存取 VPC 裡的資源（例如 RDS 資料庫、ElastiCache），函式就要部署在 VPC 內。原文提到這會增加冷啟動時間，而且 VPC 內 ENI 數量有上限（原文寫初始 350 個，可申請提高）。（2019 年後 AWS 已改用共用網卡架構，此問題已大幅減輕，見「這幾年的變化」。）</li>
+<li>🔸 <strong>VPC 內的 Lambda 上不了網：</strong> 放在 VPC 裡的 Lambda 不會分配公有 IP，就算放在公有子網路也一樣。要連外網必須透過 NAT Gateway；如果只是要存取 S3 等 AWS 服務，可以用 VPC 端點（VPC Endpoint）。</li>
+<li>⚠️ <strong>資源上限（原文為 2017-06 數據）：</strong><ul>
+<li>請求或回應內容最大 <strong>6 MB</strong></li>
+<li>壓縮後的部署檔（.zip/.jar）最大 <strong>50 MB</strong></li>
+<li>解壓縮後的程式與相依套件最大 <strong>250 MB</strong></li>
+<li><code>/tmp</code> 本機暫存空間 <strong>500 MB</strong>（現在已可調大，見下節）</li>
+<li>參考：<a href="http://docs.aws.amazon.com/lambda/latest/dg/limits.html">Lambda 限制</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>執行時間上限：</strong> 早期單次最長 5 分鐘，2018 年起已提高到 <strong>15 分鐘</strong>。</li>
+<li><strong>記憶體上限：</strong> 原文時期最大約 3 GB，現在最大可設定到 <strong>10,240 MB（約 10 GB）</strong>，CPU 也隨之最多約 6 顆 vCPU。</li>
+<li><strong><code>/tmp</code> 空間：</strong> 原文說固定 500 MB，現在預設仍是 512 MB，但<strong>可設定到最高 10 GB</strong>（2022 年起）。</li>
+<li><strong>容器映像部署：</strong> 原文說部署檔有 50 MB / 250 MB 限制；2020 年起可以改用<strong>容器映像（container image）</strong> 部署，最大 10 GB，大型套件（如機器學習）的問題緩解很多。</li>
+<li><strong>VPC 冷啟動：</strong> 原文提到每個並行函式都要建立 ENI；2019 年 AWS 改用 Hyperplane 共用網路介面，VPC 內的 Lambda 冷啟動和 ENI 數量問題大致解決。</li>
+<li><strong>計費更細：</strong> 2020 年底起改為以 <strong>1 毫秒</strong> 為單位計費（以前是每 100 毫秒進位）。</li>
+<li><strong>ARM 處理器：</strong> 2021 年起可選 Graviton2（arm64）架構，通常價格更低、效能不錯。</li>
+<li><strong>冷啟動新解法：</strong> 除了預置並行，還有 <strong>SnapStart</strong>（2022 年先支援 Java，之後擴及 Python 與 .NET），用「快照」加速啟動。</li>
+<li><strong>不一定要 API Gateway：</strong> 2022 年推出 <strong>Lambda Function URLs</strong>，可以直接給函式一個 HTTPS 網址。</li>
+<li><strong>失敗處理：</strong> 原文提到 DLQ；2019 年另外推出 <strong>Lambda Destinations</strong>，可以把成功或失敗的結果送到 SQS、SNS、EventBridge 或另一個 Lambda，資訊比 DLQ 更完整。</li>
+<li><strong>排程：</strong> 原文說用 CloudWatch Events，這個服務現在改名為 <strong>Amazon EventBridge</strong>，另外還有專門的 <strong>EventBridge Scheduler</strong>（2022）。</li>
+<li><strong>本機測試：</strong> 原文的 SAM Local 已整合進 <strong>AWS SAM CLI</strong>（<code>sam local</code> 指令）。</li>
+<li><strong>IaC 工具：</strong> 除了 SAM 和 Serverless Framework，AWS 的 <strong>CDK</strong>（用一般程式語言定義基礎設施）也很常用來部署 Lambda。</li>
+<li>上述限制與價格可能再變動，請以 AWS 官方文件為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. Lambda 函式跑得太慢，除了改程式之外，最簡單的調整方式是什麼？</summary>
+
+<p>調高記憶體設定。Lambda 的 CPU 是依記憶體大小按比例分配的，記憶體加大，CPU 也跟著變強。因為跑得更快，總費用有時甚至不會增加。</p>
+</details>
+
+<details>
+<summary>Q2. 什麼是「冷啟動」？有哪些方法可以減少它？</summary>
+
+<p>冷啟動是指函式一段時間沒被呼叫，沒有現成的執行環境可用，AWS 要從頭準備，所以那次執行會比較慢。減少方法包括：使用預置並行（Provisioned Concurrency）、定時呼叫讓它保持暖、選擇啟動較快的語言（如 Node.js、Python），Java 則可以用 SnapStart。</p>
+</details>
+
+<details>
+<summary>Q3. 把 Lambda 放在 VPC 的公有子網路裡，它就能直接連上網際網路嗎？</summary>
+
+<p>不能。VPC 裡的 Lambda 不會拿到公有 IP，就算在公有子網路也一樣。要連外網必須經過 NAT Gateway；若只是要存取 S3 等 AWS 服務，可以改用 VPC 端點，省錢又安全。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#lambda">原文英文段落：Lambda</a></li>
+<li><a href="http://docs.aws.amazon.com/lambda/latest/dg/">AWS Lambda 開發者指南</a></li>
+<li><a href="https://aws.amazon.com/lambda/pricing/">AWS Lambda 價格</a></li>
+<li><a href="https://aws.amazon.com/lambda/faqs/">AWS Lambda FAQ</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="glacier.html"><small>上一章</small>🧊 Glacier 封存</a>
+    <a class="pg next" href="api-gateway.html"><small>下一章</small>🚪 API Gateway</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

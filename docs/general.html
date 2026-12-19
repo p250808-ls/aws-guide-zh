@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS 總覽｜AWS 白話自學指南</title>
+<meta name="description" content="這章幫你搞清楚「AWS 是什麼、什麼時候該用、這麼多服務該先學哪些」，以及區域、合規、求助管道等共通觀念。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="general">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="active">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第一站：認識 AWS</div>
+  <h1 class="page-title"><span class="ico">🗺️</span>AWS 一般資訊：先看懂全貌再動手</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> 這章幫你搞清楚「AWS 是什麼、什麼時候該用、這麼多服務該先學哪些」，以及區域、合規、求助管道等共通觀念。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>AWS（Amazon Web Services）是 Amazon 的雲端運算服務，也是全球規模最大的**公有雲（public cloud）**供應商。</p>
+<ul>
+<li><strong>公有雲</strong>：任何人都能註冊使用，例如 AWS、Google Cloud、Microsoft Azure。</li>
+<li><strong>私有雲（private cloud）</strong>：一個組織（通常是大公司）自己內部建的雲。</li>
+<li><strong>混合雲（hybrid cloud）</strong>：公有雲加私有雲（或自家機房）一起用，很多公司是這樣。</li>
+</ul>
+<p>AWS 最核心的是<strong>基礎設施即服務（Infrastructure as a Service, IaaS）</strong>：租給你虛擬機器和周邊設施（網路、硬碟等），軟體由你自己裝。另外還有兩種常見模式：</p>
+<ul>
+<li><strong>平台即服務（Platform as a Service, PaaS）</strong>：你只交出程式，平台幫你部署和執行，例如 Heroku。</li>
+<li><strong>軟體即服務（Software as a Service, SaaS）</strong>：直接用現成的雲端軟體，例如 Gmail。</li>
+</ul>
+<p>AWS 也有一些屬於 PaaS、SaaS 的產品，但主力是 IaaS。</p>
+<p><strong>生活比喻：</strong> 自己買伺服器像「買房子」，要一次付一大筆錢、自己修水電；用 AWS 像「租房子而且可以按小時租」，房間不夠就多租幾間，用不到就退租。用商業術語講，就是從<strong>資本支出（CapEx）<strong>變成</strong>營運支出（OpEx）</strong>：不用先買設備，用多少付多少（不過預先買斷的方案，例如預留執行個體，仍比較接近資本支出）。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<p>原文列出一串「如果以下都成立，AWS 很可能適合你的公司」的條件：</p>
+<ul>
+<li>適合：<ul>
+<li>你要做的系統或產品<strong>可能需要擴充規模</strong>。</li>
+<li>團隊<strong>有技術能力</strong>。</li>
+<li>你想要<strong>最有彈性的工具</strong>。</li>
+<li>你<strong>沒有被其他基礎設施深度綁住</strong>。</li>
+<li>沒有內部規定、法規或合規理由<strong>禁止使用公有雲</strong>。</li>
+<li>你的技術<strong>不是以微軟為主</strong>（以微軟為主通常選 Azure）。</li>
+<li>沒有特別理由一定要用 Google Cloud。</li>
+<li>你<strong>負擔得起、管得住、或能談判</strong>它略高的費用。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li><strong>只想架一個簡單的服務、又不想花時間管維運</strong>：考慮 PaaS，例如 Heroku。AWS 自己的 PaaS（Elastic Beanstalk）對簡單需求來說反而比較複雜。</li>
+<li><strong>只想放一個網站或部落格</strong>：一般的網站代管（web hosting）服務就夠了。</li>
+<li><strong>需要直接控制實體硬體</strong>（舊系統、效能或特殊合規需求）：傳統的代管主機（managed hosting）可能更合適，不過很多新創公司會覺得這種做法比較老派。</li>
+<li><strong>規模大到一定程度</strong>：自己管機房可能更省錢，例如 Dropbox 就曾從 AWS 搬到自己的基礎設施。</li>
+</ul>
+</li>
+</ul>
+<p>原文也提醒：實務上，大多數新創公司和不少大型企業都能從 AWS 受益；很多大企業也正逐步把內部系統搬到 Azure、Google Cloud 和 AWS。</p>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Region</td>
+<td>區域</td>
+<td>AWS 在世界各地的一個地理位置（例如東京、新加坡），彼此獨立</td>
+</tr>
+<tr>
+<td>Availability Zone (AZ)</td>
+<td>可用區域</td>
+<td>同一個區域裡、實體上分開的機房群；一個出事不影響另一個</td>
+</tr>
+<tr>
+<td>Edge Location</td>
+<td>節點位置</td>
+<td>分布更廣的小據點，用來讓 CloudFront 等服務離使用者更近、更快</td>
+</tr>
+<tr>
+<td>Endpoint</td>
+<td>端點</td>
+<td>每個服務在每個區域的 API 網址，程式要透過它跟 AWS 溝通</td>
+</tr>
+<tr>
+<td>ARN (Amazon Resource Name)</td>
+<td>Amazon 資源名稱</td>
+<td>每個資源的「身分證字號」，以 <code>arn:</code> 開頭，常用在 IAM 權限設定</td>
+</tr>
+<tr>
+<td>IaaS / PaaS / SaaS</td>
+<td>基礎設施 / 平台 / 軟體即服務</td>
+<td>雲端服務的三種層次，越往後你要管的越少</td>
+</tr>
+<tr>
+<td>Lock-in</td>
+<td>綁定</td>
+<td>太依賴某家廠商的專屬服務，以後很難搬走</td>
+</tr>
+<tr>
+<td>Shared Responsibility Model</td>
+<td>共同責任模型</td>
+<td>資安責任一部分歸 AWS（機房、硬體），一部分歸你（設定、資料、帳號）</td>
+</tr>
+<tr>
+<td>Service Limit / Quota</td>
+<td>服務限制 / 配額</td>
+<td>每個帳號能用的資源上限，避免意外花大錢</td>
+</tr>
+</tbody></table>
+</div><h2 id="aws-和其他選擇怎麼比"><a class="anchor" href="#aws-和其他選擇怎麼比" aria-hidden="true">#</a>AWS 和其他選擇怎麼比？</h2>
+<h3 id="不要只認識-ec2"><a class="anchor" href="#不要只認識-ec2" aria-hidden="true">#</a>🔹 不要只認識 EC2</h3>
+<p>大多數人最熟的是 EC2（虛擬伺服器），頂多再加上 S3 和負載平衡器。但 AWS 的產品早就遠超過基本的 IaaS。很多公司沒有好好認識其他服務，原因包括：服務數量暴增、服務新又複雜、品牌名稱混亂、怕被綁住。原文建議技術決策者要了解 AWS 服務的廣度，再做有根據的選擇。</p>
+<h3 id="aws-與其他雲端供應商"><a class="anchor" href="#aws-與其他雲端供應商" aria-hidden="true">#</a>🚪 AWS 與其他雲端供應商</h3>
+<ul>
+<li><strong>Google Cloud Platform（GCP）</strong>：比 AWS 晚進市場，但資源雄厚、市占持續成長。<ul>
+<li>不是每個 AWS 服務在 GCP 都有對應，反之亦然。GCP 在機器學習 API（影像、語音、自然語言）較早有特色。</li>
+<li>原文舉例：Spotify 曾從 AWS 搬到 Google Cloud。不過一旦系統跑起來，換雲端並不常見。</li>
+<li><strong>網路設計差異</strong>：GCP 的 VPC 預設是<strong>全球的</strong>（子網路分在各區域）；AWS 的 VPC 只能在<strong>單一區域</strong>內。如果你一開始就要做跨地區複寫，GCP 在這點比較方便。GCP 也能讓多個專案共用一個 VPC，AWS 則通常要用對等連線（peering）串起來。</li>
+</ul>
+</li>
+<li><strong>Microsoft Azure</strong>：以微軟技術為主的公司幾乎都選它，而且它也很重視 Linux。</li>
+<li><strong>中國市場</strong>：AWS 在中國規模相對小，市場由阿里雲（Alibaba Cloud）主導。</li>
+<li><strong>其他雲端</strong>：例如 DigitalOcean，有時更容易用、支援更貼心或更便宜，但產品廣度和市占都比不上 AWS。</li>
+<li><strong>傳統代管業者</strong>：例如 Rackspace，也有提供雲端方案。</li>
+</ul>
+<h3 id="複雜度"><a class="anchor" href="#複雜度" aria-hidden="true">#</a>複雜度</h3>
+<p>AWS 可以讓你的系統長到跟最大的公司一樣大，但規模一大，就需要很深的知識和經驗。<strong>就算是很簡單的需求，要在 AWS 上「做對」，通常也比在 Heroku 或 DigitalOcean 這類簡單平台需要更多知識。</strong></p>
+<h3 id="地理位置"><a class="anchor" href="#地理位置" aria-hidden="true">#</a>地理位置</h3>
+<ul>
+<li>AWS 在全球多個地理位置有資料中心，稱為<strong>區域（Region）</strong>，另外還有更多<strong>節點位置（Edge Location）</strong>，讓 CloudFront 這類服務降低延遲。</li>
+<li>最新的區域清單請看 AWS 官方的<a href="https://aws.amazon.com/about-aws/global-infrastructure/">全球基礎設施頁面</a>。</li>
+<li>如果你的系統必須跟某個外部服務「實體上很近」（例如廣告交易平台要求極低延遲），能不能用 AWS 要看那附近有沒有區域。</li>
+</ul>
+<h3 id="綁定-lock-in"><a class="anchor" href="#綁定-lock-in" aria-hidden="true">#</a>⛓ 綁定（Lock-in）</h3>
+<ul>
+<li>綁定可能完全沒問題，也可能是重大風險。重點是<strong>有意識地做決定</strong>，並考慮費用、營運、業務持續性與競爭上的風險。</li>
+<li>原則：<strong>用越多 AWS 專屬服務，綁得越深</strong>，以後換供應商要花的時間和錢越多。</li>
+<li><strong>容易搬家的</strong>：虛擬伺服器、標準資料庫（EC2、RDS 的 MySQL/PostgreSQL、EMR、ElastiCache 大致都有對應的開源或其他廠商方案）。</li>
+<li><strong>AWS 專屬但別家有類似品的</strong>：負載平衡器、IAM。</li>
+<li><strong>幾乎沒有對等替代品的</strong>（原文當時的判斷）：Lambda、API Gateway、Kinesis、Redshift、DynamoDB。</li>
+<li>關鍵問題：工程師是不是正在<strong>圍繞著非開源、不可替換的 AWS 服務</strong>設計整個系統？</li>
+<li>原文也提到有些公司遇過費用失控、被「雲端監獄」困住的故事。</li>
+</ul>
+<h3 id="混用與混合雲"><a class="anchor" href="#混用與混合雲" aria-hidden="true">#</a>混用與混合雲</h3>
+<ul>
+<li><strong>混用多家</strong>：很多客戶把 AWS 和其他服務一起用。例如舊系統或機密資料放在代管業者，其他放 AWS；或只用 S3，其他都在別家。不過從零開始的小新創，通常只選 AWS 或 Google Cloud 其中一家。</li>
+<li><strong>混合雲</strong>：大型企業常見「私有雲或自家機房 + AWS」的混合部署。</li>
+</ul>
+<h3 id="誰在用"><a class="anchor" href="#誰在用" aria-hidden="true">#</a>誰在用？</h3>
+<p>原文當時列出的 AWS 客戶包括 Netflix、Pinterest、Airbnb、Expedia、Yelp 等；Azure 有 NBC Universal、3M 等；Google Cloud 有 Snapchat、Best Buy 等。（客戶名單會變動，僅供參考。）</p>
+<h2 id="該用哪些服務"><a class="anchor" href="#該用哪些服務" aria-hidden="true">#</a>該用哪些服務？</h2>
+<p>原文當時說 AWS 大約有一百個服務。多數客戶的狀況是：<strong>少數幾個重度使用、幾個輕度使用，其餘完全不用</strong>。而且<strong>不是 AWS 有的服務你就該用</strong>：有些服務用途很窄、不成熟、太有主見或限制很多，自己做可能更好。</p>
+<p>原文把服務分成以下幾類（括號內是原文標記）：</p>
+<h3 id="1-必學的基礎設施-中小型使用者最先要懂的"><a class="anchor" href="#1-必學的基礎設施-中小型使用者最先要懂的" aria-hidden="true">#</a>1. 必學的基礎設施（中小型使用者最先要懂的）</h3>
+<ul>
+<li><strong>IAM</strong>：帳號與身分（一開始就要想清楚！）</li>
+<li><strong>EC2</strong>：虛擬伺服器，以及相關元件：<ul>
+<li><strong>AMI</strong>：機器映像檔（開機用的範本）</li>
+<li><strong>負載平衡器</strong>：CLB、ALB</li>
+<li><strong>Auto Scaling</strong>：依負載自動增減伺服器</li>
+<li><strong>EBS</strong>：掛在網路上的硬碟</li>
+<li><strong>彈性 IP（Elastic IP）</strong>：固定的 IP 位址</li>
+</ul>
+</li>
+<li><strong>S3</strong>：檔案儲存</li>
+<li><strong>Route 53</strong>：DNS 與網域註冊</li>
+<li><strong>VPC</strong>：虛擬網路與網路安全（你一定會用到）</li>
+<li><strong>CloudFront</strong>：內容傳遞網路（CDN）</li>
+<li><strong>CloudWatch</strong>：監控、警示、通知</li>
+</ul>
+<h3 id="2-代管服務-你也能自己架-但交給-aws-管"><a class="anchor" href="#2-代管服務-你也能自己架-但交給-aws-管" aria-hidden="true">#</a>2. 代管服務（你也能自己架，但交給 AWS 管）</h3>
+<ul>
+<li><strong>RDS</strong>：代管關聯式資料庫（MySQL、PostgreSQL、Amazon 自家的 Aurora）</li>
+<li><strong>EMR</strong>：代管 Hadoop（大數據運算）</li>
+<li><strong>Elasticsearch</strong>：代管搜尋引擎</li>
+<li><strong>ElastiCache</strong>：代管 Redis 與 Memcached（快取）</li>
+</ul>
+<h3 id="3-選用但重要的基礎設施"><a class="anchor" href="#3-選用但重要的基礎設施" aria-hidden="true">#</a>3. 選用但重要的基礎設施</h3>
+<p>比較少人知道，但很有用。你可能有正當理由選別的方案，要仔細評估：</p>
+<ul>
+<li>⛓ <strong>Lambda</strong>：「無伺服器」執行小型程式</li>
+<li><strong>CloudTrail</strong>：記錄所有 AWS API 操作，用於稽核（常被忽略，但很重要）</li>
+<li>⛓🕍 <strong>CloudFormation</strong>：用範本描述並建立一整組 AWS 資源</li>
+<li>🕍 <strong>Elastic Beanstalk</strong>：PaaS 方式部署 Java、.NET、PHP、Node.js、Python、Ruby、Go、Docker 應用程式</li>
+<li>🐥 <strong>EFS</strong>：網路檔案系統（相容 NFSv4.1）</li>
+<li>⛓🕍 <strong>ECS</strong>：Docker 容器叢集管理（Docker 也可以不透過 ECS 直接用）</li>
+<li>🕍 <strong>EKS</strong>：Kubernetes 容器叢集管理</li>
+<li>⛓ <strong>ECR</strong>：私有的 Docker 映像檔倉庫</li>
+<li>🐥 <strong>Config</strong>：記錄 AWS 設定的清單、歷史與變更通知</li>
+<li>🐥 <strong>X-Ray</strong>：分散式應用程式（例如微服務）的追蹤與除錯</li>
+</ul>
+<h3 id="4-特定用途的基礎設施"><a class="anchor" href="#4-特定用途的基礎設施" aria-hidden="true">#</a>4. 特定用途的基礎設施</h3>
+<p>針對特定情境，符合需求才評估。很多是 AWS 專屬架構，容易被綁定：</p>
+<ul>
+<li>⛓ <strong>DynamoDB</strong>：低延遲的 NoSQL 鍵值資料庫</li>
+<li>⛓ <strong>Glacier</strong>：比 S3 慢但便宜的封存儲存</li>
+<li>⛓ <strong>Kinesis</strong>：串流資料服務</li>
+<li>⛓ <strong>SQS</strong>：訊息佇列</li>
+<li>⛓ <strong>Redshift</strong>：資料倉儲</li>
+<li>🐥 <strong>QuickSight</strong>：商業智慧（BI）報表</li>
+<li><strong>SES</strong>：收發行銷或交易用的電子郵件</li>
+<li>⛓ <strong>API Gateway</strong>：代理、管理、保護 API 呼叫</li>
+<li>⛓ <strong>IoT</strong>：裝置與 AWS 之間的雙向通訊（HTTP、WebSocket、MQTT）</li>
+<li>⛓ <strong>WAF</strong>：網站應用程式防火牆</li>
+<li>⛓ <strong>KMS</strong>：安全保存與管理加密金鑰</li>
+<li><strong>Inspector</strong>：資安檢查</li>
+<li><strong>Trusted Advisor</strong>：自動給你省錢或改善的建議</li>
+<li>🐥 <strong>Certificate Manager</strong>：管理 SSL/TLS 憑證</li>
+<li>🐥⛓ <strong>Fargate</strong>：不用管伺服器就能跑容器（給 ECS、EKS 用）</li>
+</ul>
+<h3 id="5-複合型服務"><a class="anchor" href="#5-複合型服務" aria-hidden="true">#</a>5. 複合型服務</h3>
+<p>解決複雜問題的完整服務，可能讓你綁定。大公司可能已經有自己的團隊在做：</p>
+<ul>
+<li><strong>Machine Learning</strong>：機器學習模型訓練與分類</li>
+<li><strong>Lex</strong>：語音辨識與自然語言理解</li>
+<li><strong>Polly</strong>：文字轉語音</li>
+<li><strong>Rekognition</strong>：影像辨識</li>
+<li>⛓🕍 <strong>Data Pipeline</strong>：代管的資料搬移與轉換（ETL）</li>
+<li>⛓🕍 <strong>SWF</strong>：分散式工作流程的狀態追蹤</li>
+<li>⛓🕍 <strong>Lumberyard</strong>：3D 遊戲引擎</li>
+</ul>
+<h3 id="6-行動-app-開發"><a class="anchor" href="#6-行動-app-開發" aria-hidden="true">#</a>6. 行動 App 開發</h3>
+<ul>
+<li><strong>SNS</strong>：App 推播與其他通知</li>
+<li>⛓🕍 <strong>Cognito</strong>：使用者登入（可用 Facebook、Twitter 等帳號）</li>
+<li><strong>Device Farm</strong>：在雲端用真實手機測試 App</li>
+<li><strong>Mobile Analytics</strong>：App 使用分析</li>
+<li>🕍 <strong>Mobile Hub</strong>：完整的行動 App 框架</li>
+</ul>
+<h3 id="7-企業服務"><a class="anchor" href="#7-企業服務" aria-hidden="true">#</a>7. 企業服務</h3>
+<p>有大量企業雲端或混合雲需求時才相關：</p>
+<ul>
+<li><strong>AppStream</strong>：在雲端執行 Windows 應用程式</li>
+<li><strong>WorkSpaces</strong>：雲端 Windows 桌面</li>
+<li><strong>WorkDocs</strong>：企業文件分享</li>
+<li><strong>WorkMail</strong>：企業郵件與行事曆</li>
+<li><strong>Directory Service</strong>：雲端上的 Microsoft Active Directory</li>
+<li><strong>Direct Connect</strong>：公司機房到 AWS 的專線</li>
+<li><strong>Storage Gateway</strong>：自家 IT 與雲端儲存之間的橋樑</li>
+<li><strong>Service Catalog</strong>：IT 服務核准與合規</li>
+</ul>
+<h3 id="8-大概不用知道的服務"><a class="anchor" href="#8-大概不用知道的服務" aria-hidden="true">#</a>8. 大概不用知道的服務</h3>
+<p>原文非正式調查發現這些服務用的人不多，而且通常有原因：</p>
+<ul>
+<li><strong>Snowball</strong>：用實體設備寄送 PB 級資料進出 AWS</li>
+<li><strong>Snowmobile</strong>：EB 級資料，用整台貨櫃車載硬碟</li>
+<li><strong>CodeCommit</strong>：Git 服務（你大概已經在用 GitHub）</li>
+<li>🕍 <strong>CodePipeline</strong>：持續整合（你大概已經有其他方案）</li>
+<li>🕍 <strong>CodeDeploy</strong>：把程式部署到 EC2（同上）</li>
+<li>🕍 <strong>OpsWorks</strong>：用 Chef 或 Puppet 管理部署</li>
+</ul>
+<blockquote>
+<p>想看更白話的服務介紹，原文推薦 <a href="https://www.expeditedssl.com/aws-in-plain-english">AWS in Plain English</a>（內容也較舊）。</p>
+</blockquote>
+<h2 id="服務對照表-aws-與其他選擇"><a class="anchor" href="#服務對照表-aws-與其他選擇" aria-hidden="true">#</a>服務對照表：AWS 與其他選擇</h2>
+<p>原文整理了一張「AWS 服務 ↔ 其他雲 ↔ 開源自建」的對照表。下面是精簡後的中文版。<strong>注意：這是原文當時（約 2017–2020 年）的對照，很多名稱已改，而且每一格之間都有細微功能差異，只能當粗略參考。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>AWS</th>
+<th>Google Cloud</th>
+<th>Microsoft Azure</th>
+<th>其他廠商 / 開源自建</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>虛擬伺服器</td>
+<td>EC2</td>
+<td>Compute Engine</td>
+<td>Virtual Machines</td>
+<td>DigitalOcean；OpenStack</td>
+</tr>
+<tr>
+<td>PaaS 平台</td>
+<td>Elastic Beanstalk</td>
+<td>App Engine</td>
+<td>Web Apps</td>
+<td>Heroku；Cloud Foundry</td>
+</tr>
+<tr>
+<td>無伺服器 / 微服務</td>
+<td>Lambda、API Gateway</td>
+<td>Cloud Functions</td>
+<td>Functions</td>
+<td>開源 API 閘道：Kong、Tyk</td>
+</tr>
+<tr>
+<td>容器叢集管理</td>
+<td>ECS、EKS、Fargate</td>
+<td>Kubernetes Engine</td>
+<td>Container Service</td>
+<td>Kubernetes、Mesos</td>
+</tr>
+<tr>
+<td>物件儲存</td>
+<td>S3</td>
+<td>Cloud Storage</td>
+<td>Storage Account</td>
+<td>DigitalOcean Spaces；MinIO、Swift</td>
+</tr>
+<tr>
+<td>區塊儲存（硬碟）</td>
+<td>EBS</td>
+<td>Persistent Disk</td>
+<td>Storage Account</td>
+<td>DigitalOcean Volumes；NFS</td>
+</tr>
+<tr>
+<td>關聯式資料庫</td>
+<td>RDS</td>
+<td>Cloud SQL</td>
+<td>SQL Database</td>
+<td>MySQL、PostgreSQL</td>
+</tr>
+<tr>
+<td>分散式關聯資料庫</td>
+<td>（原文當時無）</td>
+<td>Cloud Spanner</td>
+<td>PostgreSQL Hyperscale (Citus)</td>
+<td>CockroachDB</td>
+</tr>
+<tr>
+<td>鍵值 / 欄式資料庫</td>
+<td>DynamoDB</td>
+<td>Cloud Datastore</td>
+<td>Tables、DocumentDB</td>
+<td>Cassandra、CouchDB、Redis</td>
+</tr>
+<tr>
+<td>記憶體快取</td>
+<td>ElastiCache</td>
+<td>App Engine Memcache</td>
+<td>Redis Cache</td>
+<td>Memcached、Redis</td>
+</tr>
+<tr>
+<td>搜尋</td>
+<td>CloudSearch、Elasticsearch</td>
+<td>—</td>
+<td>Search</td>
+<td>Algolia、Elastic Cloud；Elasticsearch、Solr</td>
+</tr>
+<tr>
+<td>資料倉儲</td>
+<td>Redshift</td>
+<td>BigQuery</td>
+<td>SQL Data Warehouse</td>
+<td>Oracle、IBM、SAP；Greenplum</td>
+</tr>
+<tr>
+<td>商業智慧報表</td>
+<td>QuickSight</td>
+<td>Data Studio</td>
+<td>Power BI</td>
+<td>Tableau</td>
+</tr>
+<tr>
+<td>訊息傳遞</td>
+<td>SQS、SNS、IoT</td>
+<td>Pub/Sub</td>
+<td>Service Bus</td>
+<td>RabbitMQ、Kafka</td>
+</tr>
+<tr>
+<td>串流資料</td>
+<td>Kinesis</td>
+<td>Dataflow</td>
+<td>Event Hubs</td>
+<td>Kafka Streams、Flink、Spark Streaming</td>
+</tr>
+<tr>
+<td>MapReduce 大數據</td>
+<td>EMR</td>
+<td>Dataproc</td>
+<td>HDInsight</td>
+<td>Hadoop</td>
+</tr>
+<tr>
+<td>監控</td>
+<td>CloudWatch</td>
+<td>Stackdriver Monitoring</td>
+<td>Monitor</td>
+<td>Prometheus</td>
+</tr>
+<tr>
+<td>追蹤（Tracing）</td>
+<td>X-Ray</td>
+<td>Stackdriver Trace</td>
+<td>Application Insights</td>
+<td>Datadog、New Relic；Zipkin、Jaeger</td>
+</tr>
+<tr>
+<td>指標管理與圖表</td>
+<td>—</td>
+<td>—</td>
+<td>Application Insights</td>
+<td>Graphite、InfluxDB、Grafana、Prometheus</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>CloudFront</td>
+<td>Cloud CDN</td>
+<td>CDN</td>
+<td>Akamai、Fastly、Cloudflare</td>
+</tr>
+<tr>
+<td>負載平衡</td>
+<td>CLB / ALB</td>
+<td>Load Balancing</td>
+<td>Load Balancer、Application Gateway</td>
+<td>nginx、HAProxy</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Route 53</td>
+<td>Cloud DNS</td>
+<td>DNS</td>
+<td>BIND</td>
+</tr>
+<tr>
+<td>電子郵件寄送</td>
+<td>SES</td>
+<td>—</td>
+<td>—</td>
+<td>SendGrid、Postmark</td>
+</tr>
+<tr>
+<td>Git 程式碼代管</td>
+<td>CodeCommit</td>
+<td>Cloud Source Repositories</td>
+<td>Visual Studio Team Services</td>
+<td>GitHub、Bitbucket；GitLab</td>
+</tr>
+<tr>
+<td>使用者登入驗證</td>
+<td>Cognito</td>
+<td>Firebase Authentication</td>
+<td>Azure Active Directory</td>
+<td>—</td>
+</tr>
+<tr>
+<td>行動 App 分析</td>
+<td>Mobile Analytics</td>
+<td>Firebase Analytics</td>
+<td>HockeyApp</td>
+<td>Mixpanel</td>
+</tr>
+<tr>
+<td>行動 App 測試</td>
+<td>Device Farm</td>
+<td>Firebase Test Lab</td>
+<td>Xamarin Test Cloud</td>
+<td>BrowserStack、Sauce Labs</td>
+</tr>
+<tr>
+<td>SSL/TLS 憑證</td>
+<td>Certificate Manager</td>
+<td>—</td>
+<td>—</td>
+<td>Let&#39;s Encrypt 等憑證機構</td>
+</tr>
+<tr>
+<td>語音辨識 / 語意理解</td>
+<td>Transcribe、Lex</td>
+<td>Speech API、Natural Language API</td>
+<td>Cognitive Services</td>
+<td>spaCy、Apache OpenNLP</td>
+</tr>
+<tr>
+<td>文字轉語音</td>
+<td>Polly</td>
+<td>—</td>
+<td>—</td>
+<td>eSpeak、MaryTTS</td>
+</tr>
+<tr>
+<td>影像辨識</td>
+<td>Rekognition</td>
+<td>Vision API</td>
+<td>Cognitive Services</td>
+<td>TensorFlow、OpenCV</td>
+</tr>
+<tr>
+<td>文字辨識（OCR）</td>
+<td>Textract（文件）、Rekognition（照片）</td>
+<td>Cloud Vision API</td>
+<td>Computer Vision API</td>
+<td>Tesseract</td>
+</tr>
+<tr>
+<td>翻譯</td>
+<td>Translate</td>
+<td>Translate</td>
+<td>Translator Text API</td>
+<td>Apertium</td>
+</tr>
+<tr>
+<td>檔案分享同步</td>
+<td>WorkDocs</td>
+<td>Google Docs</td>
+<td>OneDrive</td>
+<td>Dropbox、Box；ownCloud</td>
+</tr>
+<tr>
+<td>機器學習平台</td>
+<td>SageMaker</td>
+<td>ML Engine、AutoML</td>
+<td>ML Studio</td>
+<td>—</td>
+</tr>
+<tr>
+<td>敏感資料防外洩</td>
+<td>Macie</td>
+<td>Cloud DLP</td>
+<td>Information Protection</td>
+<td>—</td>
+</tr>
+</tbody></table>
+</div><p>原文另外有「Google 內部系統」一欄（例如 Borg、Bigtable、Spanner、MapReduce），那是 Google 自用的系統，有興趣可看原文表格與論文連結。另外，原文把 DynamoDB 列為「分散式鎖」的一種<strong>較弱</strong>選擇，正式的鎖管理通常用 ZooKeeper、etcd、Consul。</p>
+<h2 id="產品成熟度與發布時間"><a class="anchor" href="#產品成熟度與發布時間" aria-hidden="true">#</a>產品成熟度與發布時間</h2>
+<p>原文強調：<strong>要知道每個 AWS 產品的成熟度</strong>。新服務可能還不穩、功能少、文件不全。原文附了一張大表，列出每個服務的首次發布時間、是否正式可用、有沒有 CLI 支援、是否符合 HIPAA、PCI-DSS。</p>
+<p>幾個重點：</p>
+<ul>
+<li><strong>最早期的服務</strong>：SQS（2006-07）、S3（2006-03）、EC2（2006-08）——這三個是 AWS 的元老。</li>
+<li><strong>2009–2012 年</strong>：CloudWatch、VPC、RDS、SNS、EMR、IAM、Route 53、Elastic Beanstalk、CloudFormation、DynamoDB、Glacier 等陸續推出。</li>
+<li><strong>2014 年</strong>：Lambda、ECS、KMS、CodeDeploy。</li>
+<li><strong>2015–2016 年</strong>（原文標為 🐥 較新）：API Gateway、EFS、IoT、WAF、Certificate Manager、Athena、Batch、Rekognition、Polly、X-Ray 等。</li>
+<li><strong>2018 年</strong>：EKS。</li>
+<li><strong>已淘汰或接近淘汰</strong>（原文當時）：SimpleDB 被標為「接近淘汰」，Flexible Payments Service 已退役，Silk、Fulfillment Web Service 狀態不明。</li>
+<li>並非每個服務在每個區域都有，可查官方的<a href="https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/">區域服務清單</a>。</li>
+<li>合規欄位有很多附註，例如原文當時：RDS 只有部分資料庫引擎符合 HIPAA、API Gateway 的快取功能不在 HIPAA 範圍內。<strong>合規範圍變動很頻繁，請以官方最新清單為準。</strong></li>
+</ul>
+<h2 id="合規-compliance"><a class="anchor" href="#合規-compliance" aria-hidden="true">#</a>合規（Compliance）</h2>
+<ul>
+<li>很多應用程式對可靠性、資安、資料隱私有嚴格要求。AWS 的<a href="https://aws.amazon.com/compliance/">合規頁面</a>列出它取得的認證，例如 <strong>PCI DSS Level 1</strong>（信用卡資料）、<strong>SOC 1、2、3</strong>、<strong>HIPAA</strong>（美國醫療資料）、<strong>ISO 9001</strong> 等。</li>
+<li><strong>共同責任模型（Shared Responsibility Model）</strong>：雲端資安是雙方一起負責。AWS 負責「雲端本身」的安全（機房、硬體、底層網路），你負責「你放在雲端上的東西」的安全（帳號權限、設定、資料加密）。<strong>AWS 有合規認證，不代表你的系統自動合規。</strong></li>
+<li>需求很大時，可以找專門協助 AWS 合規、資安、稽核的第三方廠商。</li>
+<li>原文提到：在中國境內通常可以連到中國境外的 AWS，但偶爾會不穩；中國境內也有獨立營運的 AWS 區域。</li>
+</ul>
+<h2 id="取得協助與支援"><a class="anchor" href="#取得協助與支援" aria-hidden="true">#</a>取得協助與支援</h2>
+<ul>
+<li><strong>論壇</strong>：很多問題先搜尋社群討論，看是不是已知問題。</li>
+<li><strong>付費支援（Premium Support）</strong>：AWS 有好幾個等級。<ul>
+<li>原文當時：最低的「Developer」等級可以開支援工單，回應時間 12 到 24 小時，最低月費 29 美元，用量大時改成依帳單金額的百分比計費。（<strong>價格與等級請以官方最新頁面為準。</strong>）</li>
+<li>更高等級很貴，可能讓帳單增加最多約 10%。很多大公司也從不買這個等級，它比較適合需要快速處理深層問題的中大型公司。</li>
+<li>更大的客戶可買企業支援，有專屬技術客戶經理（TAM）和更短的回應時間承諾。</li>
+<li>原文坦白說：付費支援好不好用有爭議，支援人員不一定有足夠資訊或權限解決你的問題。</li>
+</ul>
+</li>
+<li>🔹 <strong>彈性架構可以減少對支援的依賴</strong>：你不應該常常靠 AWS 解決問題。例如：<ul>
+<li>能輕鬆重建一台新伺服器，就不用急著解決某台 EC2 上罕見的核心問題。</li>
+<li>EBS 有最近的快照，就能在支援處理前自己還原。</li>
+<li>一個可用區域出問題，你應該能切到另一個可用區域。</li>
+</ul>
+</li>
+<li><strong>客戶經理（Account Manager）</strong>：每月花費達到數千美元以上時，可能會被分配（或可以主動要求）專屬客戶經理。就算沒買付費支援也很有幫助，建議跟他們建立好關係；公司這邊指定<strong>單一窗口</strong>，避免讓對方混亂。</li>
+<li><strong>聯絡 AWS</strong>：官方<a href="https://aws.amazon.com/contact-us/">聯絡頁面</a>。</li>
+<li><strong>顧問與代管服務</strong>：AWS 有很多<a href="https://aws.amazon.com/partners/consulting/">顧問合作夥伴</a>和代管服務夥伴。大型顧問不便宜，但可能幫你一開始就把架構做對，長期反而省錢。</li>
+<li><strong>AWS 專業服務（Professional Services）</strong>：AWS 自己也提供顧問服務。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>服務限制（Limits / Quotas）</strong>：很多資源都有數量上限。這其實是好事，避免你不小心花大錢。要提高上限需要申請；有些很容易提高，有些不行，而且<strong>不是所有限制都有公開</strong>。<ul>
+<li><strong>查目前的限制和用量</strong>：有些可以從服務 API 查，有些從 Trusted Advisor 查，有些都不行只能問支援。原文推薦開源工具 <a href="https://github.com/jantman/awslimitchecker">awslimitchecker</a> 自動檢查。</li>
+</ul>
+</li>
+<li>🔸 <strong>服務條款很長</strong>：<a href="https://aws.amazon.com/service-terms/">AWS 服務條款</a>大部分是制式內容，但有每個服務的重要限制。特別是：<strong>很多 AWS 服務禁止用在攸關生命安全的系統</strong>。（原文還幽默地提到條款裡有一條關於「殭屍末日」的例外條款。）</li>
+<li>🔸 <strong>原文在「什麼時候用」提到的費用問題</strong>：AWS 費用通常比簡單平台略高，帳單管理是很大的主題，另有專章說明。</li>
+</ul>
+<h2 id="相關主題"><a class="anchor" href="#相關主題" aria-hidden="true">#</a>相關主題</h2>
+<ul>
+<li><a href="https://www.openstack.org/">OpenStack</a>：開源的私有雲方案，一些不想用公有雲的大公司會採用。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>服務數量</strong>：原文說「大約一百個」；現在 AWS 已超過兩百個服務。</li>
+<li><strong>區域</strong>：原文說「十幾個區域」；現在已有三十多個區域。2025 年 AWS 也在台灣開設了亞太（台北）區域。最新數量請以<a href="https://aws.amazon.com/about-aws/global-infrastructure/">官方全球基礎設施頁面</a>為準。</li>
+<li><strong>市占與營收數字</strong>：原文引用 2016 年市占 31%、2020 年第一季的營收數字，都已過時。AWS 目前仍是最大的公有雲供應商，但精確數字請查最新報告。</li>
+<li><strong>服務改名、停止或被取代</strong>（原文列表中的服務）：<ul>
+<li>原文說 Elasticsearch Service；現在已改名為 <strong>Amazon OpenSearch Service</strong>（2021 年）。</li>
+<li>原文說 Mobile Hub、Mobile Analytics；現在 Mobile Hub 已被 <strong>AWS Amplify</strong> 取代，Mobile Analytics 早已併入 Pinpoint。</li>
+<li>原文說 OpsWorks；現在 OpsWorks（Stacks、Chef Automate、Puppet Enterprise）已於 <strong>2024 年停止服務</strong>。</li>
+<li>原文說 Lumberyard；現在已轉為開源的 <strong>Open 3D Engine（O3DE）</strong>，交由 Linux 基金會管理。</li>
+<li>原文說 Glacier 是獨立服務；現在主要以 <strong>S3 Glacier 儲存類別</strong>的形式使用。</li>
+<li>原文說 Kinesis Firehose；現在改名為 <strong>Amazon Data Firehose</strong>。</li>
+<li>原文說 Machine Learning（舊版）；現在機器學習主力是 <strong>SageMaker</strong>，生成式 AI 則有 <strong>Amazon Bedrock</strong>（2023 年推出）。</li>
+<li>原文說 WorkDocs；WorkDocs 已於 2025 年停止支援。</li>
+<li>原文說 Snowmobile；Snowmobile 已不再提供。</li>
+<li>原文說 Data Pipeline、CodeCommit；這兩個在 2024 年起都曾宣布不再開放給新客戶，後續政策有調整，<strong>請以官方最新公告為準</strong>。</li>
+<li>原文說 Alexa Top Sites、Alexa Web Information Service；Alexa.com 已於 2022 年關閉，這些服務也隨之結束。</li>
+</ul>
+</li>
+<li><strong>其他雲的名稱也改了</strong>：Google 的 Container Engine 現在叫 GKE、Stackdriver 現在是 Google Cloud Observability、Data Studio 改名 Looker Studio、Cloud Datastore 已併入 Firestore；微軟的 Azure Active Directory 改名 <strong>Microsoft Entra ID</strong>、Visual Studio Team Services 改名 <strong>Azure DevOps</strong>。</li>
+<li><strong>綁定的判斷</strong>：原文說 Lambda、DynamoDB 等「沒有對等替代品」；現在各大雲都有類似的無伺服器函式與 NoSQL 服務，但程式碼與設定仍無法直接搬，綁定的觀念仍然適用。</li>
+<li><strong>求助管道</strong>：原文說「AWS 論壇」；現在官方社群問答平台是 <strong>AWS re:Post</strong>（2021 年推出，取代舊論壇）。</li>
+<li><strong>服務限制</strong>：原文說要開支援工單申請提高上限；現在大部分可以在 <strong>Service Quotas</strong> 主控台直接查詢和申請。</li>
+<li><strong>合規</strong>：AWS 的合規認證清單和各服務的合規範圍一直在增加，請查官方的「Services in Scope」頁面。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 公司只是想架一個簡單的部落格網站，原文建議直接用 AWS 嗎？</summary>
+
+<p>不一定。原文說如果主要目標只是放網站或部落格、不打算開發複雜的服務，一般網站代管服務就夠了；想少管維運的簡單服務也可以考慮 Heroku 這類 PaaS。AWS 很強大，但即使是簡單需求，要「做對」也需要更多知識。</p>
+</details>
+
+<details>
+<summary>Q2. 區域（Region）和可用區域（AZ）有什麼差別？</summary>
+
+<p>區域是一個地理位置（例如東京），彼此獨立；可用區域是同一個區域裡實體分開的機房群，彼此用低延遲網路連接，一個遇到災害不應影響另一個。要做高可用，第一步通常是把服務分散在多個可用區域。</p>
+</details>
+
+<details>
+<summary>Q3. AWS 已經通過 PCI DSS、HIPAA 等認證，我的系統是不是就自動合規了？</summary>
+
+<p>不是。依照共同責任模型，AWS 負責雲端本身（機房、硬體、底層）的安全，你要負責自己的設定、帳號權限、資料保護等。AWS 的認證只是基礎，你自己的部分仍要符合規範。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#general-information">原文：General Information</a></li>
+<li><a href="https://github.com/open-guides/og-aws#which-services-to-use">原文：Which Services to Use</a></li>
+<li><a href="https://github.com/open-guides/og-aws#service-matrix">原文：Service Matrix</a></li>
+<li><a href="https://aws.amazon.com/about-aws/global-infrastructure/">AWS 全球基礎設施（區域與可用區域）</a></li>
+<li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/">AWS 共同責任模型</a></li>
+<li><a href="https://docs.aws.amazon.com/general/latest/gr/Welcome.html">AWS General Reference（共通觀念、端點、ARN）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="intro.html"><small>上一章</small>🧭 關於這份指南</a>
+    <a class="pg next" href="learning.html"><small>下一章</small>🎓 學習與認證</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#aws-和其他選擇怎麼比">AWS 和其他選擇怎麼比？</a></li><li><a href="#該用哪些服務">該用哪些服務？</a></li><li><a href="#服務對照表-aws-與其他選擇">服務對照表：AWS 與其他選擇</a></li><li><a href="#產品成熟度與發布時間">產品成熟度與發布時間</a></li><li><a href="#合規-compliance">合規（Compliance）</a></li><li><a href="#取得協助與支援">取得協助與支援</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#相關主題">相關主題</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

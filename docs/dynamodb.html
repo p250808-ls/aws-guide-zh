@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynamoDB｜AWS 白話自學指南</title>
+<meta name="description" content="DynamoDB 是 AWS 自己開發、不用管伺服器的「超大型鍵值資料庫」，再多的資料和流量都能撐，但用法和傳統 SQL 資料庫很不一樣。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="dynamodb">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="active">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第四站：資料庫與儲存</div>
+  <h1 class="page-title"><span class="ico">⚡</span>DynamoDB：AWS 自家的 NoSQL 資料庫</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> DynamoDB 是 AWS 自己開發、不用管伺服器的「超大型鍵值資料庫」，再多的資料和流量都能撐，但用法和傳統 SQL 資料庫很不一樣。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>DynamoDB 是一種 <a href="https://en.wikipedia.org/wiki/NoSQL">NoSQL</a> 資料庫，重點是<strong>速度快、彈性大、可以無限擴充</strong>。</p>
+<p>傳統的關聯式資料庫（例如 MySQL）用很多張表格，靠 SQL 把表格「關聯」起來查詢。DynamoDB 不一樣：你主要是用「鍵（Key）」直接拿資料，像查字典一樣，給一個字就馬上翻到那一頁。它不擅長複雜的交叉查詢，但在「依鍵快速存取」這件事上，不管資料量多大都能維持穩定的速度。</p>
+<p>你不用開機器、不用裝軟體、不用升級版本，建一張表就能用。費用依「讀寫流量（吞吐量）」和「儲存空間」計算。</p>
+<p><strong>生活比喻：</strong> DynamoDB 像是一整面「超大置物櫃牆」。每個格子有編號（主鍵），你報出編號就能立刻拿到東西，不管櫃子有幾百萬格都一樣快。但如果你問「幫我找出所有放紅色東西的格子」，它就很吃力了——除非你事先做好「紅色物品索引表」（次要索引）。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>存取模式很清楚、主要靠「鍵」查資料，例如使用者資料、購物車、遊戲分數、裝置狀態。</li>
+<li>流量很大或忽高忽低，需要自動擴充。</li>
+<li>搭配 Lambda 等無伺服器架構，不想管任何資料庫伺服器。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>需要複雜查詢、多表 JOIN、臨時報表分析 → 用 RDS / Aurora 這類關聯式資料庫，或把資料匯到分析服務。</li>
+<li>很在意「之後能換到別家雲端」→ DynamoDB 是 AWS 專屬，搬走很費工（見下方「替代方案與綁定」）。</li>
+<li>單筆資料很大（超過 400 KB）→ 大檔案放 S3，DynamoDB 只存網址。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Table</td>
+<td>資料表</td>
+<td>存放資料的地方</td>
+</tr>
+<tr>
+<td>Item</td>
+<td>項目</td>
+<td>一筆資料，類似表格的一列</td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td>屬性</td>
+<td>項目裡的欄位</td>
+</tr>
+<tr>
+<td>Primary Key</td>
+<td>主鍵</td>
+<td>用來找到每筆資料的唯一編號</td>
+</tr>
+<tr>
+<td>Partition Key（Hash Key）</td>
+<td>分割區索引鍵</td>
+<td>主鍵的第一部分，決定資料存在哪個分割區</td>
+</tr>
+<tr>
+<td>Sort Key（Range Key）</td>
+<td>排序索引鍵</td>
+<td>主鍵的第二部分（可選），同一個分割區鍵下的資料依它排序</td>
+</tr>
+<tr>
+<td>Secondary Index</td>
+<td>次要索引</td>
+<td>讓你用主鍵以外的欄位來查資料</td>
+</tr>
+<tr>
+<td>GSI / LSI</td>
+<td>全域 / 本機次要索引</td>
+<td>兩種次要索引，GSI 較常用、較彈性</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>分割區</td>
+<td>DynamoDB 在背後把資料切成很多塊分散存放</td>
+</tr>
+<tr>
+<td>Throughput（RCU / WCU）</td>
+<td>吞吐量（讀取 / 寫入容量單位）</td>
+<td>每秒能處理多少讀寫，影響費用</td>
+</tr>
+<tr>
+<td>Hot Partition</td>
+<td>熱分割區</td>
+<td>流量集中在少數鍵上，導致某塊分割區過載</td>
+</tr>
+<tr>
+<td>DynamoDB Streams</td>
+<td>變更串流</td>
+<td>依序記錄資料表的每一筆變更</td>
+</tr>
+<tr>
+<td>Global Tables</td>
+<td>全域資料表</td>
+<td>資料自動同步到多個區域</td>
+</tr>
+</tbody></table>
+</div><h2 id="兩種容量模式-補充"><a class="anchor" href="#兩種容量模式-補充" aria-hidden="true">#</a>兩種容量模式（補充）</h2>
+<p>DynamoDB 的費用和「讀寫容量」怎麼設定有關，現在有兩種模式可選：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比較</th>
+<th>佈建容量（Provisioned）</th>
+<th>隨需容量（On-Demand）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>怎麼設定</td>
+<td>事先指定每秒讀寫多少（RCU / WCU），可搭配自動調整</td>
+<td>不用設定，用多少算多少</td>
+</tr>
+<tr>
+<td>適合</td>
+<td>流量穩定、可預測</td>
+<td>流量難預測、新服務、偶爾才用</td>
+</tr>
+<tr>
+<td>超過設定時</td>
+<td>請求可能被限流（throttling）</td>
+<td>自動吸收（仍有上限，請以官方文件為準）</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>流量穩定時通常較便宜</td>
+<td>不用估算，免浪費閒置容量</td>
+</tr>
+</tbody></table>
+</div><p><strong>新手建議：</strong> 自學或小專案直接選「隨需容量」，最不容易踩雷，也不會為閒置容量付錢。</p>
+<h2 id="替代方案與綁定"><a class="anchor" href="#替代方案與綁定" aria-hidden="true">#</a>替代方案與綁定</h2>
+<ul>
+<li>⛓ <strong>DynamoDB 是 AWS 專屬產品：</strong> 不像很多 AWS 服務背後是開源軟體，DynamoDB 沒有「介面完全相容」的開源版本。如果你的程式深度依賴它的 API 和功能，日後要換掉會很費工。</li>
+<li><strong>最常見的替代品是 <a href="http://cassandra.apache.org/">Cassandra</a></strong>，一套開源的分散式 NoSQL 資料庫。</li>
+</ul>
+<h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>有本機版可以開發測試：</strong> AWS 提供<a href="https://aws.amazon.com/blogs/aws/dynamodb-local-for-desktop-development/">本機版 DynamoDB（DynamoDB Local）</a>，可以在自己電腦上測試，不用連到真的 AWS、也不會產生費用。</li>
+<li><strong>用 DynamoDB Streams 追蹤變更：</strong> <a href="http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html">DynamoDB Streams</a> 會依序提供資料表的變更紀錄，可用來複製資料、備份，或觸發後續動作（例如資料一變就呼叫 Lambda 寄通知）。</li>
+<li><strong>可以當簡單的鎖（Lock）服務：</strong> 多個程式要搶同一個資源時，可以用 DynamoDB 的條件寫入<a href="https://gist.github.com/ryandotsmith/c95fd21fab91b0823328">實作簡單的鎖</a>。</li>
+<li><strong>主鍵與索引：</strong> 主鍵可以只有一個屬性（只有分割區鍵），也可以是「分割區鍵 + 排序鍵」的組合。想用非主鍵的欄位查詢，就要建立<a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html">次要索引</a>。</li>
+<li><strong>資料型別：</strong> 原文說支援三種基本<a href="http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBMapper.DataTypes.html">資料型別</a>——<strong>數字</strong>、<strong>字串</strong>、<strong>二進位</strong>，每種都有單值和集合版本，也支援 <a href="https://aws.amazon.com/blogs/aws/dynamodb-update-json-and-more/">JSON 文件</a>。（補充：現在還有布林值、空值、清單 List、對應 Map 等型別。）</li>
+<li><strong>全域資料表與備份：</strong> 從 2017 年底開始支援<a href="https://aws.amazon.com/dynamodb/global-tables/">全域資料表</a>（多區域同步）和<a href="https://aws.amazon.com/dynamodb/backup-restore/">備份／還原</a>。</li>
+<li>（補充）<strong>先想好「怎麼查」再設計表：</strong> DynamoDB 的設計重點是存取模式。先列出程式需要哪些查詢，再決定主鍵和索引，不要照搬關聯式資料庫的表格設計。</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>⚠️ <strong>大量匯入資料不方便，還可能留下後遺症（原文時期）：</strong> 原文說 DynamoDB 沒有簡單的批次匯入方式（當時只能透過 <a href="http://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/dp-importexport-ddb-part1.html">Data Pipeline</a>），只能用一般 API 一筆一筆寫。大家常會暫時把寫入容量調很高來加速匯入，但這會<a href="http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GuidelinesForTables.html#GuidelinesForTables.AvoidExcessivePTIncreases">造成問題</a>：<ul>
+<li>調高容量時，DynamoDB 可能把資料表<strong>拆成更多分割區，而且拆了就合不回去</strong>。</li>
+<li>之後把容量調低，總容量會平均分給這些分割區，<strong>每個分割區分到的容量變少</strong>。</li>
+<li>結果是：某個鍵流量稍微集中，就容易把單一分割區塞爆（熱分割區）。</li>
+<li>現在已有「從 S3 匯入」功能和自適應容量，這問題已大幅改善，見「這幾年的變化」。</li>
+</ul>
+</li>
+<li>🔸 <strong>確認資源限制符合需求：</strong> 先看清楚 <a href="http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Limits.html#limits-data-types">DynamoDB 的各種限制</a>。例如<strong>單一項目最大 400 KB</strong>。更大的資料應放在 S3，DynamoDB 裡只存它的網址。</li>
+<li>🔸 <strong>時間序列資料不好處理：</strong> 像「每分鐘一筆的感測器資料」這種時間序列資料，在 DynamoDB 裡容易造成流量集中。一個可能的做法是搭配全域次要索引，並把時間戳記做降頻處理，詳見<a href="https://blogs.aws.amazon.com/bigdata/post/Tx3KPZDXIBJEQ4B/Scaling-Writes-on-Amazon-DynamoDB-Tables-with-Global-Secondary-Indexes">這篇 AWS 文章</a>。</li>
+<li>🔸 <strong>權限設定別漏了索引：</strong> 設定<a href="http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html">細緻的存取權限政策</a>時，記得把資料表的次要索引也寫進政策裡，否則透過索引查詢會被拒絕。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>隨需容量模式（On-Demand，2018）：</strong> 原文說費用依「吞吐量 + 儲存」計算，當時主要要事先設定讀寫容量。現在可以選「隨需模式」，用多少付多少，不用預估流量。2024 年底 AWS 還把隨需模式的價格大幅調降，很多情境下變成預設的好選擇。</li>
+<li><strong>自適應容量（Adaptive Capacity）：</strong> DynamoDB 現在會自動把容量調配給比較忙的分割區，原文提到的「熱分割區」和「拆分後容量變少」問題已大幅減輕（但設計主鍵時仍要盡量讓流量分散）。</li>
+<li><strong>從 S3 匯入 / 匯出到 S3：</strong> 原文說大量匯入只能靠 Data Pipeline 或一筆一筆寫。現在可以直接從 S3 匯入 CSV、JSON 等格式建立新表，也能把資料表匯出到 S3 做分析。Data Pipeline 本身則已進入維護模式、不接受新客戶。</li>
+<li><strong>交易（Transactions，2018）：</strong> 現在支援多筆資料一起成功或一起失敗的交易。</li>
+<li><strong>存留時間（TTL）：</strong> 可以設定項目到期後自動刪除，不額外收費，適合存暫時性資料。</li>
+<li><strong>時間點還原（PITR）：</strong> 可以把資料表還原到過去一段時間內的任一秒。</li>
+<li><strong>DynamoDB Accelerator（DAX）：</strong> 專用的記憶體快取，讓讀取從毫秒級降到微秒級。</li>
+<li><strong>PartiQL：</strong> 可以用類似 SQL 的語法操作 DynamoDB（但底層限制不變，不是真的變成關聯式資料庫）。</li>
+<li><strong>全域資料表新版：</strong> 現在的全域資料表比 2017 年版本更容易設定與管理。</li>
+<li>價格與限制常有調整，請以 AWS 官方文件為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. DynamoDB 單一項目最大可以多大？如果要存一張 5 MB 的圖片怎麼辦？</summary>
+
+<p>單一項目最大 400 KB。5 MB 的圖片應該存到 S3，DynamoDB 裡只存那張圖片在 S3 的網址（或物件鍵）。</p>
+</details>
+
+<details>
+<summary>Q2. 為什麼說 DynamoDB 有「廠商綁定（lock-in）」的風險？</summary>
+
+<p>因為 DynamoDB 是 AWS 專屬產品，沒有介面完全相容的開源版本可以直接替換。程式如果深度依賴它的 API 和功能，日後想搬到別的平台（例如改用 Cassandra）需要大幅改寫。</p>
+</details>
+
+<details>
+<summary>Q3. 想用「Email」查使用者，但主鍵是「使用者 ID」，該怎麼辦？</summary>
+
+<p>建立一個以 Email 為鍵的次要索引（通常是全域次要索引 GSI），就能用 Email 查詢。另外要記得：如果有設定細緻的存取權限政策，也要把這個索引加進政策裡。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#dynamodb">原文英文段落：DynamoDB</a></li>
+<li><a href="http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/">DynamoDB 開發人員指南</a></li>
+<li><a href="https://aws.amazon.com/dynamodb/faqs/">DynamoDB 常見問題（FAQ）</a></li>
+<li><a href="https://aws.amazon.com/dynamodb/pricing/">DynamoDB 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="rds.html"><small>上一章</small>🗄️ RDS 關聯式資料庫</a>
+    <a class="pg next" href="elasticache.html"><small>下一章</small>🧠 ElastiCache 快取</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#兩種容量模式-補充">兩種容量模式（補充）</a></li><li><a href="#替代方案與綁定">替代方案與綁定</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

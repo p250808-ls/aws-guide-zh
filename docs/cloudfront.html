@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudFront 內容傳遞｜AWS 白話自學指南</title>
+<meta name="description" content="CloudFront 把你網站的圖片、影片、網頁等內容複製到全世界各地的據點，讓使用者從「離自己最近的地方」拿到資料，速度更快。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="cloudfront">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="active">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第三站：網路與流量</div>
+  <h1 class="page-title"><span class="ico">🚀</span>CloudFront：AWS 的內容傳遞網路（CDN）</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> CloudFront 把你網站的圖片、影片、網頁等內容複製到全世界各地的據點，讓使用者從「離自己最近的地方」拿到資料，速度更快。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>CloudFront 是 AWS 的<strong>內容傳遞網路（Content Delivery Network, CDN）</strong>。</p>
+<p>想像你在台北開了一家很紅的麵包店，全台灣的人都想買。如果每個人都要跑到台北，路程很遠、店門口也會大排長龍。比較聰明的做法是：在高雄、台中、花蓮都開「取貨點」，先把熱賣的麵包送過去，客人就近取貨。</p>
+<ul>
+<li><strong>台北總店</strong> = 你的<strong>源站（Origin）</strong>，例如 S3 儲存貯體或你的網站伺服器。</li>
+<li><strong>各地取貨點</strong> = CloudFront 的<strong>節點（Edge Location）</strong>，分布在全世界。</li>
+<li><strong>先把麵包送過去放著</strong> = <strong>快取（Cache）</strong>。</li>
+</ul>
+<p>使用者第一次要某個檔案時，節點會去源站拿，然後存一份在身邊；之後附近的人再要同一個檔案，就直接從節點拿，不用再跑回源站。結果是：</p>
+<ul>
+<li>使用者等待時間（延遲，latency）變短。</li>
+<li>源站的負擔變小。</li>
+<li>從 AWS 傳資料出去的成本，常常比直接從 EC2 或 S3 傳出還划算。</li>
+</ul>
+<p>原文寫的是「超過 60 個全球節點」，現在數量已經多很多（見「這幾年的變化」）。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>網站的靜態檔案：圖片、CSS、JavaScript、字型、影片。</li>
+<li>用 S3 架設的靜態網站，想加上 HTTPS 和自訂網域。</li>
+<li>全世界都有使用者，想讓各地都跑得快。</li>
+<li>想在網站前面加一層保護，例如搭配 AWS WAF（網站防火牆）和 AWS Shield（防 DDoS 攻擊）。</li>
+<li>API 或動態網頁，也可以透過 CloudFront 加速連線（不一定要快取）。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>只有你自己或公司內部少數人使用的系統，加 CDN 的效益不大。</li>
+<li>內容每秒都在變、完全不能快取，又不需要全球加速時，好處有限。</li>
+<li>CDN 市場很分散，Cloudflare、Akamai、Fastly 等也是常見選擇。原文提醒：CloudFront 雖然已是領導者之一，但不同 CDN 各有強項，可以依需求比較。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CDN (Content Delivery Network)</td>
+<td>內容傳遞網路</td>
+<td>在世界各地放「分店」，讓使用者就近拿資料</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>分配（發佈）</td>
+<td>你在 CloudFront 建立的一組設定，等於「一個 CDN 服務入口」，會拿到一個 <code>xxxx.cloudfront.net</code> 網址</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>源站</td>
+<td>真正存放原始內容的地方，例如 S3 或你的網站伺服器</td>
+</tr>
+<tr>
+<td>Edge Location</td>
+<td>節點（邊緣據點）</td>
+<td>散布在全球、負責快取與回應使用者的機房</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>快取</td>
+<td>先存一份副本，下次直接給，不用再跟源站要</td>
+</tr>
+<tr>
+<td>TTL (Time To Live)</td>
+<td>存活時間</td>
+<td>快取副本可以放多久，過期後要回源站確認</td>
+</tr>
+<tr>
+<td>Invalidation</td>
+<td>失效（清除快取）</td>
+<td>強制讓節點丟掉舊副本，下次重新跟源站拿</td>
+</tr>
+<tr>
+<td>Cache Behavior</td>
+<td>快取行為</td>
+<td>依網址路徑設定不同規則，例如 <code>/images/*</code> 快取一天、<code>/api/*</code> 不快取</td>
+</tr>
+<tr>
+<td>SNI (Server Name Indication)</td>
+<td>伺服器名稱指示</td>
+<td>HTTPS 的一個擴充功能，讓多個網站共用同一個 IP 也能各自使用憑證</td>
+</tr>
+<tr>
+<td>Query String</td>
+<td>查詢字串</td>
+<td>網址中 <code>?</code> 後面的部分，例如 <code>style.css?v=2</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>IPv6 預設就開啟</strong>：CloudFront 支援 IPv6，新建的 distribution 預設啟用，搭配 WAF 也能用。參考：<a href="https://aws.amazon.com/about-aws/whats-new/2016/10/ipv6-support-for-cloudfront-waf-and-s3-transfer-acceleration/">IPv6 support announcement</a></li>
+<li><strong>支援 HTTP/2</strong>：可以讓網頁載入更有效率。使用者端必須支援 TLS 1.2 和 SNI（現代瀏覽器都支援）。參考：<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesSupportedHTTPVersions">Supported HTTP versions</a></li>
+<li><strong>不只能下載，也能上傳</strong>：大家最常用 CloudFront 來「讀」內容（GET、HEAD），但它從 2013 年起也支援上傳類請求（POST、PUT、DELETE、OPTIONS、PATCH）。<ul>
+<li>要在建立 distribution 時設定「允許的 HTTP 方法（Allowed HTTP Methods）」才會開啟。參考：<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesAllowedHTTPMethods">Allowed HTTP methods</a></li>
+<li>有趣的是，「收資料進來」的費用通常比「送資料出去」便宜。參考：<a href="https://aws.amazon.com/cloudfront/pricing/">CloudFront 價格</a></li>
+</ul>
+</li>
+<li><strong>HTTPS 用 SNI 就好</strong>：基本版的 CloudFront 透過 SNI 支援 HTTPS，所有現代瀏覽器都沒問題。只有在必須支援很舊的瀏覽器時，才需要付費租「專屬 IP」，每月要好幾百美元。參考：<a href="http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/SecureConnections.html">Using HTTPS with CloudFront</a></li>
+<li><strong>一律用 HTTPS</strong>：現在網站都應該盡量用 TLS 加密。<a href="https://istlsfastyet.com/#cdn-paas">Ilya Grigorik 整理的表格</a> 比較了各家 CDN 的 TLS 效能功能。</li>
+<li><strong>清除快取要想清楚（又慢又可能要錢）</strong>：CloudFront 可以讓節點上的檔案「失效」，但通常要好幾分鐘才會傳到所有節點；每月前 1000 筆路徑免費，之後每筆約 0.005 美元。原文也提到，有些其他 CDN 在這方面做得更好。參考：<a href="http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html">Invalidating files</a></li>
+<li><strong>用「版本號」取代清除快取</strong>：比清除快取更簡單、而且立刻生效的做法是：讓 CloudFront 依查詢字串分開快取，然後在常更新的檔案網址後面加上版本號，例如 <code>app.js?v=3</code>。檔案一改，版本號跟著改，使用者自然拿到新檔案。參考：<a href="http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html">Caching based on query string</a><ul>
+<li>（補充）現在更常見的做法是把版本號直接放進檔名，例如 <code>app.3f9a2c.js</code>，前端打包工具大多會自動幫你做。</li>
+</ul>
+</li>
+<li><strong>記得開壓縮</strong>：如果源站是 S3 或其他「不會自己壓縮」的來源，建議開啟 CloudFront 的自動壓縮，網頁會小很多、載入更快。參考：<a href="http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ServingCompressedFiles.html">Serving compressed files</a></li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>S3 有兩種網址，別選錯</strong>：S3 的「一般存取網址」和「靜態網站網址」不一樣。<ul>
+<li>一般網址長得像：<code>bucketname.s3.amazonaws.com</code></li>
+<li>靜態網站網址長得像：<code>bucketname.s3-website-us-east-1.amazonaws.com</code>（依區域不同）</li>
+<li>如果你需要「轉址」和「自訂錯誤頁面」（例如 404 頁面），源站要填<strong>靜態網站網址</strong>。</li>
+</ul>
+</li>
+<li>🔸 <strong>預設不會轉送 Host 標頭</strong>：CloudFront 預設不會把瀏覽器送來的 <code>Host:</code> 標頭傳給源站。如果你的源站是「一台伺服器、靠 Host 標頭分辨多個網站」，就會出問題。可以在快取行為設定中開啟轉送。參考：<a href="http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#request-custom-headers-behavior">Request headers behavior</a></li>
+<li>🔸 <strong>4096 位元憑證</strong>：原文寫到 2016 年底，CloudFront 不支援 4096 位元的 SSL 憑證，外部買來的憑證要用 2048 位元。（這點可能已改變，請以 AWS 官方文件為準。）</li>
+<li>🔸 <strong>IPv6 只到 CloudFront 為止</strong>：使用者連到 CloudFront 可以用 IPv6，但原文寫的時候，CloudFront 連回源站仍然只用 IPv4。</li>
+<li>（補充）⚠️ <strong>改設定要等</strong>：修改 distribution 設定後，要等它「部署」到全球節點，通常需要幾分鐘，期間不同地方看到的行為可能不一致。</li>
+<li>（補充）🔸 <strong>快取設太久，改了東西看不到</strong>：TTL 設很長時，你更新了源站檔案，使用者仍可能看到舊版。上線前先規劃好「怎麼更新」（版本號或清除快取）。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>節點數量</strong>：原文說「超過 60 個節點」，現在 CloudFront 的全球據點已經是數百個等級（確切數字請以 <a href="https://aws.amazon.com/cloudfront/features/">CloudFront 官方頁面</a> 為準）。</li>
+<li><strong>S3 權限控管改用 OAC</strong>：原文時代常用「Origin Access Identity（OAI）」讓只有 CloudFront 能讀 S3；2022 年起 AWS 推出 <strong>Origin Access Control（OAC）</strong>，並建議新設定改用 OAC。</li>
+<li><strong>在節點上跑程式</strong>：原文沒提到。現在有 <strong>Lambda@Edge</strong>（2017 年推出）和更輕量的 <strong>CloudFront Functions</strong>（2021 年推出），可以在節點上改寫網址、加標頭、做簡單的驗證等。</li>
+<li><strong>快取設定方式改了</strong>：2020 年起有「快取政策（Cache Policy）」與「源站請求政策（Origin Request Policy）」，原文說的「轉送 Host 標頭」「依查詢字串快取」等，現在主要在這些政策裡設定。</li>
+<li><strong>HTTP/3</strong>：原文說支援 HTTP/2，現在也支援 HTTP/3（2022 年推出）。</li>
+<li><strong>壓縮</strong>：原文時代主要是 Gzip，現在也支援 Brotli 壓縮。</li>
+<li><strong>免費額度變大</strong>：2021 年底起，AWS 的永久免費方案包含每月 1 TB 的 CloudFront 資料傳出量（細節請以官方價目表為準）。</li>
+<li><strong>憑證</strong>：搭配 AWS Certificate Manager（ACM）可以免費取得 SSL 憑證，但要給 CloudFront 用的憑證必須建立在 <strong>美東（us-east-1）區域</strong>，這是新手常踩的雷。</li>
+<li><strong>4096 位元憑證與 IPv6 回源</strong>：這兩項原文提到的限制，近年可能已有改變，請以 AWS 官方文件為準。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 你更新了網站的 `style.css`，但使用者一直看到舊樣式。除了「清除快取（Invalidation）」以外，原文推薦什麼更簡單又立即的方法？</summary>
+
+<p>在檔案網址加上版本號，例如從 <code>style.css?v=1</code> 改成 <code>style.css?v=2</code>，並讓 CloudFront 依查詢字串分開快取。網址一變，CloudFront 就當作新檔案去源站拿，立刻生效，也不用付清除快取的費用。</p>
+</details>
+
+<details>
+<summary>Q2. 你用 S3 架靜態網站，希望找不到網頁時顯示自訂的 404 頁面。CloudFront 的源站應該填哪一種 S3 網址？</summary>
+
+<p>要填 S3 的<strong>靜態網站網址</strong>，例如 <code>bucketname.s3-website-us-east-1.amazonaws.com</code>。一般的 <code>bucketname.s3.amazonaws.com</code> 不支援轉址和自訂錯誤頁面。</p>
+</details>
+
+<details>
+<summary>Q3. 為什麼一般情況下不需要為 CloudFront 的 HTTPS 付錢租「專屬 IP」？</summary>
+
+<p>因為 CloudFront 透過 SNI 支援 HTTPS，所有現代瀏覽器都支援 SNI，多個網站可以共用 IP 各自使用憑證。只有要支援很舊、不支援 SNI 的瀏覽器時，才需要每月好幾百美元的專屬 IP。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#cloudfront">原文英文段落：CloudFront</a></li>
+<li><a href="http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/">CloudFront 開發者指南（官方）</a></li>
+<li><a href="https://aws.amazon.com/cloudfront/faqs/">CloudFront 常見問題（官方）</a></li>
+<li><a href="https://aws.amazon.com/cloudfront/pricing/">CloudFront 價格（官方）</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="route53.html"><small>上一章</small>🧾 Route 53 網域名稱</a>
+    <a class="pg next" href="directconnect.html"><small>下一章</small>🔌 Direct Connect 專線</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

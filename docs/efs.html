@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFS 共享檔案系統｜AWS 白話自學指南</title>
+<meta name="description" content="EFS（Elastic File System）是 AWS 幫你管理的網路共用資料夾，很多台 Linux 機器可以同時掛上去讀寫同一批檔案。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="efs">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="active">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第四站：資料庫與儲存</div>
+  <h1 class="page-title"><span class="ico">📁</span>EFS：多台機器共用的雲端網路磁碟</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> EFS（Elastic File System）是 AWS 幫你管理的網路共用資料夾，很多台 Linux 機器可以同時掛上去讀寫同一批檔案。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>EFS 是 Amazon 的網路檔案系統。它對外看起來就是一台 <a href="https://en.wikipedia.org/wiki/Network_File_System#NFSv4">NFSv4.1</a> 伺服器，任何支援 NFSv4 的 Linux 機器都可以把它「掛載（mount）」成一個資料夾。</p>
+<p><strong>生活比喻：</strong> 如果 EBS 是插在單一台電腦上的外接硬碟，EFS 就像辦公室裡的「共用 NAS」：大家的電腦都連得到，放進去的檔案每個人都看得到，而且空間會自動長大，不用擔心塞滿。</p>
+<p>幾個重點：</p>
+<ul>
+<li><strong>高可用、高耐用：</strong> EFS 的每個檔案都會在多個可用區域（Availability Zone, AZ）重複儲存。</li>
+<li><strong>自動擴充：</strong> 容量可以自動長到 PB 等級，也能同時讓上千台機器掛載。</li>
+<li><strong>傳輸量大但延遲較高：</strong> EFS 可以提供每秒好幾 GB 的總傳輸量，耐用度和可用性也比 EBS 好，但每次讀寫的延遲比 EBS 高。</li>
+<li><strong>比較貴：</strong> EFS 依照存放的資料量計價，原文時代大約是一般 gp2 EBS 的三倍價格。</li>
+<li><strong>高可用的做法：</strong> 在不同子網路 / 不同 AZ 建立「掛載目標（mount target）」，讓每個 AZ 的機器都能就近連線。</li>
+</ul>
+<h3 id="原文時代的效能規則-爆量額度制"><a class="anchor" href="#原文時代的效能規則-爆量額度制" aria-hidden="true">#</a>原文時代的效能規則（爆量額度制）</h3>
+<p>原文寫的時候，EFS 的<a href="http://docs.aws.amazon.com/efs/latest/ug/performance.html">效能</a>跟你存了多少資料直接相關：</p>
+<ul>
+<li><strong>用「額度（credit）」換效能：</strong> 跟 EBS 類似，EFS 會依你存的資料量累積額度，每 GiB 每秒累積 50 KiB/s 的額度；讀寫檔案時就消耗額度來「爆量（burst）」。跟 EBS 不同的是，連查看檔案大小、擁有者、日期這種「中繼資料（metadata）」操作也會扣額度。建議在 CloudWatch 監看 <a href="http://docs.aws.amazon.com/efs/latest/ug/monitoring-cloudwatch.html#efs-metrics">BurstCreditBalance 指標</a>，避免額度用光。</li>
+<li><strong>爆量速度看容量：</strong> 存不到 1 TiB 時，最高約 100 MiB/s；之後每多存 1 TiB 就多 100 MiB/s。例如存 5 TiB，就能爆量到 500 MiB/s。單一台 EC2 的上限是 250 MiB/s（原文當時數字）。</li>
+<li><strong>兩種效能模式，建立時就要決定：</strong> 「一般用途（General Purpose）」和「最大 I/O（Max I/O）」。Max I/O 能撐更大量的同時存取，但延遲更高。不確定就選 General Purpose（也是預設）。如果 CloudWatch 的 <a href="http://docs.aws.amazon.com/efs/latest/ug/monitoring-cloudwatch.html#efs-metrics">PercentIOLimit 指標</a> 一直接近 100%，才考慮 Max I/O。要換模式只能另建一個 EFS 再搬資料。</li>
+</ul>
+<p>（這套規則現在已經有變，見「這幾年的變化」。）</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>好幾台 Linux 伺服器要共用同一批檔案，例如網站的上傳檔案資料夾、共用設定檔。</li>
+<li>容器（ECS、EKS）或 Lambda 需要一個持久保存、可共用的檔案空間。</li>
+<li>資料量會一直長大、不想自己規劃容量。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li>只有一台機器在用 → EBS 比較便宜、延遲也比較低。</li>
+<li>Windows 伺服器 → EFS 不支援 Windows，改用 FSx for Windows File Server。</li>
+<li>單純存檔案給網站下載、做備份 → S3 更便宜。</li>
+<li>有大量小檔案、頻繁列目錄的工作 → EFS 的中繼資料操作比較慢，要先測試。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>File system</td>
+<td>檔案系統</td>
+<td>一個 EFS 就是一個共用磁碟</td>
+</tr>
+<tr>
+<td>NFS</td>
+<td>網路檔案系統</td>
+<td>Network File System，Linux 常用的網路共用資料夾協定</td>
+</tr>
+<tr>
+<td>Mount</td>
+<td>掛載</td>
+<td>把遠端的磁碟接成本機的一個資料夾</td>
+</tr>
+<tr>
+<td>Mount target</td>
+<td>掛載目標</td>
+<td>EFS 在某個子網路裡的連線入口，每個 AZ 建一個</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>中繼資料</td>
+<td>檔案的「資料的資料」：大小、擁有者、修改時間等</td>
+</tr>
+<tr>
+<td>Burst credit</td>
+<td>爆量額度</td>
+<td>平常累積、需要時拿來換取更高速度的點數</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>傳輸量</td>
+<td>每秒能讀寫多少資料</td>
+</tr>
+<tr>
+<td>Performance mode</td>
+<td>效能模式</td>
+<td>General Purpose 或 Max I/O</td>
+</tr>
+<tr>
+<td>Access point</td>
+<td>存取點</td>
+<td>給不同應用程式的專屬入口，可限定目錄和使用者身分</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>可以只掛載某個子資料夾：</strong> 因為 EFS 是 NFSv4.1，你不一定要掛整個根目錄。例如 A 程式掛 <code>fs-12345678:/prog1</code>，B 程式掛 <code>fs-12345678:/prog2</code>，彼此看起來就像各自的磁碟。</li>
+<li><strong>用 Linux 權限控管目錄：</strong> 可以用<a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs-nfs-permissions.html">使用者與群組權限</a>來限制誰能讀寫哪個資料夾。</li>
+<li><strong>多個應用共用同一個 EFS，要想清楚利弊：</strong><ul>
+<li>好處：原文時代的效能是看「總存量」決定的，大家放在同一個 EFS，總存量變大，每個人都分到比較好的效能。某個程式額度用得兇，可能剛好被另一個只存檔、很少讀的程式抵銷。</li>
+<li>壞處一：額度是共用的，一個程式把額度用光，其他程式一起變慢。</li>
+<li>壞處二：<a href="http://docs.aws.amazon.com/efs/latest/ug/security-considerations.html">安全性</a>要妥協。所有客戶端都要能連到這個磁碟；任何一台機器上有 root 權限的人，都能掛載任何目錄、讀寫所有檔案，即使他跟其他程式無關。原文指出 EFS 沒有類似 no-root-squash 的設定可以擋。（現在可用「存取點」和 IAM 授權來改善，見下方變化。）</li>
+</ul>
+</li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>不是所有 NFS 功能都支援：</strong> 有些 NFSv4.1 功能<a href="http://docs.aws.amazon.com/efs/latest/ug/nfs4-unsupported-features.html">不支援</a>，服務本身也有一些<a href="http://docs.aws.amazon.com/efs/latest/ug/limits.html">限制</a>。</li>
+<li>🔸 <strong>加密要在建立時決定：</strong> 2017 年 8 月起，新建的 EFS 可以開啟磁碟加密。之前建立的 EFS，只能搬到新的 EFS 才能加密。直到現在，「靜態加密」仍然是建立時就要選好，事後不能直接打開。</li>
+<li>🔸 <strong>可以從公司機房掛載：</strong> 透過 Direct Connect（專線），可以<a href="https://aws.amazon.com/efs/faq/#on-premises">在地端（on-premises）掛載 EFS</a>。</li>
+<li>🔸 <strong>原文說不能透過 VPC Peering 或 VPN 掛載：</strong> 這點現在已經改變，見「這幾年的變化」。</li>
+<li>🔸 <strong>不支援 Windows：</strong> EFS 不能給 Windows 用。</li>
+<li>⏱ <strong>帳單與額度更新會延遲：</strong> 上傳檔案後，EFS 可能要好幾個小時才會更新計費和爆量額度的計算。</li>
+<li>⚠️ <strong>中繼資料操作很耗額度：</strong> 遞迴掃描一個有幾千個檔案的目錄樹，即使一個檔案都沒打開，也可能吃掉幾十甚至幾百 MB 的額度。像 <code>find</code>、<code>chown -R</code> 這種指令，可能讓整個 EFS 變慢。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li><strong>傳輸量模式變了（最重要）：</strong> 原文說效能完全看存量和爆量額度。現在 EFS 有三種「傳輸量模式」：<ul>
+<li><strong>Elastic（彈性）：</strong> 2022 年推出，依實際用量自動調整、按用量計費，現在是新建 EFS 的預設與建議選項，大多數情況不必再煩惱額度用光。</li>
+<li><strong>Bursting（爆量）：</strong> 就是原文描述的額度制。</li>
+<li><strong>Provisioned（預先配置）：</strong> 你指定固定傳輸量並付費。</li>
+</ul>
+</li>
+<li><strong>Max I/O 模式已不建議使用：</strong> 現在官方建議一般都用 General Purpose；在 Elastic 模式下也不能選 Max I/O。細節請以 AWS 官方文件為準。</li>
+<li><strong>多種儲存類別省錢：</strong> 現在有 Standard、Infrequent Access（不常存取）、Archive（封存，2023 推出），可以用生命週期規則把久沒用的檔案自動搬到便宜的類別。另外有 One Zone（單一 AZ）版本，價格更低但耐用度較差。</li>
+<li><strong>掛載網路限制放寬：</strong> 原文說不能透過 VPC Peering 或 VPN 掛載，現在官方文件已支援透過 VPC Peering、Transit Gateway 以及 VPN 存取 EFS。</li>
+<li><strong>安全性改善：</strong> 推出了「存取點（Access Point）」，可以替每個應用程式固定根目錄和使用者身分；也可以用 IAM 政策控制誰能掛載、能不能用 root 身分；還支援傳輸中加密（TLS），用官方的 <code>amazon-efs-utils</code> 掛載工具很容易開啟。這大幅改善了原文提到的「root 什麼都能看」問題。</li>
+<li><strong>整合更多服務：</strong> Lambda、ECS（含 Fargate）、EKS 都可以直接掛載 EFS。</li>
+<li><strong>備份：</strong> 可以用 AWS Backup 自動備份 EFS，也有跨區域複寫（Replication）功能。</li>
+<li><strong>Windows 仍不支援：</strong> Windows 請用 Amazon FSx for Windows File Server。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 我有一台 Windows 伺服器需要共用資料夾，可以用 EFS 嗎？</summary>
+
+<p>不行，EFS 不支援 Windows。Windows 環境應該使用 Amazon FSx for Windows File Server。</p>
+</details>
+
+<details>
+<summary>Q2. 為什麼在 EFS 上跑 `chown -R` 或 `find` 可能讓其他程式變慢？</summary>
+
+<p>因為這些指令會大量讀取檔案的中繼資料（擁有者、大小、時間等），在爆量額度模式下，中繼資料操作也會消耗額度。額度被用光，所有共用這個 EFS 的程式都會變慢。</p>
+</details>
+
+<details>
+<summary>Q3. 現在新建 EFS，傳輸量模式一般建議選哪一種？為什麼？</summary>
+
+<p>一般建議選 Elastic（彈性）模式。它會依實際用量自動調整效能、按用量收費，不用像舊的 Bursting 模式那樣擔心額度用光。只有用量非常穩定且大量時，才需要比較 Provisioned 是否更划算。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#efs">原文英文段落：EFS</a></li>
+<li><a href="http://docs.aws.amazon.com/efs/latest/ug">Amazon EFS 使用者指南</a></li>
+<li><a href="http://docs.aws.amazon.com/efs/latest/ug/performance.html">EFS 效能說明</a></li>
+<li><a href="https://aws.amazon.com/efs/pricing/">EFS 價格</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="elasticache.html"><small>上一章</small>🧠 ElastiCache 快取</a>
+    <a class="pg next" href="glacier.html"><small>下一章</small>🧊 Glacier 封存</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>

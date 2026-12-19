@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elastic IP｜AWS 白話自學指南</title>
+<meta name="description" content="Elastic IP（彈性 IP）是你向 AWS「租」來的固定公有 IPv4 位址，可以綁在 EC2 上，機器換了也能把同一個 IP 轉過去。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=mxupprla">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body data-slug="elastic-ip">
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="index.html">☁️ AWS 白話自學指南</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="搜尋：例如 S3、權限、費用…（按 / 快速搜尋）" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <a class="top-link" href="glossary.html">名詞表</a>
+  <button class="icon-btn theme-btn" aria-label="切換深色模式">🌓</button>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="progress-box"><div class="progress-label">學習進度 <b id="progress-text">0 / 49</b></div>
+      <div class="progress-bar"><span id="progress-fill"></span></div></div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title">第一站：認識 AWS</div>
+      <ul>
+        <li><a href="intro.html" data-slug="intro" class="">
+          <span class="ico">🧭</span><span class="t">關於這份指南</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="general.html" data-slug="general" class="">
+          <span class="ico">🗺️</span><span class="t">AWS 總覽</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="learning.html" data-slug="learning" class="">
+          <span class="ico">🎓</span><span class="t">學習與認證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-aws.html" data-slug="managing-aws" class="">
+          <span class="ico">🧰</span><span class="t">管理 AWS 的工具</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="managing-servers.html" data-slug="managing-servers" class="">
+          <span class="ico">🖥️</span><span class="t">管理伺服器與應用</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="billing.html" data-slug="billing" class="">
+          <span class="ico">💰</span><span class="t">帳單與成本（必讀）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第二站：核心三本柱</div>
+      <ul>
+        <li><a href="security-iam.html" data-slug="security-iam" class="">
+          <span class="ico">🔐</span><span class="t">IAM 安全與權限</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="s3.html" data-slug="s3" class="">
+          <span class="ico">🪣</span><span class="t">S3 物件儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ec2.html" data-slug="ec2" class="">
+          <span class="ico">💻</span><span class="t">EC2 虛擬機器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ebs.html" data-slug="ebs" class="">
+          <span class="ico">💽</span><span class="t">EBS 區塊儲存</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ami.html" data-slug="ami" class="">
+          <span class="ico">📀</span><span class="t">AMI 機器映像檔</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudwatch.html" data-slug="cloudwatch" class="">
+          <span class="ico">📈</span><span class="t">CloudWatch 監控</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第三站：網路與流量</div>
+      <ul>
+        <li><a href="vpc.html" data-slug="vpc" class="">
+          <span class="ico">🕸️</span><span class="t">VPC 網路與安全群組</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="load-balancers.html" data-slug="load-balancers" class="">
+          <span class="ico">⚖️</span><span class="t">負載平衡器</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="auto-scaling.html" data-slug="auto-scaling" class="">
+          <span class="ico">📶</span><span class="t">Auto Scaling 自動擴展</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-ip.html" data-slug="elastic-ip" class="active">
+          <span class="ico">📍</span><span class="t">Elastic IP</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="route53.html" data-slug="route53" class="">
+          <span class="ico">🧾</span><span class="t">Route 53 網域名稱</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="cloudfront.html" data-slug="cloudfront" class="">
+          <span class="ico">🚀</span><span class="t">CloudFront 內容傳遞</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="directconnect.html" data-slug="directconnect" class="">
+          <span class="ico">🔌</span><span class="t">Direct Connect 專線</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="high-availability.html" data-slug="high-availability" class="">
+          <span class="ico">🛡️</span><span class="t">高可用性設計</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第四站：資料庫與儲存</div>
+      <ul>
+        <li><a href="rds.html" data-slug="rds" class="">
+          <span class="ico">🗄️</span><span class="t">RDS 關聯式資料庫</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="dynamodb.html" data-slug="dynamodb" class="">
+          <span class="ico">⚡</span><span class="t">DynamoDB</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elasticache.html" data-slug="elasticache" class="">
+          <span class="ico">🧠</span><span class="t">ElastiCache 快取</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="efs.html" data-slug="efs" class="">
+          <span class="ico">📁</span><span class="t">EFS 共享檔案系統</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="glacier.html" data-slug="glacier" class="">
+          <span class="ico">🧊</span><span class="t">Glacier 封存</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第五站：容器與無伺服器</div>
+      <ul>
+        <li><a href="lambda.html" data-slug="lambda" class="">
+          <span class="ico">λ</span><span class="t">Lambda 無伺服器函式</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="api-gateway.html" data-slug="api-gateway" class="">
+          <span class="ico">🚪</span><span class="t">API Gateway</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="step-functions.html" data-slug="step-functions" class="">
+          <span class="ico">🔀</span><span class="t">Step Functions 流程</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ecs.html" data-slug="ecs" class="">
+          <span class="ico">📦</span><span class="t">ECS 容器服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="eks.html" data-slug="eks" class="">
+          <span class="ico">☸️</span><span class="t">EKS (Kubernetes)</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="fargate.html" data-slug="fargate" class="">
+          <span class="ico">🛸</span><span class="t">Fargate</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="elastic-beanstalk.html" data-slug="elastic-beanstalk" class="">
+          <span class="ico">🌱</span><span class="t">Elastic Beanstalk</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="batch.html" data-slug="batch" class="">
+          <span class="ico">🧮</span><span class="t">Batch 批次運算</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第六站：訊息、分析與其他服務</div>
+      <ul>
+        <li><a href="sqs.html" data-slug="sqs" class="">
+          <span class="ico">📬</span><span class="t">SQS 訊息佇列</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="sns.html" data-slug="sns" class="">
+          <span class="ico">📣</span><span class="t">SNS 通知推播</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="ses.html" data-slug="ses" class="">
+          <span class="ico">✉️</span><span class="t">SES 寄信服務</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kinesis.html" data-slug="kinesis" class="">
+          <span class="ico">🌊</span><span class="t">Kinesis 串流資料</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="redshift.html" data-slug="redshift" class="">
+          <span class="ico">🏭</span><span class="t">Redshift 資料倉儲</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="emr.html" data-slug="emr" class="">
+          <span class="ico">🐘</span><span class="t">EMR 大數據</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="quicksight.html" data-slug="quicksight" class="">
+          <span class="ico">📊</span><span class="t">QuickSight 報表</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="iot.html" data-slug="iot" class="">
+          <span class="ico">📡</span><span class="t">IoT 物聯網</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="device-farm.html" data-slug="device-farm" class="">
+          <span class="ico">📱</span><span class="t">Device Farm 手機測試</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="mobile-hub.html" data-slug="mobile-hub" class="">
+          <span class="ico">🪦</span><span class="t">Mobile Hub（已淘汰）</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">第七站：自動化與安全進階</div>
+      <ul>
+        <li><a href="cloudformation.html" data-slug="cloudformation" class="">
+          <span class="ico">🏗️</span><span class="t">CloudFormation 基礎設施即程式碼</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="opsworks.html" data-slug="opsworks" class="">
+          <span class="ico">🪦</span><span class="t">OpsWorks（已停止）</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="kms.html" data-slug="kms" class="">
+          <span class="ico">🔑</span><span class="t">KMS 金鑰管理</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="certificate-manager.html" data-slug="certificate-manager" class="">
+          <span class="ico">📜</span><span class="t">Certificate Manager 憑證</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="waf.html" data-slug="waf" class="">
+          <span class="ico">🧱</span><span class="t">WAF 網頁防火牆</span><span class="done" aria-hidden="true">✓</span></a></li>
+        <li><a href="further-reading.html" data-slug="further-reading" class="">
+          <span class="ico">📚</span><span class="t">延伸閱讀與授權</span><span class="done" aria-hidden="true">✓</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="content">
+  <div class="crumb">第三站：網路與流量</div>
+  <h1 class="page-title"><span class="ico">📍</span>Elastic IP：可以帶著走的固定公有 IP</h1>
+  <article class="md"><blockquote>
+<p><strong>一句話：</strong> Elastic IP（彈性 IP）是你向 AWS「租」來的固定公有 IPv4 位址，可以綁在 EC2 上，機器換了也能把同一個 IP 轉過去。</p>
+</blockquote>
+<h2 id="這是什麼"><a class="anchor" href="#這是什麼" aria-hidden="true">#</a>這是什麼？</h2>
+<p>一般 EC2 開機時拿到的公有 IP 是臨時的，停機再開機就可能換成另一個。Elastic IP 則是「登記在你帳號名下」的固定 IP，只要你不釋放（release），它就一直是你的，可以隨時綁到某台 EC2（或網路介面）上，也可以改綁到另一台。</p>
+<p><strong>生活比喻：</strong> 一般的公有 IP 像是飯店房間號碼，每次入住都不一樣；Elastic IP 像是你自己申請的「市話號碼」，搬家（換機器）時可以把號碼一起帶走，朋友打同一支電話還是找得到你。不過這支號碼是要月租費的。</p>
+<h2 id="什麼時候用"><a class="anchor" href="#什麼時候用" aria-hidden="true">#</a>什麼時候用？</h2>
+<ul>
+<li>適合：<ul>
+<li>客戶或合作廠商要求「固定 IP」才能加進防火牆白名單。</li>
+<li>你的服務需要一個不會變的對外 IP（例如對外連線的 NAT Gateway、NLB 的固定入口）。</li>
+<li>練習時只有一台 EC2，又不想每次重開機 IP 都變。</li>
+</ul>
+</li>
+<li>不適合 / 有更好的選擇：<ul>
+<li><strong>大多數網站應該用負載平衡器，而不是 Elastic IP：</strong> 原文明確建議優先使用負載平衡器（理由見下面技巧）。</li>
+<li>只是想用好記的名字連到伺服器 → 用 DNS（Route 53）網域名稱，不一定需要固定 IP。</li>
+<li>新的網路設計 → 可以評估改用 IPv6（不用付公有 IPv4 費用）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心名詞"><a class="anchor" href="#核心名詞" aria-hidden="true">#</a>核心名詞</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Elastic IP (EIP)</td>
+<td>彈性 IP</td>
+<td>帳號名下的固定公有 IPv4 位址</td>
+</tr>
+<tr>
+<td>Public IP</td>
+<td>公有 IP</td>
+<td>網際網路上看得到的 IP</td>
+</tr>
+<tr>
+<td>Allocate</td>
+<td>配置</td>
+<td>向 AWS 申請一個 Elastic IP</td>
+</tr>
+<tr>
+<td>Associate</td>
+<td>關聯 / 綁定</td>
+<td>把 Elastic IP 綁到某台 EC2 或網路介面</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>釋放</td>
+<td>把 Elastic IP 還給 AWS，之後就不是你的了</td>
+</tr>
+<tr>
+<td>CIDR block</td>
+<td>CIDR 區塊</td>
+<td>一段連續的 IP 範圍，例如 <code>203.0.113.0/24</code></td>
+</tr>
+<tr>
+<td>BYOIP</td>
+<td>自帶 IP</td>
+<td>Bring Your Own IP，把自己公司擁有的 IP 範圍搬進 AWS 使用</td>
+</tr>
+<tr>
+<td>Route 53 alias</td>
+<td>Route 53 別名紀錄</td>
+<td>讓網域直接指向 AWS 資源（如負載平衡器），不用寫死 IP</td>
+</tr>
+</tbody></table>
+</div><h2 id="實用技巧"><a class="anchor" href="#實用技巧" aria-hidden="true">#</a>實用技巧</h2>
+<ul>
+<li><strong>優先用負載平衡器，而不是 Elastic IP：</strong> 單台機器時，很多人會綁一個 Elastic IP、設個 DNS 名稱就上線了。但大多數情況，原文建議改用負載平衡器（本站有專章）：<ul>
+<li>在負載平衡器加減機器很容易，而且比把 Elastic IP 改綁到別台機器更快。</li>
+<li>DNS 指向負載平衡器比指向手動管理的 IP 方便；還可以用 Route 53 別名紀錄，更好改、更好管理。</li>
+<li>但有些情況真的需要固定 IP（例如客戶要求），這時才用 Elastic IP。</li>
+</ul>
+</li>
+<li><strong>數量上限：</strong> 原文說每個帳號預設只能有 5 個 Elastic IP（正確說法是<strong>每個區域</strong> 5 個），可以<a href="https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-elastic-ips-ec2-classic">申請提高</a>（現在可透過 Service Quotas 申請）。</li>
+<li><strong>原文的收費說明（已過時）：</strong> 原文說 Elastic IP 綁在運作中的資源上時<a href="https://aws.amazon.com/ec2/pricing/on-demand/#Elastic_IP_Addresses">不額外收費</a>，閒置沒綁時才會收一點小時費，目的是防止有人囤積 IP。<strong>這在 2024 年已經改變，請看下方「這幾年的變化」。</strong></li>
+</ul>
+<h2 id="常見陷阱與限制"><a class="anchor" href="#常見陷阱與限制" aria-hidden="true">#</a>常見陷阱與限制</h2>
+<ul>
+<li>🔸 <strong>沒辦法指定拿一段連續 IP：</strong> 官方<a href="https://forums.aws.amazon.com/thread.jspa?threadID=171550">沒有辦法</a>保證你一次配置到連續的一段 IP（有時客戶希望你給一整段 IP 範圍讓他加白名單）。一次配置多個時，可能剛好有幾個在同一段，但純屬運氣。如果這很重要，可以考慮<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html">自帶 IP（BYOIP）</a>，但流程比較複雜。</li>
+<li>🔸 <strong>非官方的做法：</strong> 原文提到，如果你有企業級支援（Enterprise Support），可以附上業務理由，請客戶經理試著幫你配置一段連續 IP。這只是「盡力而為」，原文說要有被拒絕的心理準備。</li>
+<li>⚠️ <strong>練習完記得釋放：</strong> （補充）不用的 Elastic IP 要「釋放」而不只是「解除綁定」，否則會一直被收費。</li>
+<li>⚠️ <strong>釋放後就拿不回來：</strong> （補充）IP 一旦釋放，通常就會被分配給別人，不保證能拿回同一個。正式環境在用的 IP 要小心不要誤刪。</li>
+</ul>
+<h2 id="這幾年的變化"><a class="anchor" href="#這幾年的變化" aria-hidden="true">#</a>這幾年的變化</h2>
+<ul>
+<li>⚠️ <strong>公有 IPv4 位址全面收費（2024 年 2 月 1 日起）：</strong> 原文說「有在使用的 Elastic IP 不額外收費」，現在已經不是這樣。自 2024 年 2 月 1 日起，AWS 對<strong>所有</strong>公有 IPv4 位址按小時收費，不論是否綁定在運作中的資源上，也不論是 Elastic IP 還是 EC2 自動分配的公有 IP。公告的價格是每個 IP 每小時 0.005 美元（約每月 3.6 美元），實際價格請以 AWS 官方價格頁為準。這表示：<ul>
+<li>閒置的 Elastic IP、EC2 自動配的公有 IP、對外的負載平衡器、NAT Gateway 的 IP，都會產生費用。</li>
+<li>可以用 Amazon VPC IP Address Manager（IPAM）或帳單報表查看你有多少公有 IPv4 在收費。</li>
+<li>能用 IPv6 或私有網路的地方，可以減少公有 IPv4 的使用量來省錢。</li>
+</ul>
+</li>
+<li><strong>EC2-Classic 已退役：</strong> 原文的申請連結裡出現的 EC2-Classic 已在 2023 年退役，現在 Elastic IP 都屬於 VPC。</li>
+<li><strong>限制按區域計算：</strong> 預設上限是每個區域 5 個，可透過 Service Quotas 申請提高。</li>
+</ul>
+<h2 id="小測驗"><a class="anchor" href="#小測驗" aria-hidden="true">#</a>小測驗</h2>
+<details>
+<summary>Q1. 原文說「Elastic IP 綁在運作中的機器上就不收費」，現在還是這樣嗎？</summary>
+
+<p>不是。從 2024 年 2 月 1 日起，AWS 對所有公有 IPv4 位址按小時收費，包含正在使用中的 Elastic IP。所以不用的 IP 要釋放，能用 IPv6 或私有網路的地方也可以考慮。</p>
+</details>
+
+<details>
+<summary>Q2. 我的網站有兩台伺服器，要讓使用者用網域連進來，應該各綁一個 Elastic IP 嗎？</summary>
+
+<p>通常不建議。比較好的做法是在前面放一個負載平衡器，再用 Route 53 別名紀錄讓網域指向負載平衡器。這樣加減機器很容易，也不用手動管理 IP。</p>
+</details>
+
+<details>
+<summary>Q3. 客戶要求我們給一整段連續的 IP 範圍讓他加白名單，Elastic IP 做得到嗎？</summary>
+
+<p>官方沒有辦法保證配置到連續的 IP 範圍。如果一定需要，可以考慮把自己擁有的 IP 範圍帶進 AWS（BYOIP），或改用少數幾個固定 IP（例如 NLB 綁 Elastic IP）讓客戶個別加入白名單。</p>
+</details>
+
+<h2 id="延伸閱讀"><a class="anchor" href="#延伸閱讀" aria-hidden="true">#</a>延伸閱讀</h2>
+<ul>
+<li><a href="https://github.com/open-guides/og-aws#elastic-ips">原文英文段落：Elastic IPs</a></li>
+<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html">Elastic IP 位址官方文件</a></li>
+<li><a href="https://aws.amazon.com/vpc/pricing/">VPC 價格（含公有 IPv4 位址費用）</a></li>
+<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html">自帶 IP（BYOIP）說明</a></li>
+</ul>
+</article>
+  <div class="read-row"><button id="mark-read" class="btn">✓ 標為已讀</button></div>
+  <div class="pager">
+    <a class="pg prev" href="auto-scaling.html"><small>上一章</small>📶 Auto Scaling 自動擴展</a>
+    <a class="pg next" href="route53.html"><small>下一章</small>🧾 Route 53 網域名稱</a>
+  </div></main>
+  <aside class="toc"><div class="toc-title">本章段落</div><ul><li><a href="#這是什麼">這是什麼？</a></li><li><a href="#什麼時候用">什麼時候用？</a></li><li><a href="#核心名詞">核心名詞</a></li><li><a href="#實用技巧">實用技巧</a></li><li><a href="#常見陷阱與限制">常見陷阱與限制</a></li><li><a href="#這幾年的變化">這幾年的變化</a></li><li><a href="#小測驗">小測驗</a></li><li><a href="#延伸閱讀">延伸閱讀</a></li></ul></aside>
+</div>
+<footer class="footer">內容改寫自 <a href="https://github.com/open-guides/og-aws">The Open Guide to AWS</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>），中文白話改寫供個人學習使用，同樣以 CC BY-SA 4.0 分享。原文最後更新約 2022 年，部分內容已過時，請以 <a href="https://docs.aws.amazon.com/">AWS 官方文件</a> 為準。</footer>
+<script src="search-index.js?v=mxupprla"></script>
+<script src="assets/app.js?v=mxupprla"></script>
+</body>
+</html>
